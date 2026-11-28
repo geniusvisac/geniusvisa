@@ -1,4 +1,7 @@
 import { Reveal } from './reveal'
+import { JsonLd } from './json-ld'
+import { faqPageSchema } from '@/lib/schema'
+import { SITE_URL } from '@/lib/constants'
 
 const faqs = [
   {
@@ -36,6 +39,7 @@ const faqs = [
 export function Guarantees() {
   return (
     <section id="garantias" className="bg-[#1A3A3A] py-24 md:py-32">
+      <JsonLd data={faqPageSchema(`${SITE_URL}/`, faqs.map((f) => ({ q: f.question, a: f.answer })), 'es')} />
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center mb-16">
