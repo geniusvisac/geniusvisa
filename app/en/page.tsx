@@ -1,6 +1,8 @@
 import { Metadata } from 'next'
 import { ArrowRight, MessageCircle, Mail, Clock, Star, BookOpen, GraduationCap, Briefcase, Users, Globe, Sparkles } from 'lucide-react'
 import { WhatsappButtonEn } from '@/components/whatsapp-button-en'
+import { JsonLd } from '@/components/json-ld'
+import { faqPageSchema } from '@/lib/schema'
 import { MobileNavEn } from '@/components/mobile-nav-en'
 import { Reveal } from '@/components/reveal'
 import { SITE_URL } from '@/lib/constants'
@@ -46,6 +48,15 @@ const NAV_LINKS = [
   { label: 'Guarantees', href: '#guarantees' },
   { label: 'Free assessment', href: '#evaluation' },
   { label: 'Contact', href: '#contact' },
+]
+
+const FAQS = [
+  { icon: '🔒', q: 'Is my data safe?', a: 'Yes. We use bank-level encryption to protect all your consular and personal information. We never share your data with third parties.' },
+  { icon: '📊', q: 'What if my profile score is low?', a: 'We connect you with a human advisor to build a personalized improvement strategy. We do not leave you alone — we work with you to strengthen your case.' },
+  { icon: '✅', q: 'Do you guarantee visa approval?', a: 'No one can guarantee the embassy decision. What we guarantee is preparing you with the strongest possible strategy to maximize your chances.' },
+  { icon: '🤖', q: 'How accurate is the AI evaluation?', a: 'Our tool analyzes your profile with consular criteria updated to 2026. It is a highly reliable diagnostic guide, backed by 15+ years of real experience.' },
+  { icon: '💬', q: 'Can I speak with a human advisor?', a: 'Always. After your AI evaluation, you can schedule a personalized consultation with one of our experts via WhatsApp or video call.' },
+  { icon: '🌍', q: 'Do you serve my country?', a: 'We serve clients in more than 25 countries including Honduras, Colombia, Mexico, Ecuador, Peru, Spain, Argentina, Chile, Guatemala and more.' },
 ]
 
 export default function EnglishPage() {
@@ -318,6 +329,7 @@ export default function EnglishPage() {
 
       {/* GUARANTEES */}
       <section id="guarantees" className="bg-[#1A3A3A] py-24 md:py-32">
+        <JsonLd data={faqPageSchema(`${SITE_URL}/en`, FAQS, 'en')} />
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal className="mx-auto max-w-2xl text-center mb-16">
             <p className="text-[#C9A84C] text-sm font-semibold tracking-widest uppercase mb-4">Full transparency</p>
@@ -325,14 +337,7 @@ export default function EnglishPage() {
             <p className="mt-4 text-white/60 text-lg">We know that trusting an online service requires certainty. Here is everything you need to know.</p>
           </Reveal>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { icon: '🔒', q: 'Is my data safe?', a: 'Yes. We use bank-level encryption to protect all your consular and personal information. We never share your data with third parties.' },
-              { icon: '📊', q: 'What if my profile score is low?', a: 'We connect you with a human advisor to build a personalized improvement strategy. We do not leave you alone — we work with you to strengthen your case.' },
-              { icon: '✅', q: 'Do you guarantee visa approval?', a: 'No one can guarantee the embassy decision. What we guarantee is preparing you with the strongest possible strategy to maximize your chances.' },
-              { icon: '🤖', q: 'How accurate is the AI evaluation?', a: 'Our tool analyzes your profile with consular criteria updated to 2026. It is a highly reliable diagnostic guide, backed by 15+ years of real experience.' },
-              { icon: '💬', q: 'Can I speak with a human advisor?', a: 'Always. After your AI evaluation, you can schedule a personalized consultation with one of our experts via WhatsApp or video call.' },
-              { icon: '🌍', q: 'Do you serve my country?', a: 'We serve clients in more than 25 countries including Honduras, Colombia, Mexico, Ecuador, Peru, Spain, Argentina, Chile, Guatemala and more.' },
-            ].map((faq, i) => (
+            {FAQS.map((faq, i) => (
               <Reveal key={faq.q} delay={i * 70}>
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-7 hover:bg-white/10 hover:border-[#C9A84C]/30 transition-all h-full flex flex-col">
                   <span className="text-3xl mb-4">{faq.icon}</span>

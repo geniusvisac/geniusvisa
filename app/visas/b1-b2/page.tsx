@@ -1,5 +1,7 @@
 import { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
+import { JsonLd } from '@/components/json-ld'
+import { faqPageSchema, breadcrumbSchema } from '@/lib/schema'
 
 export const metadata: Metadata = {
   title: 'Visa B1/B2 de Turismo y Negocios | Genius Visa Consultants',
@@ -53,6 +55,10 @@ const crossLinks = [
 export default function VisaB1B2() {
   return (
     <main className="bg-[#1A3A3A] min-h-screen">
+      <JsonLd data={[
+        faqPageSchema(`${SITE_URL}/visas/b1-b2`, faqs, 'es'),
+        breadcrumbSchema([{ name: 'Inicio', path: '' }, { name: 'Visa B1/B2', path: '/visas/b1-b2' }]),
+      ]} />
       <header className="fixed inset-x-0 top-0 z-50 bg-[#1A3A3A]/95 backdrop-blur-md shadow-lg">
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
           <a href="/" className="flex items-center gap-3">

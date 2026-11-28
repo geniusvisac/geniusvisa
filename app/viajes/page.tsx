@@ -5,6 +5,8 @@ import { WhatsappButton } from '@/components/whatsapp-button'
 import { HeroBackdrop } from '@/components/hero-backdrop'
 import { ProcessTrack, ProcessConnector } from '@/components/process-track'
 import { SITE_URL } from '@/lib/constants'
+import { JsonLd } from '@/components/json-ld'
+import { travelAgencySchema, breadcrumbSchema } from '@/lib/schema'
 
 export const metadata: Metadata = {
   title: 'Genius VC Travel | Viajes de Lujo a tu Medida · Honduras',
@@ -65,6 +67,7 @@ const TESTIMONIALS = [
 export default function ViajesPage() {
   return (
     <main className="bg-[#1A3A3A]">
+      <JsonLd data={[travelAgencySchema(), breadcrumbSchema([{ name: 'Inicio', path: '' }, { name: 'Genius VC Travel', path: '/viajes' }])]} />
 
       {/* NAVBAR */}
       <header className="fixed inset-x-0 top-0 z-50 bg-[#1A3A3A]/95 backdrop-blur-md shadow-lg">
