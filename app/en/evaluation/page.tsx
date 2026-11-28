@@ -29,6 +29,12 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Free AI Visa Profile Assessment | Genius Visa Consultants',
+    description: 'Assess your U.S. visa profile for free in 2 minutes. Our AI reviews your history, ties and finances and gives you a clear, personalized diagnosis.',
+    images: [`${SITE_URL}/images/viajero-genius-v2.png`],
+  },
 }
 
 export default function EvaluationPage() {

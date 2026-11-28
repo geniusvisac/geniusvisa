@@ -24,9 +24,15 @@ export const metadata: Metadata = {
         url: 'https://geniusvctravel.com/images/viajero-genius-v2.png',
         width: 1200,
         height: 630,
-        alt: 'Genius Visa Consultants - Tu Movilidad Global',
+        alt: 'Genius Visa Consultants - Your Global Mobility',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy | Genius Visa Consultants',
+    description: 'Privacy policy of Genius Visa Consultants and Genius VC Travel. Learn how we handle your personal data. Tegucigalpa, Honduras.',
+    images: [`${SITE_URL}/images/viajero-genius-v2.png`],
   },
 }
 
