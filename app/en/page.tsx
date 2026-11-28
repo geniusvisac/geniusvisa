@@ -31,9 +31,15 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/viajero-genius-v2.png`,
         width: 1200,
         height: 630,
-        alt: 'Genius Visa Consultants - Tu Movilidad Global',
+        alt: 'Genius Visa Consultants - Your Global Mobility',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Genius Visa Consultants | US Visa Experts · Honduras',
+    description: 'Over 15 years helping people obtain US visas B1/B2, F1, H1B and more. Free AI evaluation. Service in 25+ countries. Tegucigalpa, Honduras.',
+    images: [`${SITE_URL}/images/viajero-genius-v2.png`],
   },
 }
 

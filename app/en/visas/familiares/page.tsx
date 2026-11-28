@@ -27,9 +27,15 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/viajero-genius-v2.png`,
         width: 1200,
         height: 630,
-        alt: 'Genius Visa Consultants - Tu Movilidad Global',
+        alt: 'Genius Visa Consultants - Your Global Mobility',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Family Visas H4, F2, J2 | Genius Visa Consultants',
+    description: 'Reunite with your family in the United States. Dependent visas H4, F2 and J2 for spouse and children. Free evaluation. Tegucigalpa, Honduras.',
+    images: [`${SITE_URL}/images/viajero-genius-v2.png`],
   },
 }
 

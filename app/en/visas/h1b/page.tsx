@@ -27,9 +27,15 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/viajero-genius-v2.png`,
         width: 1200,
         height: 630,
-        alt: 'Genius Visa Consultants - Tu Movilidad Global',
+        alt: 'Genius Visa Consultants - Your Global Mobility',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'H1B Work Visa | Genius Visa Consultants',
+    description: 'Get expert advice for your H1B work visa to the United States. Work visa experts. Free evaluation. Tegucigalpa, Honduras.',
+    images: [`${SITE_URL}/images/viajero-genius-v2.png`],
   },
 }
 

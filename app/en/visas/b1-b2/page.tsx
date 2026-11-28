@@ -27,9 +27,15 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/viajero-genius-v2.png`,
         width: 1200,
         height: 630,
-        alt: 'Genius Visa Consultants - Tu Movilidad Global',
+        alt: 'Genius Visa Consultants - Your Global Mobility',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'B1/B2 Tourist and Business Visa | Genius Visa Consultants',
+    description: 'Get your US B1/B2 tourist and business visa with expert help. Free AI evaluation. Over 15 years of experience. Tegucigalpa, Honduras.',
+    images: [`${SITE_URL}/images/viajero-genius-v2.png`],
   },
 }
 
