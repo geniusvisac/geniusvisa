@@ -50,7 +50,6 @@ export function travelAgencySchema() {
     telephone: '+50497410936',
     email: 'geniusvisac@gmail.com',
     address: { '@type': 'PostalAddress', addressLocality: 'Tegucigalpa', addressCountry: 'HN' },
-    inLanguage: 'es',
     parentOrganization: { '@id': ORG_ID },
     sameAs: [
       'https://instagram.com/geniusvisac',
