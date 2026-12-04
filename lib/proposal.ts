@@ -90,6 +90,7 @@ const TERMS: string[] = [
   'Pagos y reembolsos: Los honorarios de asesoría y las tarifas gubernamentales del gobierno de Estados Unidos son descritos en la sección de inversión de este documento y son pactados de forma individual. Una vez iniciado el trámite ante el portal de Estados Unidos, no se realizan reembolsos.',
   'Tarifas gubernamentales de Estados Unidos: Las tarifas de procesamiento de visa son fijadas por el Gobierno de Estados Unidos y están sujetas a cambio sin previo aviso.',
   'Propiedad intelectual: Este documento y su formato son propiedad de Genius Visa Consultants. Prohibida su reproducción o distribución sin autorización escrita.',
+  'Autorización de uso de datos personales: El cliente autoriza a Genius Visa Consultants a recopilar, almacenar y utilizar sus datos personales y documentos únicamente para efectos de la gestión de su solicitud de visa. Estos datos podrán ser procesados tanto en herramientas propias de Genius como en herramientas de terceros con las que Genius mantiene contrato de uso, las cuales están obligadas a resguardar la confidencialidad de la información. Genius no venderá ni utilizará los datos con fines comerciales o de mercadeo, y los conservará solo el tiempo necesario, con acceso restringido. El cliente puede solicitar por escrito, en cualquier momento, el acceso, la corrección o la eliminación de sus datos.',
   'Ley aplicable: Estos términos se rigen por las leyes de la República de Honduras.',
   'Contacto: geniusvisac@gmail.com · +504 9741-0936 · Tegucigalpa, Honduras.',
 ]
@@ -197,6 +198,6 @@ export function buildProposal(d: SavedEvaluation & { history?: string }, optsIn:
     hours: 'Lunes a viernes 8am – 6pm | sábados 9am – 1pm | Tegucigalpa, Honduras',
     terms: TERMS,
     acceptance:
-      'Declaro que he leído, entendido y aceptado en su totalidad los Términos y Condiciones descritos en la sección anterior, así como el resumen de honorarios y pagos gubernamentales detallado en la sección de inversión de este documento, incluyendo la tarifa de procesamiento de visa y la tarifa de asesoría de Genius Visa Consultants. Me comprometo a cubrir la totalidad de dichas tarifas en los plazos acordados con mi asesor.',
+      'Declaro que he leído, entendido y aceptado en su totalidad los Términos y Condiciones descritos en la sección anterior, incluida la autorización de uso de mis datos personales, así como el resumen de honorarios y pagos gubernamentales detallado en la sección de inversión de este documento, incluyendo la tarifa de procesamiento de visa y la tarifa de asesoría de Genius Visa Consultants. Me comprometo a cubrir la totalidad de dichas tarifas en los plazos acordados con mi asesor.',
   }
 }
