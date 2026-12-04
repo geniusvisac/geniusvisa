@@ -16,7 +16,6 @@ import { About } from '@/components/about'
 import { Contact } from '@/components/contact'
 import { SiteFooter } from '@/components/site-footer'
 import { WhatsappButton } from '@/components/whatsapp-button'
-import { SocialProof } from '@/components/social-proof'
 import { ExitPopup } from '@/components/exit-popup'
 
 export const metadata: Metadata = {
@@ -64,7 +63,6 @@ export default function Page() {
       <About />
       <Contact />
       <SiteFooter />
-      <SocialProof />
       <WhatsappButton />
       <ExitPopup />
     </main>
