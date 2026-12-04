@@ -438,7 +438,7 @@ export default function PanelPage() {
                       <div className="mt-3 space-y-3">
                         <p className="text-[11px] text-white/45 leading-snug">Se adapta al propósito de {selected.name||'el cliente'} ({PL[selected.purpose]||selected.purpose||'—'}). Ajusta los valores antes de generarla.</p>
                         <div className="grid grid-cols-2 gap-2 text-xs">
-                          {([['people','Personas','1'],['fee','Honorarios por persona (L.)','3500'],['discount','Descuento (%)','10'],['consular','Tarifa consular por persona (US$)','185'],['days','Vigencia (días hábiles)','10']] as const).map(([k,label])=>(
+                          {([['people','Personas','1'],['fee','Honorarios por persona (L.)','4000'],['discount','Descuento (%)','10'],['consular','Tarifa consular por persona (US$)','185'],['days','Vigencia (días hábiles)','10']] as const).map(([k,label])=>(
                             <label key={k} className="block">
                               <span className="block text-white/45 mb-1">{label}</span>
                               <input type="number" inputMode="decimal" min={0} value={prop[k]} onChange={e=>setProp(v=>({...v,[k]:e.target.value}))}

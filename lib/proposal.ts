@@ -58,7 +58,7 @@ const VISA_SHORT: Record<Kind, string> = {
 export function defaultConsularFee(purpose?: string): number {
   return purpose === 'work' ? 205 : 185
 }
-export const DEFAULT_FEE_PER_PERSON = 3500
+export const DEFAULT_FEE_PER_PERSON = 4000
 export const DEFAULT_DISCOUNT_PCT = 10
 export const DEFAULT_VALID_DAYS = 10
 
@@ -101,7 +101,7 @@ const WHY = [
   'Especialistas en visas americanas',
   'Preparación para entrevista incluida',
   'Atención personalizada 1 a 1',
-  'Clientes en 25+ países atendidos',
+  'Clientes en 25+ países',
   'Proceso 100% transparente',
   'Seguimiento hasta obtener resultado',
 ]
