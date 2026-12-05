@@ -49,7 +49,7 @@ export const guideList: GuideMeta[] = [
   { slug: 'me-negaron-la-visa-americana', cardTitle: '¿Me negaron la visa americana? Qué hacer ahora', summary: 'Qué significan 214(b) y 221(g), si puedes volver a aplicar y qué errores evitar.' },
   { slug: 'documentos-visa-turista-b1-b2', cardTitle: '¿Qué documentos necesito para la visa de turista B1/B2?', summary: 'Documentos obligatorios y de respaldo, según si trabajas, tienes negocio o estudias.' },
   { slug: 'preguntas-entrevista-visa-americana', cardTitle: '¿Qué preguntas hacen en la entrevista de la visa?', summary: 'Las preguntas más comunes, cómo responder y los errores que más cuestan.' },
-  { slug: 'costo-tiempo-visa-americana-honduras', cardTitle: '¿Cuánto cuesta y cuánto tarda la visa americana?', summary: 'Tarifas oficiales, cargos nuevos, tiempos de espera y cómo no pagar de más.' },
+  { slug: 'costo-tiempo-visa-americana-honduras', cardTitle: '¿Cuánto cuesta la visa americana en Honduras?', summary: 'Precio de la cita y la visa, tarifas oficiales, tiempos de espera y cómo no pagar de más.' },
   { slug: 'visa-f1-estudiante-paso-a-paso', cardTitle: '¿Cómo obtener la visa F1 de estudiante?', summary: 'I-20, SEVIS, DS-160, fondos y entrevista: el camino completo para estudiar en EE. UU.' },
   { slug: 'visa-h1b-quien-puede-aplicar', cardTitle: '¿Cómo funciona la visa H-1B y quién puede aplicar?', summary: 'Requisitos, patrocinio del empleador, cupo anual y los cambios recientes en costos.' },
   { slug: 'visa-familiares-como-pedirla', cardTitle: '¿Cómo pedir la visa para mis familiares en EE. UU.?', summary: 'Peticiones familiares, visitas y visas para acompañantes, con los cambios de 2026.' },
@@ -340,10 +340,10 @@ export const guides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 5
   'costo-tiempo-visa-americana-honduras': {
     slug: 'costo-tiempo-visa-americana-honduras',
-    metaTitle: 'Costo y tiempo de la visa americana | Genius Visa',
-    title: '¿Cuánto cuesta y cuánto tarda la visa americana?',
+    metaTitle: 'Precio de la visa americana en Honduras 2026 | Genius Visa',
+    title: '¿Cuánto cuesta y cuánto tarda la visa americana en Honduras?',
     eyebrow: 'Guía para hondureños',
-    description: 'Cuánto cuesta la visa americana en 2026, qué costos adicionales considerar, cuánto tarda cada etapa y cómo evitar pagar de más. Información revisada en diciembre de 2026.',
+    description: 'Precio de la visa americana en Honduras en 2026: tarifa consular de 185 USD, costo de la cita, SEVIS para F1 y cuánto tarda cada etapa. Revisado en diciembre de 2026.',
     intro: 'El costo y el tiempo de la visa americana cambian con frecuencia, y hay datos sueltos por todas partes. Aquí separamos lo que es oficial de lo que todavía está en movimiento, para que sepas qué esperar y no pagues de más.',
     readMinutes: 6,
     quick: [
@@ -353,7 +353,7 @@ export const guides: Record<string, Guide> = {
     ],
     sections: [
       {
-        h2: 'Cuánto cuesta: las tarifas oficiales',
+        h2: 'Cuánto cuesta la cita y la visa en Honduras: tarifas oficiales',
         lead: 'Estos son los montos de referencia, revisados el 4 de diciembre de 2026. Los montos pueden cambiar: confirma siempre el valor vigente en la fuente oficial antes de pagar.',
         table: {
           caption: 'Tarifas de la visa americana para hondureños (USD). Verificado: 4 de diciembre de 2026.',

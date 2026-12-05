@@ -9,6 +9,7 @@ import { AiMockup } from '@/components/ai-mockup'
 import { AiEvaluation } from '@/components/ai-evaluation'
 import { Pricing } from '@/components/pricing'
 import { Guarantees } from '@/components/guarantees'
+import { GuidesTeaser } from '@/components/guides-teaser'
 import { TravelSection } from '@/components/travel-section'
 import { Mascot } from '@/components/mascot'
 import { Testimonials } from '@/components/testimonials'
@@ -57,6 +58,7 @@ export default function Page() {
       <AiEvaluation />
       <Pricing />
       <Guarantees />
+      <GuidesTeaser />
       <TravelSection />
       <Mascot />
       <Testimonials />
