@@ -348,8 +348,8 @@ export const guides: Record<string, Guide> = {
     intro: 'El costo y el tiempo de la visa americana cambian con frecuencia, y hay datos sueltos por todas partes. Aquí separamos lo que es oficial de lo que todavía está en movimiento, para que sepas qué esperar y no pagues de más.',
     readMinutes: 6,
     quick: [
-      'La tarifa consular de una visa B1/B2 o F1 es de 185 dólares y no se devuelve aunque te la nieguen.',
-      'La ley de julio de 2025 creó un cargo de 250 dólares (visa integrity fee) que se paga cuando la visa se emite; su cobro no ha sido uniforme, así que confirma si ya aplica en tu cita.',
+      'Para agendar tu cita pagas la tarifa consular de 185 dólares (B1/B2 o F1); no se devuelve aunque te la nieguen. Es el monto principal que se paga al solicitar.',
+      'La ley de julio de 2025 creó un cargo de 250 dólares (visa integrity fee) que se paga cuando la visa se emite; su cobro no ha sido uniforme y se cobra solo si la visa es aprobada. Confirma en la página de la Embajada en Honduras si ya se aplica.',
       'La visa F1 tiene además la tarifa SEVIS de 350 dólares.',
       'La espera por la cita ha variado desde pocos meses hasta más de un año; revisa el calendario oficial con frecuencia.',
     ],
