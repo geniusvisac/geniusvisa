@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/constants'
-import { UPDATED } from '@/lib/guides'
+import { guideUpdated } from '@/lib/guides'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -49,73 +49,73 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/guias/como-sacar-visa-americana-honduras`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('como-sacar-visa-americana-honduras')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/documentos-visa-turista-b1-b2`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('documentos-visa-turista-b1-b2')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/preguntas-entrevista-visa-americana`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('preguntas-entrevista-visa-americana')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/costo-tiempo-visa-americana-honduras`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('costo-tiempo-visa-americana-honduras')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/visa-f1-estudiante-paso-a-paso`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('visa-f1-estudiante-paso-a-paso')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/visa-h1b-quien-puede-aplicar`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('visa-h1b-quien-puede-aplicar')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/visa-familiares-como-pedirla`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('visa-familiares-como-pedirla')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/como-elegir-asesor-de-visas`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('como-elegir-asesor-de-visas')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/como-llenar-ds-160-sin-errores`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('como-llenar-ds-160-sin-errores')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/evaluacion-gratis-visa-americana-con-ia`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('evaluacion-gratis-visa-americana-con-ia')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/riesgo-de-rechazo-visa-perfil`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('riesgo-de-rechazo-visa-perfil')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/guias/me-negaron-la-visa-americana`,
-      lastModified: new Date(UPDATED),
+      lastModified: new Date(guideUpdated('me-negaron-la-visa-americana')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },

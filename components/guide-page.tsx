@@ -1,5 +1,5 @@
 import { SITE_URL } from '@/lib/constants'
-import { guides, guideList, guideUrl, PUBLISHED, UPDATED, AUTHOR } from '@/lib/guides'
+import { guides, guideList, guideUrl, PUBLISHED, guideUpdated, AUTHOR } from '@/lib/guides'
 
 const EVAL_URL = '/evaluacion'
 
@@ -109,7 +109,7 @@ export default function GuidePage({ slug }: { slug: string }) {
         description: g.description,
         inLanguage: 'es',
         datePublished: PUBLISHED,
-        dateModified: UPDATED,
+        dateModified: guideUpdated(slug),
         mainEntityOfPage: url,
         image: `${SITE_URL}/images/viajero-genius-v2.png`,
         author: {
@@ -161,7 +161,7 @@ export default function GuidePage({ slug }: { slug: string }) {
           <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed mb-4">{g.intro}</p>
           <p className="text-white/50 text-sm mb-1">Por <strong className="text-white/80">{AUTHOR.name}</strong>, {AUTHOR.role.toLowerCase()}</p>
           <p className="text-white/40 text-xs">
-            Publicado: <time dateTime={PUBLISHED}>{fechaLarga(PUBLISHED)}</time> · Revisado: <time dateTime={UPDATED}>{fechaLarga(UPDATED)}</time> · Lectura de {g.readMinutes} minutos
+            Publicado: <time dateTime={PUBLISHED}>{fechaLarga(PUBLISHED)}</time> · Revisado: <time dateTime={guideUpdated(slug)}>{fechaLarga(guideUpdated(slug))}</time> · Lectura de {g.readMinutes} minutos
           </p>
         </div>
       </section>
