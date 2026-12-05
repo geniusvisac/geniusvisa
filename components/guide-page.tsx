@@ -1,7 +1,13 @@
 import { SITE_URL } from '@/lib/constants'
-import { guides, guideList, guideUrl, PUBLISHED, UPDATED } from '@/lib/guides'
+import { guides, guideList, guideUrl, PUBLISHED, UPDATED, AUTHOR } from '@/lib/guides'
 
 const EVAL_URL = '/evaluacion'
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+function fechaLarga(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${d} de ${MESES[m - 1]} de ${y}`
+}
 const WA_URL = 'https://wa.me/50497410936'
 const ACCENT = '#C9A84C'
 
@@ -71,8 +77,8 @@ export function HelpBlock({ title, intro, points }: { title: string; intro: stri
   return (
     <section className="bg-[#1A3A3A] py-20 px-6">
       <div className="max-w-4xl mx-auto">
-        <span className="inline-block text-sm font-semibold tracking-widest uppercase mb-3" style={{ color: ACCENT }}>Cómo te ayuda Genius</span>
-        <h2 className="font-heading text-3xl text-white font-bold mb-4">{title}</h2>
+        <h2 className="inline-block text-sm font-semibold tracking-widest uppercase mb-3" style={{ color: ACCENT }}>Cómo te ayuda Genius</h2>
+        <h3 className="font-heading text-3xl text-white font-bold mb-4">{title}</h3>
         <p className="text-white/70 leading-relaxed mb-8 max-w-3xl">{intro}</p>
         <div className="grid md:grid-cols-2 gap-4 mb-8">
           {points.map((pt) => (
@@ -106,7 +112,13 @@ export default function GuidePage({ slug }: { slug: string }) {
         dateModified: UPDATED,
         mainEntityOfPage: url,
         image: `${SITE_URL}/images/viajero-genius-v2.png`,
-        author: { '@type': 'Organization', name: 'Genius Visa Consultants', url: SITE_URL },
+        author: {
+          '@type': 'Person',
+          name: AUTHOR.name,
+          jobTitle: AUTHOR.role,
+          description: AUTHOR.bio,
+          worksFor: { '@type': 'Organization', name: 'Genius Visa Consultants', url: SITE_URL },
+        },
         publisher: {
           '@type': 'Organization',
           name: 'Genius Visa Consultants',
@@ -147,7 +159,10 @@ export default function GuidePage({ slug }: { slug: string }) {
           <span className="inline-block text-sm font-semibold tracking-widest uppercase mb-4" style={{ color: ACCENT }}>{g.eyebrow}</span>
           <h1 className="font-heading text-4xl md:text-5xl text-white font-bold leading-tight mb-6">{g.title}</h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed mb-4">{g.intro}</p>
-          <p className="text-white/40 text-xs">Actualizado: noviembre de 2026 · Lectura de {g.readMinutes} minutos</p>
+          <p className="text-white/50 text-sm mb-1">Por <strong className="text-white/80">{AUTHOR.name}</strong>, {AUTHOR.role.toLowerCase()}</p>
+          <p className="text-white/40 text-xs">
+            Publicado: <time dateTime={PUBLISHED}>{fechaLarga(PUBLISHED)}</time> · Revisado: <time dateTime={UPDATED}>{fechaLarga(UPDATED)}</time> · Lectura de {g.readMinutes} minutos
+          </p>
         </div>
       </section>
 
@@ -177,6 +192,32 @@ export default function GuidePage({ slug }: { slug: string }) {
                 <p key={p} className="text-[#1A3A3A]/70 leading-relaxed mb-4 max-w-3xl">{p}</p>
               ))}
 
+              {s.table && (
+                <div className="overflow-x-auto mt-2 mb-8 rounded-2xl shadow-sm">
+                  <table className={`w-full text-left text-sm ${light ? 'bg-white' : 'bg-[#F8F6F1]'}`}>
+                    {s.table.caption && <caption className="text-left px-5 py-3 text-xs text-[#1A3A3A]/60">{s.table.caption}</caption>}
+                    <thead>
+                      <tr className="bg-[#1A3A3A] text-white">
+                        {s.table.head.map((h) => (
+                          <th key={h} scope="col" className="px-5 py-3 font-semibold">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.table.rows.map((r) => (
+                        <tr key={r[0]} className="border-t border-[#1A3A3A]/10 align-top">
+                          {r.map((c, i) => (
+                            i === 0
+                              ? <th key={i} scope="row" className="px-5 py-4 font-semibold text-[#1A3A3A]">{c}</th>
+                              : <td key={i} className="px-5 py-4 text-[#1A3A3A]/75 leading-relaxed">{c}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
               {s.cards && (
                 <div className="grid md:grid-cols-2 gap-5 mt-2">
                   {s.cards.map((c) => (
@@ -203,14 +244,14 @@ export default function GuidePage({ slug }: { slug: string }) {
               )}
 
               {s.bullets && (
-                <div className="grid md:grid-cols-2 gap-4 mt-2">
+                <ul className="grid md:grid-cols-2 gap-4 mt-2 list-none p-0">
                   {s.bullets.map((b) => (
-                    <div key={b} className={`flex items-start gap-3 p-4 ${light ? 'bg-white' : 'bg-[#F8F6F1]'} rounded-xl`}>
-                      <span className="font-bold mt-0.5" style={{ color: ACCENT }}>•</span>
-                      <p className="text-[#1A3A3A]/75 text-sm leading-relaxed">{b}</p>
-                    </div>
+                    <li key={b} className={`flex items-start gap-3 p-4 ${light ? 'bg-white' : 'bg-[#F8F6F1]'} rounded-xl`}>
+                      <span aria-hidden="true" className="font-bold mt-0.5" style={{ color: ACCENT }}>•</span>
+                      <span className="text-[#1A3A3A]/75 text-sm leading-relaxed">{b}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               )}
 
               {s.note && (

@@ -10,6 +10,7 @@ export type Section = {
   steps?: Step[]
   cards?: Step[]
   note?: string
+  table?: { caption?: string; head: string[]; rows: string[][] }
 }
 export type Faq = { q: string; a: string }
 export type Guide = {
@@ -33,9 +34,16 @@ export type Guide = {
 export type GuideMeta = { slug: string; cardTitle: string; summary: string }
 
 export const PUBLISHED = '2026-11-18'
-export const UPDATED = '2026-11-18'
+export const UPDATED = '2026-12-04'
 
-// Listado de las 10 guías (la guía "me-negaron-la-visa-americana" tiene su propia página).
+// Autor visible y firmado en todas las guías (E-E-A-T).
+export const AUTHOR = {
+  name: 'Miguel Ávila G.',
+  role: 'Fundador de Genius Visa Consultants',
+  bio: 'Más de 15 años de experiencia orientando a solicitantes de visa americana en Honduras y Latinoamérica.',
+}
+
+// Listado de las 12 guías (la guía "me-negaron-la-visa-americana" tiene su propia página).
 export const guideList: GuideMeta[] = [
   { slug: 'como-sacar-visa-americana-honduras', cardTitle: '¿Cómo sacar la visa americana desde Honduras?', summary: 'El proceso completo: DS-160, pago, cita en la Embajada y entrevista, paso a paso.' },
   { slug: 'me-negaron-la-visa-americana', cardTitle: '¿Me negaron la visa americana? Qué hacer ahora', summary: 'Qué significan 214(b) y 221(g), si puedes volver a aplicar y qué errores evitar.' },
@@ -43,9 +51,11 @@ export const guideList: GuideMeta[] = [
   { slug: 'preguntas-entrevista-visa-americana', cardTitle: '¿Qué preguntas hacen en la entrevista de la visa?', summary: 'Las preguntas más comunes, cómo responder y los errores que más cuestan.' },
   { slug: 'costo-tiempo-visa-americana-honduras', cardTitle: '¿Cuánto cuesta y cuánto tarda la visa americana?', summary: 'Tarifas oficiales, cargos nuevos, tiempos de espera y cómo no pagar de más.' },
   { slug: 'visa-f1-estudiante-paso-a-paso', cardTitle: '¿Cómo obtener la visa F1 de estudiante?', summary: 'I-20, SEVIS, DS-160, fondos y entrevista: el camino completo para estudiar en EE. UU.' },
-  { slug: 'visa-h1b-quien-puede-aplicar', cardTitle: '¿Cómo funciona la visa H1B y quién puede aplicar?', summary: 'Requisitos, patrocinio del empleador, cupo anual y los cambios recientes en costos.' },
+  { slug: 'visa-h1b-quien-puede-aplicar', cardTitle: '¿Cómo funciona la visa H-1B y quién puede aplicar?', summary: 'Requisitos, patrocinio del empleador, cupo anual y los cambios recientes en costos.' },
   { slug: 'visa-familiares-como-pedirla', cardTitle: '¿Cómo pedir la visa para mis familiares en EE. UU.?', summary: 'Peticiones familiares, visitas y visas para acompañantes, con los cambios de 2026.' },
   { slug: 'como-elegir-asesor-de-visas', cardTitle: '¿Vale la pena contratar un asesor de visas?', summary: 'Cuándo conviene, señales de confianza, alertas de estafa y preguntas para hacer antes de pagar.' },
+  { slug: 'como-llenar-ds-160-sin-errores', cardTitle: '¿Cómo llenar el DS-160 sin errores?', summary: 'Los datos que más se equivocan, cómo guardar tu avance y qué hacer si te equivocas.' },
+  { slug: 'evaluacion-gratis-visa-americana-con-ia', cardTitle: '¿Cómo funciona la evaluación gratis de visa con IA?', summary: 'Qué analiza, qué no puede decirte y cómo sacarle provecho antes de pagar la tarifa.' },
   { slug: 'riesgo-de-rechazo-visa-perfil', cardTitle: '¿Cómo saber si mi perfil tiene riesgo de rechazo?', summary: 'Qué mira el oficial y una autoevaluación para fortalecer tu perfil antes de aplicar.' },
 ]
 
@@ -53,12 +63,16 @@ const SRC_VISAS = { label: 'Departamento de Estado de EE. UU. — Visas', url: '
 const SRC_DENIALS = { label: 'Departamento de Estado de EE. UU. — Visa Denials', url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-denials.html' }
 const SRC_DS160 = { label: 'Formulario DS-160 (sistema CEAC)', url: 'https://ceac.state.gov/genniv/' }
 const SRC_SEVIS = { label: 'Pago de la tarifa SEVIS I-901', url: 'https://www.fmjfee.com' }
+const SRC_FEES = { label: 'Departamento de Estado — Fees for Visa Services', url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html' }
+const SRC_H1B_FEE = { label: 'Columbia ISSO — Proclamación H-1B y orden judicial (1 oct. 2026)', url: 'https://isso.columbia.edu/news/white-house-issues-new-h-1b-proclamation-and-executive-order' }
+const SRC_H1B_FRAGOMEN = { label: 'Fragomen — Cargo de 100,000 USD extendido, bloqueado por tribunal (18 sep. 2026)', url: 'https://www.fragomen.com/insights/united-states-president-trump-extends-dollar100000-h-1b-fee-but-policy-currently-vacated-by-court-order.html' }
+const SRC_PAUSE = { label: 'Departamento de Estado — Actualización sobre visas de inmigrante (21 ago. 2026)', url: 'https://travel.state.gov/content/tsg_aem/us/en/home/newsroom/visas/2026/immigrant-visa-processing-updates-for-nationalities-at-high-risk-of-public-benefits-usage.html' }
 const SRC_USCIS = { label: 'USCIS — Servicios de inmigración', url: 'https://www.uscis.gov' }
 
 const ALL_VISAS = [
   { label: 'Visa de turista B1/B2', href: '/visas/b1-b2' },
   { label: 'Visa F1 de estudiante', href: '/visas/f1' },
-  { label: 'Visa H1B de trabajo', href: '/visas/h1b' },
+  { label: 'Visa H-1B de trabajo', href: '/visas/h1b' },
   { label: 'Visas familiares', href: '/visas/familiares' },
 ]
 
@@ -73,7 +87,7 @@ export const guides: Record<string, Guide> = {
     intro: 'Sacar la visa americana desde Honduras combina un trámite en línea y una entrevista presencial en la Embajada de Tegucigalpa. No es complicado, pero un dato mal escrito o un código que no coincide puede costarte meses. Aquí tienes el proceso completo, en orden.',
     readMinutes: 7,
     quick: [
-      'Elige la visa según tu propósito: turismo y negocios (B1/B2), estudios (F1), trabajo (H1B) o familiares.',
+      'Elige la visa según tu propósito: turismo y negocios (B1/B2), estudios (F1), trabajo (H-1B) o familiares.',
       'Llena el formulario DS-160 en línea con datos exactos y guarda la hoja de confirmación con su código de barras.',
       'Registra tu perfil en el sistema de citas de la Embajada de EE. UU. en Honduras, paga la tarifa consular y agenda tu entrevista.',
       'Asiste a la entrevista en Tegucigalpa con tu pasaporte, la confirmación del DS-160, el comprobante de pago y los documentos que respalden tu historia.',
@@ -86,7 +100,7 @@ export const guides: Record<string, Guide> = {
         cards: [
           { title: 'Turismo o negocios (B1/B2)', desc: 'Para pasear, visitar familiares, asistir a reuniones o ferias, sin trabajar para una empresa de EE. UU.' },
           { title: 'Estudios (F1)', desc: 'Para estudiar tiempo completo en una escuela o universidad aprobada. Empieza con la admisión y el documento I-20.' },
-          { title: 'Trabajo (H1B)', desc: 'Para trabajar en EE. UU. con una empresa que te patrocine. Tú no puedes solicitarla por tu cuenta.' },
+          { title: 'Trabajo (H-1B)', desc: 'Para trabajar en EE. UU. con una empresa que te patrocine. Tú no puedes solicitarla por tu cuenta.' },
           { title: 'Familiares', desc: 'Peticiones de un familiar ciudadano o residente, o visas para acompañar a quien trabaja o estudia allá.' },
         ],
       },
@@ -328,28 +342,35 @@ export const guides: Record<string, Guide> = {
   'costo-tiempo-visa-americana-honduras': {
     slug: 'costo-tiempo-visa-americana-honduras',
     metaTitle: 'Costo y tiempo de la visa americana | Genius Visa',
-    title: '¿Cuánto cuesta y cuánto tarda la visa americana en Honduras?',
+    title: '¿Cuánto cuesta y cuánto tarda la visa americana?',
     eyebrow: 'Guía para hondureños',
-    description: 'Cuánto cuesta la visa americana en 2026, qué cargos adicionales existen, cuánto tarda cada etapa y cómo evitar pagar de más. Información de noviembre de 2026.',
+    description: 'Cuánto cuesta la visa americana en 2026, qué cargos adicionales existen, cuánto tarda cada etapa y cómo evitar pagar de más. Información revisada en diciembre de 2026.',
     intro: 'El costo y el tiempo de la visa americana cambian con frecuencia, y hay datos sueltos por todas partes. Aquí separamos lo que es oficial de lo que todavía está en movimiento, para que sepas qué esperar y no pagues de más.',
     readMinutes: 6,
     quick: [
       'La tarifa consular de una visa B1/B2 o F1 es de 185 dólares y no se devuelve aunque te la nieguen.',
-      'La ley de 2025 creó un cargo de 250 dólares (visa integrity fee) que se paga cuando la visa se emite; su aplicación ha sido gradual, así que confirma si ya aplica a tu caso.',
+      'La ley de julio de 2025 creó un cargo de 250 dólares (visa integrity fee) que se paga cuando la visa se emite; su cobro no ha sido uniforme, así que confirma si ya aplica en tu cita.',
       'La visa F1 tiene además la tarifa SEVIS de 350 dólares.',
       'La espera por la cita ha variado desde pocos meses hasta más de un año; revisa el calendario oficial con frecuencia.',
     ],
     sections: [
       {
         h2: 'Cuánto cuesta: las tarifas oficiales',
-        lead: 'Estos son los montos de referencia a noviembre de 2026. Confirma siempre el valor vigente en los sitios oficiales antes de pagar.',
+        lead: 'Estos son los montos de referencia, revisados el 4 de diciembre de 2026. Los montos pueden cambiar: confirma siempre el valor vigente en la fuente oficial antes de pagar.',
+        table: {
+          caption: 'Tarifas de la visa americana para hondureños (USD). Verificado: 4 de diciembre de 2026.',
+          head: ['Concepto', 'Monto', 'Quién paga y cuándo', 'Fuente oficial'],
+          rows: [
+            ['Tarifa consular (MRV) — B1/B2, F, M, J', '185 USD', 'Todo solicitante, antes de la entrevista. No se devuelve si te niegan la visa.', 'travel.state.gov, Fees for Visa Services'],
+            ['Tarifa SEVIS I-901 — F-1 y M-1', '350 USD', 'Estudiantes, después de recibir el I-20 y antes de la entrevista.', 'Portal oficial de pago SEVIS (fmjfee.com)'],
+            ['Cargo de integridad de visa (visa integrity fee)', '250 USD, ajustable por inflación', 'Casi todo solicitante de visa de no inmigrante, incluidos dependientes. Se cobra al emitirse la visa. Su implementación ha sido irregular.', 'Ley del 4 de julio de 2025; confirmar en travel.state.gov'],
+          ],
+        },
         cards: [
-          { title: 'Tarifa consular (MRV): 185 dólares', desc: 'Es el costo de la solicitud en visas como B1/B2 y F1. Se paga antes de la entrevista y no se devuelve si te la niegan.' },
-          { title: 'Cargo de integridad de visa: 250 dólares', desc: 'Creado por ley en 2025 para casi todas las visas de no inmigrante, incluidos los dependientes. Se cobra cuando la visa se emite. Su implementación ha sido gradual: verifica cuándo y cómo se paga.' },
-          { title: 'Tarifa SEVIS: 350 dólares (solo F1)', desc: 'La pagan los estudiantes con visa F1 y M1 después de recibir su I-20 y antes de la entrevista.' },
-          { title: 'Visas de trabajo: costos del empleador', desc: 'En visas como la H1B, el empleador presenta una petición con costos propios. Eso es distinto de la tarifa consular del solicitante.' },
+          { title: 'Visas de trabajo: costos del empleador', desc: 'En visas como la H-1B, el empleador presenta una petición con costos propios. Eso es distinto de la tarifa consular del solicitante.' },
+          { title: 'El cargo de 250 dólares: qué confirmar', desc: 'La ley lo estableció, pero distintos consulados han empezado a cobrarlo en momentos diferentes y el mecanismo de reembolso sigue sin definirse. Antes de tu cita, revisa la página de tarifas del Departamento de Estado y la de la Embajada.' },
         ],
-        note: 'Con ambos cargos, una visa de turista podría llegar a 435 dólares por persona. Los menores también pagan.',
+        note: 'Si se cobran los tres conceptos, una visa de turista llegaría a 435 dólares por persona (185 + 250). Los menores también pagan.',
       },
       {
         h2: 'Costos que casi nadie cuenta',
@@ -387,7 +408,7 @@ export const guides: Record<string, Guide> = {
       { q: '¿Los menores de edad también pagan?', a: 'Sí. La tarifa consular se paga por solicitante, y el cargo de integridad también aplica a dependientes.' },
       { q: '¿Cuánto tarda hoy una cita en Honduras?', a: 'Cambia constantemente. Consulta el calendario del sistema de citas de la Embajada y la herramienta de tiempos de espera del Departamento de Estado el mismo día que vayas a planear.' },
     ],
-    sources: [SRC_VISAS, SRC_SEVIS],
+    sources: [SRC_FEES, SRC_VISAS, SRC_SEVIS],
     related: ['como-sacar-visa-americana-honduras', 'visa-f1-estudiante-paso-a-paso', 'visa-h1b-quien-puede-aplicar', 'como-elegir-asesor-de-visas'],
     visaLinks: ALL_VISAS,
     ctaTitle: 'Antes de pagar, revisa tu perfil',
@@ -410,7 +431,7 @@ export const guides: Record<string, Guide> = {
     readMinutes: 7,
     quick: [
       'Primero la admisión: una institución aprobada (SEVP) te emite el formulario I-20.',
-      'Pagas la tarifa SEVIS de 350 dólares y la tarifa consular de 185 dólares.',
+      'Pagas la tarifa SEVIS de 350 dólares y la tarifa consular de 185 dólares (más el cargo de integridad de 250 si ya se cobra en tu cita).',
       'Llenas el DS-160, agendas y asistes a la entrevista con tu I-20 y tus pruebas de fondos.',
       'Puedes recibir la visa hasta 365 días antes del inicio del programa, pero solo entrar a EE. UU. hasta 30 días antes.',
     ],
@@ -435,13 +456,29 @@ export const guides: Record<string, Guide> = {
         ],
       },
       {
-        h2: 'Dinero: cómo demostrar que puedes pagar tus estudios',
+        h2: 'Dinero: cuánto debes demostrar y cómo',
+        lead: 'No existe una cifra mínima universal. La referencia es el costo estimado que tu escuela escribe en el I-20: matrícula más gastos de vida del primer año. Debes mostrar que puedes cubrir ese primer año y que cuentas con acceso a fondos para el resto del programa.',
         bullets: [
           'Debes mostrar de dónde saldrá el dinero para estudios y vida: familia, ahorros, beca o patrocinio.',
           'Los montos deben ser coherentes con los costos que aparecen en tu I-20.',
           'Estados de cuenta recientes y cartas de patrocinio, con documentos de quien paga.',
           'Evita depósitos grandes de último momento que no puedas justificar.',
+          'Si hay beca, incluye la carta oficial con el monto y lo que cubre; si hay patrocinador, su carta y sus estados de cuenta.',
         ],
+        note: 'La cifra exacta de tu caso sale de tu I-20, no de una regla general: si alguien te promete un monto “mágico” que garantiza la visa, desconfía. Ninguna cantidad garantiza la aprobación.',
+      },
+      {
+        h2: 'Tiempos: qué esperar en cada etapa',
+        table: {
+          head: ['Etapa', 'Tiempo de referencia', 'Qué considerar'],
+          rows: [
+            ['Admisión e I-20', 'Lo define la escuela', 'Pregunta a la institución cuándo emite el I-20 y a qué fecha de inicio corresponde.'],
+            ['Pago SEVIS', 'Al menos 3 días antes de la entrevista', 'Guarda el recibo; tu pago debe estar registrado el día de la cita.'],
+            ['Cita en la Embajada', 'Variable: de meses a más de un año', 'Consulta la herramienta de tiempos de espera del Departamento de Estado el mismo día que planees.'],
+            ['Emisión de la visa', 'Hasta 365 días antes del inicio del programa', 'Puedes tener la visa con casi un año de anticipación.'],
+            ['Viaje a EE. UU.', 'Desde 30 días antes del inicio del I-20', 'No puedes entrar antes, aunque la visa ya esté emitida.'],
+          ],
+        },
       },
       {
         h2: 'El punto más delicado: demostrar que volverás',
@@ -473,17 +510,17 @@ export const guides: Record<string, Guide> = {
     faqs: [
       { q: '¿Con cuánta anticipación puedo sacar la visa F1?', a: 'La visa puede emitirse hasta 365 días antes del inicio de tu programa. Agenda con mucha anticipación, porque las esperas por cita han sido largas.' },
       { q: '¿Cuándo puedo viajar a Estados Unidos?', a: 'No antes de 30 días previos a la fecha de inicio que aparece en tu I-20, aunque tu visa ya esté emitida.' },
-      { q: '¿Cuánto cuesta en total?', a: 'La tarifa SEVIS (350 dólares) y la tarifa consular (185 dólares) suman 535 dólares. Además existe un cargo de integridad de visa de 250 dólares que se cobra cuando la visa se emite; confirma si ya aplica en tu caso.' },
+      { q: '¿Cuánto cuesta en total?', a: 'La tarifa SEVIS (350 dólares) y la tarifa consular (185 dólares) suman 535 dólares. Además, la ley creó un cargo de integridad de visa de 250 dólares que se cobra cuando la visa se emite; su cobro no ha sido uniforme, así que confirma si aplica en tu cita. Fuente: travel.state.gov, a diciembre de 2026.' },
       { q: '¿Necesito hablar inglés para la entrevista?', a: 'Los requisitos de idioma los fija cada institución. En la entrevista el oficial evalúa que entiendas lo que se te pregunta y que puedas explicar tu plan de estudios con claridad.' },
       { q: '¿Qué pasa si me niegan la visa F1?', a: 'No se apela, pero puedes volver a aplicar con una solicitud nueva si tienes algo distinto que mostrar. Lee nuestra guía sobre qué hacer después de una negativa.' },
     ],
-    sources: [SRC_VISAS, SRC_SEVIS, SRC_DS160],
+    sources: [SRC_FEES, SRC_VISAS, SRC_SEVIS, SRC_DS160],
     related: ['costo-tiempo-visa-americana-honduras', 'preguntas-entrevista-visa-americana', 'riesgo-de-rechazo-visa-perfil', 'como-sacar-visa-americana-honduras'],
     visaLinks: [
       { label: 'Visa F1 de estudiante', href: '/visas/f1' },
       { label: 'Visas familiares', href: '/visas/familiares' },
       { label: 'Visa de turista B1/B2', href: '/visas/b1-b2' },
-      { label: 'Visa H1B de trabajo', href: '/visas/h1b' },
+      { label: 'Visa H-1B de trabajo', href: '/visas/h1b' },
     ],
     ctaTitle: '¿Listo para estudiar en Estados Unidos?',
     ctaText: 'Evalúa tu perfil gratis y un asesor te ayuda a preparar tu plan de estudios, tus fondos y tu entrevista.',
@@ -497,17 +534,17 @@ export const guides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 7
   'visa-h1b-quien-puede-aplicar': {
     slug: 'visa-h1b-quien-puede-aplicar',
-    metaTitle: 'Visa H1B: quién puede aplicar y cómo | Genius Visa',
-    title: '¿Cómo funciona la visa H1B y quién puede aplicar?',
+    metaTitle: 'Visa H-1B: quién puede aplicar y cómo | Genius Visa',
+    title: '¿Cómo funciona la visa H-1B y quién puede aplicar?',
     eyebrow: 'Guía para profesionales',
-    description: 'Qué es la visa H1B, quién puede aplicar, cómo funciona el patrocinio del empleador, el cupo anual y los cambios recientes en costos. Guía de noviembre de 2026.',
-    intro: 'La H1B es una visa de trabajo temporal para ocupaciones especializadas. Tiene una particularidad que sorprende a muchos: no la solicitas tú, la solicita una empresa de Estados Unidos que decide patrocinarte. Aquí entenderás cómo funciona, quién puede aplicar y qué está cambiando en 2026.',
+    description: 'Qué es la visa H-1B, quién puede aplicar, cómo funciona el patrocinio del empleador, el cupo anual y los cambios recientes en costos. Guía revisada en diciembre de 2026.',
+    intro: 'La H-1B es una visa de trabajo temporal para ocupaciones especializadas. Tiene una particularidad que sorprende a muchos: no la solicitas tú, la solicita una empresa de Estados Unidos que decide patrocinarte. Aquí entenderás cómo funciona, quién puede aplicar y qué está cambiando en 2026.',
     readMinutes: 7,
     quick: [
-      'La H1B la solicita un empleador de EE. UU. a tu nombre; no puedes pedirla por tu cuenta.',
+      'La H-1B la solicita un empleador de EE. UU. a tu nombre; no puedes pedirla por tu cuenta.',
       'Es para ocupaciones especializadas, que normalmente exigen un título universitario relacionado con el puesto.',
       'Existe un cupo anual y un proceso de registro y selección que suele hacerse en marzo.',
-      'Hay una medida de 100,000 dólares para ciertas peticiones nuevas de personas fuera de EE. UU. que está en disputa judicial y cambia con frecuencia. Confirma con el empleador antes de decidir.',
+      'Existe un pago de 100,000 dólares para ciertas peticiones nuevas de personas fuera de EE. UU. Fue extendido hasta el 21 de septiembre de 2027, pero tribunales federales lo tienen bloqueado y la apelación sigue abierta (revisado el 4 de diciembre de 2026). Confirma con el empleador.',
     ],
     sections: [
       {
@@ -518,7 +555,7 @@ export const guides: Record<string, Guide> = {
           'Debes cumplir los requisitos del puesto, con estudios y experiencia que lo respalden.',
           'La empresa paga salario según el nivel que exige la ley para ese puesto y lugar.',
         ],
-        note: 'La H1B no se compra ni se consigue pagando a un intermediario. Quien te cobre por “darte” una visa de trabajo probablemente es una estafa.',
+        note: 'La H-1B no se compra ni se consigue pagando a un intermediario. Quien te cobre por “darte” una visa de trabajo probablemente es una estafa.',
       },
       {
         h2: 'Cómo es el proceso',
@@ -534,7 +571,8 @@ export const guides: Record<string, Guide> = {
       {
         h2: 'Lo que está cambiando: costos y medidas en 2026',
         bullets: [
-          'En septiembre de 2025 se impuso un pago de 100,000 dólares para ciertas peticiones nuevas de personas que están fuera de EE. UU. En septiembre de 2026 la medida se extendió hasta septiembre de 2027, y ha estado en disputa en los tribunales.',
+          'El 19 de septiembre de 2025 se impuso un pago de 100,000 dólares para ciertas peticiones nuevas de personas que están fuera de EE. UU. (Proclamación 10973). El 18 de septiembre de 2026 la medida se extendió hasta el 21 de septiembre de 2027 (Proclamación 11069).',
+          'Un tribunal federal de Massachusetts anuló en junio de 2026 la política que lo aplicaba, el Primer Circuito negó pausar esa decisión en julio y otro tribunal, en California, bloqueó su aplicación el 30 de septiembre de 2026. La apelación del gobierno sigue pendiente, por lo que la situación puede cambiar.',
           'La medida no se aplica de la misma forma a quienes ya están dentro de EE. UU. y cambian de estatus o renuevan.',
           'También hay propuestas de nuevas tarifas para peticiones sujetas al cupo anual.',
           'Por eso, antes de aceptar una oferta, confirma con el empleador y su abogado qué costos y reglas aplican a tu caso hoy.',
@@ -558,16 +596,16 @@ export const guides: Record<string, Guide> = {
       },
     ],
     faqs: [
-      { q: '¿Puedo aplicar a la H1B por mi cuenta?', a: 'No. La petición la presenta un empleador de EE. UU. en tu nombre. Lo que tú haces es cumplir los requisitos del puesto y completar tu parte del trámite consular.' },
-      { q: '¿Qué es la lotería de la H1B?', a: 'Es el proceso de selección del cupo anual. Como hay más registros que cupos, se selecciona una parte de los candidatos que las empresas registran, normalmente en marzo.' },
-      { q: '¿Cuánto cuesta una visa H1B?', a: 'Casi todos los costos de la petición los paga el empleador. Además, existe una medida de 100,000 dólares para ciertas peticiones nuevas de personas fuera de EE. UU., en disputa judicial. Confirma lo vigente con la empresa.' },
-      { q: '¿Cuánto dura la H1B?', a: 'Normalmente se otorga por hasta tres años y puede prorrogarse hasta un máximo general de seis, con excepciones.' },
+      { q: '¿Puedo aplicar a la H-1B por mi cuenta?', a: 'No. La petición la presenta un empleador de EE. UU. en tu nombre. Lo que tú haces es cumplir los requisitos del puesto y completar tu parte del trámite consular.' },
+      { q: '¿Qué es la lotería de la H-1B?', a: 'Es el proceso de selección del cupo anual. Como hay más registros que cupos, se selecciona una parte de los candidatos que las empresas registran, normalmente en marzo.' },
+      { q: '¿Cuánto cuesta una visa H-1B?', a: 'Casi todos los costos de la petición los paga el empleador. Existe además un pago de 100,000 dólares para ciertas peticiones nuevas de personas fuera de EE. UU., extendido hasta septiembre de 2027 pero bloqueado por órdenes judiciales a diciembre de 2026. Confirma lo vigente con la empresa y su abogado.' },
+      { q: '¿Cuánto dura la H-1B?', a: 'Normalmente se otorga por hasta tres años y puede prorrogarse hasta un máximo general de seis, con excepciones.' },
       { q: '¿Genius Visa Consultants hace la petición?', a: 'No. La petición la presenta el empleador, normalmente con su abogado. Nosotros orientamos sobre el proceso consular y la preparación para la entrevista.' },
     ],
-    sources: [SRC_USCIS, SRC_VISAS, SRC_DS160],
+    sources: [SRC_USCIS, SRC_H1B_FEE, SRC_H1B_FRAGOMEN, SRC_VISAS, SRC_DS160],
     related: ['costo-tiempo-visa-americana-honduras', 'visa-familiares-como-pedirla', 'como-elegir-asesor-de-visas', 'como-sacar-visa-americana-honduras'],
     visaLinks: [
-      { label: 'Visa H1B de trabajo', href: '/visas/h1b' },
+      { label: 'Visa H-1B de trabajo', href: '/visas/h1b' },
       { label: 'Visas familiares', href: '/visas/familiares' },
       { label: 'Visa de turista B1/B2', href: '/visas/b1-b2' },
       { label: 'Visa F1 de estudiante', href: '/visas/f1' },
@@ -587,14 +625,14 @@ export const guides: Record<string, Guide> = {
     metaTitle: 'Cómo pedir visa para familiares en EE. UU. | Genius Visa',
     title: '¿Cómo pedir la visa para mis familiares en Estados Unidos?',
     eyebrow: 'Guía para familias',
-    description: 'Cómo pedir visa para tus familiares: petición familiar, visitas y visas para acompañantes, con los cambios de 2026 para hondureños. Guía de noviembre de 2026.',
+    description: 'Cómo pedir visa para tus familiares: petición familiar, visitas y visas para acompañantes, con los cambios de 2026 para hondureños. Guía revisada en diciembre de 2026.',
     intro: '“Visa para mi familia” puede significar cosas muy distintas: que vengan de visita, que vivan contigo en Estados Unidos o que te acompañen mientras trabajas o estudias. Cada una tiene un camino diferente, así que lo primero es definir cuál es el tuyo.',
     readMinutes: 7,
     quick: [
       'Para que un familiar viva en EE. UU., el ciudadano o residente presenta una petición familiar; no es lo mismo que una visa de turista.',
       'Para una visita se usa la visa de turista (B2), que sigue otro proceso y otros requisitos.',
       'Para acompañar a quien trabaja o estudia existen visas de dependiente (H4, F2).',
-      'En 2026 hubo cambios importantes para visas de inmigrante: Honduras estuvo en una pausa que un tribunal anuló en agosto, aunque sigue en litigio.',
+      'En 2026 hubo cambios importantes para visas de inmigrante: Honduras estuvo en una pausa que un tribunal anuló el 21 de agosto y que el Departamento de Estado reconoce como fuera de vigor; el gobierno puede apelar.',
     ],
     sections: [
       {
@@ -602,7 +640,7 @@ export const guides: Record<string, Guide> = {
         cards: [
           { title: 'Que vengan de visita', desc: 'Se usa la visa de turista B2. No permite quedarse a vivir ni trabajar, y no depende de que tú vivas en EE. UU.' },
           { title: 'Que vivan en EE. UU. contigo', desc: 'Requiere una petición familiar que presenta un ciudadano o residente permanente. Es un proceso de inmigración, con más pasos y más tiempo.' },
-          { title: 'Que te acompañen (trabajo o estudios)', desc: 'El cónyuge e hijos de quien tiene visa H1B (H4) o F1 (F2) pueden acompañarlo con una visa de dependiente.' },
+          { title: 'Que te acompañen (trabajo o estudios)', desc: 'El cónyuge e hijos de quien tiene visa H-1B (H4) o F1 (F2) pueden acompañarlo con una visa de dependiente.' },
           { title: 'Que se casen contigo en EE. UU.', desc: 'La visa de prometido(a) K-1 es para quien se casará con un ciudadano estadounidense dentro de un plazo determinado.' },
         ],
       },
@@ -630,7 +668,7 @@ export const guides: Record<string, Guide> = {
         h2: 'Lo que cambió en 2026',
         bullets: [
           'El 21 de enero de 2026, Estados Unidos pausó la emisión de visas de inmigrante para ciudadanos de 75 países, y Honduras estaba en la lista.',
-          'El 21 de agosto de 2026 un tribunal federal anuló esa pausa y el Departamento de Estado informó que dejó de estar en vigor, aunque el caso sigue en litigio y los casos afectados avanzan lentamente.',
+          'El 21 de agosto de 2026 un tribunal federal de Nueva York anuló esa pausa (caso CLINIC v. Rubio) y el Departamento de Estado informó que dejó de estar en vigor. El gobierno puede apelar, y reportes posteriores indican que los casos afectados avanzan con lentitud.',
           'La pausa no cubría las visas de no inmigrante, como turismo, estudio o trabajo temporal.',
           'La revisión de si el solicitante podría depender de beneficios públicos se ha vuelto más estricta, por lo que el apoyo económico del patrocinador es clave.',
         ],
@@ -645,17 +683,17 @@ export const guides: Record<string, Guide> = {
     ],
     faqs: [
       { q: '¿Cuánto tarda una petición familiar?', a: 'Depende del parentesco. Los familiares inmediatos de ciudadanos no tienen cupo anual, pero igual toma meses o años. En categorías de preferencia puede tomar muchos años, según el boletín de visas.' },
-      { q: '¿Mis hijos pueden viajar conmigo?', a: 'Depende de tu visa. Si tienes H1B o F1, tus hijos menores de 21 años solteros pueden acompañarte con H4 o F2. Si es una petición de inmigración, se evalúa cada caso por su categoría.' },
+      { q: '¿Mis hijos pueden viajar conmigo?', a: 'Depende de tu visa. Si tienes H-1B o F1, tus hijos menores de 21 años solteros pueden acompañarte con H4 o F2. Si es una petición de inmigración, se evalúa cada caso por su categoría.' },
       { q: '¿Necesito un abogado de inmigración?', a: 'Para peticiones familiares conviene un abogado de inmigración autorizado, porque son trámites legales con consecuencias importantes. Nosotros orientamos sobre el proceso consular y la preparación para la entrevista.' },
       { q: '¿Un familiar con visa de turista puede quedarse a vivir?', a: 'No. La visa de turista es temporal y no permite trabajar ni establecerse. Intentar quedarse cuando se vence el permiso puede causar problemas serios en futuras solicitudes.' },
-      { q: '¿Qué pasó con la pausa de visas de inmigrante?', a: 'Se anuló por un tribunal en agosto de 2026, aunque el gobierno busca apelar. Consulta la situación vigente de tu caso, porque puede cambiar.' },
+      { q: '¿Qué pasó con la pausa de visas de inmigrante?', a: 'El 21 de agosto de 2026 un tribunal federal la anuló y el Departamento de Estado confirmó que ya no está en vigor. El gobierno puede apelar y los casos afectados avanzan lentamente, así que confirma la situación vigente de tu caso con un abogado de inmigración.' },
     ],
-    sources: [SRC_USCIS, SRC_VISAS],
+    sources: [SRC_PAUSE, SRC_USCIS, SRC_VISAS],
     related: ['como-sacar-visa-americana-honduras', 'visa-h1b-quien-puede-aplicar', 'documentos-visa-turista-b1-b2', 'como-elegir-asesor-de-visas'],
     visaLinks: [
       { label: 'Visas familiares', href: '/visas/familiares' },
       { label: 'Visa de turista B1/B2', href: '/visas/b1-b2' },
-      { label: 'Visa H1B de trabajo', href: '/visas/h1b' },
+      { label: 'Visa H-1B de trabajo', href: '/visas/h1b' },
       { label: 'Visa F1 de estudiante', href: '/visas/f1' },
     ],
     ctaTitle: '¿No sabes cuál es el camino para tu familia?',
@@ -824,7 +862,7 @@ export const guides: Record<string, Guide> = {
         ],
       },
       {
-        h2: 'Cómo te ayuda la evaluación de Genius',
+        h2: 'Qué puede y qué no puede decirte una evaluación en línea',
         paragraphs: [
           'Nuestro evaluador en línea revisa tu perfil y te muestra qué puntos conviene fortalecer antes de aplicar. Es una orientación para que decidas mejor: no es una predicción ni una garantía, porque la decisión final es siempre del oficial consular.',
         ],
@@ -848,6 +886,173 @@ export const guides: Record<string, Guide> = {
       points: ['Nuestra evaluación gratuita te muestra qué se ve fuerte y qué conviene fortalecer.', 'Un asesor revisa contigo tu caso real y te propone cómo presentarlo mejor.', 'Te ayudamos a ordenar tu historia, tus documentos y tus respuestas.', 'Evitas pagar una tarifa que no se devuelve sin haber preparado tu caso.'],
     },
   },
+  // ───────────────────────────────────────────── 11
+  'como-llenar-ds-160-sin-errores': {
+    slug: 'como-llenar-ds-160-sin-errores',
+    metaTitle: 'Cómo llenar el DS-160 sin errores | Genius Visa',
+    title: '¿Cómo llenar el DS-160 sin errores?',
+    eyebrow: 'Guía práctica',
+    description: 'Cómo llenar el formulario DS-160 de la visa americana: datos que más se equivocan, cómo guardar tu avance, la foto y qué hacer si te equivocas. Guía de diciembre de 2026.',
+    intro: 'El DS-160 es el formulario en línea donde declaras tus datos para la visa de no inmigrante. El oficial lo tiene frente a él durante tu entrevista, así que un error no es un simple detalle: puede generar dudas sobre tu credibilidad. Esta guía te muestra cómo prepararlo con calma y qué revisar antes de enviarlo.',
+    readMinutes: 7,
+    quick: [
+      'El DS-160 se llena en el sitio oficial del Departamento de Estado (ceac.state.gov). El formulario en sí no tiene costo.',
+      'Reúne tus datos antes de empezar: pasaporte, fechas, direcciones, historial de trabajo o estudios y redes sociales.',
+      'Guarda siempre tu número de solicitud (Application ID): con él puedes retomar el formulario si se cierra la sesión.',
+      'Lo que escribas debe coincidir con tus documentos y con lo que dirás en la entrevista. Después de enviarlo no se puede editar.',
+    ],
+    sections: [
+      {
+        h2: 'Antes de empezar: junta tus datos',
+        bullets: [
+          'Pasaporte vigente: número, fecha de emisión y de vencimiento, tal como aparecen en el documento.',
+          'Una foto digital reciente que cumpla las especificaciones oficiales (fondo claro, rostro visible, sin lentes ni accesorios).',
+          'Direcciones de los últimos años, teléfonos y correo electrónico que sí revisas.',
+          'Historial laboral o académico: nombres, direcciones, fechas y puestos.',
+          'Datos de tu viaje: fechas aproximadas, dónde te quedarás y quién paga.',
+          'Viajes previos a EE. UU., visas anteriores y cualquier negativa, con fechas lo más exactas posible.',
+          'Identificadores de tus redes sociales de los últimos años, como pide el formulario.',
+        ],
+        note: 'Usa solo el sitio oficial. Quien te cobre por “darte” el formulario o prometa adelantar tu cita probablemente es una estafa.',
+      },
+      {
+        h2: 'El proceso, paso a paso',
+        steps: [
+          { title: 'Entra al sitio oficial', desc: 'Ve al sistema CEAC del Departamento de Estado y elige tu país y el consulado donde harás la entrevista. Verifica que sea el correcto.' },
+          { title: 'Anota tu Application ID', desc: 'El sistema te da un código de solicitud. Guárdalo en un lugar seguro: lo necesitas para retomar el formulario si se cierra la sesión.' },
+          { title: 'Llena cada sección con calma', desc: 'Datos personales, pasaporte, viaje, contactos, familia, trabajo o estudios y seguridad. Si la sesión pasa inactiva por un rato, el sistema la cierra: guarda tu avance con frecuencia.' },
+          { title: 'Sube tu foto', desc: 'Debe cumplir las especificaciones de formato y tamaño. Si el sistema la rechaza, usa una foto nueva en lugar de forzarla.' },
+          { title: 'Revisa todo antes de firmar', desc: 'Lee cada pantalla del resumen. Compara con tu pasaporte y tus documentos, letra por letra y fecha por fecha.' },
+          { title: 'Firma y envía', desc: 'Al enviar, el sistema genera la hoja de confirmación con código de barras. Guárdala en PDF e imprímela: la necesitas para tu cita y tu entrevista.' },
+        ],
+      },
+      {
+        h2: 'Los errores más comunes',
+        cards: [
+          { title: 'Nombres y fechas distintos al pasaporte', desc: 'Un apellido omitido, una fecha invertida o un número de pasaporte mal escrito pueden generar problemas. Copia los datos del documento, no de memoria.' },
+          { title: 'Historial incompleto o contradictorio', desc: 'Empleos, estudios o direcciones que no cuadran con lo que luego dices en la entrevista. Si hay vacíos, explícalos con honestidad.' },
+          { title: 'Responder “no” a lo que debe ser “sí”', desc: 'Viajes anteriores, visas previas o negativas anteriores deben declararse. Ocultar algo es mucho más grave que declararlo.' },
+          { title: 'Redes sociales omitidas', desc: 'El formulario pide los identificadores de tus redes de los últimos años. Declara las que usas, con el nombre de usuario correcto.' },
+          { title: 'Quién paga el viaje y a qué vas', desc: 'Si dices una cosa en el formulario y otra en la entrevista, la inconsistencia pesa más que cualquier documento.' },
+          { title: 'Dejar que otro lo llene sin revisarlo', desc: 'Puedes recibir ayuda, pero la responsabilidad de cada respuesta es tuya: tú firmas bajo declaración. Léelo completo antes de enviarlo.' },
+        ],
+      },
+      {
+        h2: 'Si te equivocaste después de enviarlo',
+        paragraphs: [
+          'El DS-160 enviado no se edita. Si detectas un error antes de tu entrevista, normalmente se llena un DS-160 nuevo con los datos correctos y se lleva la nueva hoja de confirmación. Confirma en el sitio de citas del consulado cómo actualizar el código asociado a tu cita, porque el procedimiento puede cambiar.',
+          'Si el error es menor y lo notas en la entrevista, díselo al oficial con naturalidad. Lo importante es que no parezca que ocultaste algo.',
+        ],
+      },
+      {
+        h2: 'Revisión final antes de enviar',
+        bullets: [
+          '¿Los nombres, fechas y número de pasaporte coinciden exactamente con el documento?',
+          '¿Mi historial laboral o de estudios es completo y puedo comprobarlo?',
+          '¿Declaré todos mis viajes, visas y negativas anteriores?',
+          '¿Mis redes sociales están declaradas y lo que publico es coherente con lo que digo?',
+          '¿Lo que escribí sobre el propósito y quién paga coincide con lo que voy a responder?',
+          '¿Guardé mi Application ID y la hoja de confirmación en PDF?',
+        ],
+      },
+    ],
+    faqs: [
+      { q: '¿Cuánto cuesta el DS-160?', a: 'El formulario en sí no tiene costo. Lo que se paga es la tarifa consular de la visa, y en algunos casos otros cargos. Revisa nuestra guía de costos para el detalle y la fuente oficial.' },
+      { q: '¿Cuánto tiempo tengo para llenarlo?', a: 'Depende de cuántos datos tengas listos: con todo a la mano suele tomar una o dos horas. Guarda tu avance con frecuencia y anota tu número de solicitud para retomarlo.' },
+      { q: '¿Puedo corregirlo después de enviarlo?', a: 'No se edita. Normalmente se llena uno nuevo con los datos correctos y se lleva la nueva hoja de confirmación. Confirma en el sitio de citas cómo asociarlo a tu cita.' },
+      { q: '¿Tengo que declarar una negativa anterior?', a: 'Sí. Ocultar una negativa es un error serio; declararla y prepararte para explicar qué cambió es lo correcto.' },
+      { q: '¿Puedo pedir ayuda para llenarlo?', a: 'Sí, pero tú eres responsable de cada respuesta. Un asesor puede orientarte y ayudarte a revisarlo, pero nunca debe llenarlo con datos que tú no confirmaste.' },
+    ],
+    sources: [SRC_DS160, SRC_VISAS, SRC_FEES],
+    related: ['como-sacar-visa-americana-honduras', 'documentos-visa-turista-b1-b2', 'preguntas-entrevista-visa-americana', 'costo-tiempo-visa-americana-honduras'],
+    visaLinks: ALL_VISAS,
+    ctaTitle: '¿Quieres que revisemos tu caso antes de enviar el DS-160?',
+    ctaText: 'Evalúa tu perfil gratis y un asesor te orienta para que tu formulario cuente la misma historia que tus documentos.',
+    help: {
+      title: 'Un DS-160 coherente desde el primer intento',
+      intro: 'El formulario es la primera impresión de tu caso. Revisarlo bien antes de enviarlo evita pagar y esperar una cita para descubrir un error.',
+      points: ['Te explicamos cada sección para que sepas qué responder y qué documentos respaldan cada dato.', 'Revisamos contigo que tu formulario sea coherente con tu perfil y tus respuestas.', 'Te orientamos si tienes historial complejo: negativas, viajes previos o cambios laborales.', 'Te preparamos para que la entrevista confirme lo que escribiste, no lo contradiga.'],
+    },
+  },
+
+  // ───────────────────────────────────────────── 12
+  'evaluacion-gratis-visa-americana-con-ia': {
+    slug: 'evaluacion-gratis-visa-americana-con-ia',
+    metaTitle: 'Evaluación gratis de visa americana con IA | Genius Visa',
+    title: '¿Cómo funciona la evaluación gratis de visa americana con IA?',
+    eyebrow: 'Evaluación gratuita',
+    description: 'Qué analiza la evaluación gratuita de visa americana con inteligencia artificial, qué no puede decirte y cómo usarla para fortalecer tu perfil antes de pagar la tarifa.',
+    intro: 'Antes de pagar una tarifa que no se devuelve, conviene saber qué puntos de tu perfil se ven fuertes y cuáles necesitan trabajo. Nuestra evaluación en línea te da esa orientación en pocos minutos. Esta guía explica qué analiza, qué no puede prometerte y cómo sacarle el mayor provecho.',
+    readMinutes: 5,
+    quick: [
+      'Es una orientación sobre tu perfil, no una predicción: la decisión final siempre es del oficial consular.',
+      'Se responde en tres pasos: información personal, perfil y arraigos.',
+      'Resalta qué se ve sólido y qué conviene fortalecer antes de aplicar.',
+      'Funciona mejor si respondes con la verdad: una evaluación con datos inventados no sirve.',
+    ],
+    sections: [
+      {
+        h2: 'Qué es y para qué sirve',
+        paragraphs: [
+          'La evaluación es una herramienta en línea que combina un cuestionario con análisis de inteligencia artificial y la experiencia de nuestro equipo en casos de visa americana. Su objetivo es ayudarte a ver tu perfil con ojos de oficial consular y detectar puntos débiles antes de aplicar.',
+          'No sustituye a un asesor ni garantiza un resultado: es un primer filtro para decidir si conviene aplicar ya o fortalecer algo primero.',
+        ],
+      },
+      {
+        h2: 'Qué analiza',
+        cards: [
+          { title: 'Información personal', desc: 'Datos básicos del solicitante, como edad y país, que forman el contexto de tu caso.' },
+          { title: 'Perfil', desc: 'Tu situación laboral o académica, tu historial de viajes y visas anteriores, y el propósito de tu viaje.' },
+          { title: 'Arraigos', desc: 'Los vínculos que hacen creíble tu regreso: trabajo, familia, estudios, bienes y responsabilidades en tu país.' },
+          { title: 'Puntos a fortalecer', desc: 'El resultado te muestra el desglose por factores para que sepas dónde trabajar primero.' },
+        ],
+      },
+      {
+        h2: 'Qué no puede hacer',
+        bullets: [
+          'No puede predecir la decisión del oficial ni prometer que te aprueben la visa.',
+          'No reemplaza la preparación de la entrevista ni la revisión de tus documentos.',
+          'No verifica tus documentos: trabaja con lo que tú declaras.',
+          'No es asesoría legal ni un trámite oficial: no se presenta al Departamento de Estado.',
+        ],
+        note: 'Desconfía de cualquier herramienta o persona que te prometa un porcentaje exacto de aprobación: nadie fuera del consulado puede garantizarlo.',
+      },
+      {
+        h2: 'Cómo usarla bien',
+        steps: [
+          { title: 'Responde con la verdad', desc: 'Si inflas tus respuestas, el resultado no te sirve. La evaluación es para ti, no para impresionar a nadie.' },
+          { title: 'Hazla con tus datos a la mano', desc: 'Tener claras tus fechas de viajes, tu situación laboral o de estudios y tus vínculos hace que el análisis sea más útil.' },
+          { title: 'Lee el desglose, no solo el resultado general', desc: 'Lo valioso está en los factores que salen más bajos: ahí está lo que puedes trabajar.' },
+          { title: 'Trabaja los puntos débiles reales', desc: 'Ordena documentos, aclara tu propósito y practica tus respuestas. Fortalece solo lo que sea cierto; nunca inventes ni exageres.' },
+          { title: 'Habla con un asesor si el caso es complejo', desc: 'Si tienes una negativa previa o un historial complicado, conviene revisar tu caso con una persona antes de pagar otra tarifa.' },
+        ],
+      },
+      {
+        h2: 'Después de la evaluación',
+        paragraphs: [
+          'Con tu resultado puedes decidir si aplicas ya, si fortaleces algo primero o si conviene que un asesor revise tu caso. Si decides aplicar, sigue con nuestra guía para llenar el DS-160 sin errores y prepárate para las preguntas de la entrevista.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: '¿La evaluación es realmente gratis?', a: 'Sí, la evaluación en línea no tiene costo. Las tarifas oficiales de la visa se pagan al gobierno de EE. UU. y son independientes.' },
+      { q: '¿La evaluación me dice si me van a aprobar la visa?', a: 'No. Es una orientación sobre tu perfil y la decisión es siempre del oficial consular. Nadie puede prometerte un resultado.' },
+      { q: '¿Qué tan confiable es una evaluación con IA?', a: 'Sirve para detectar puntos débiles y ordenar tus ideas antes de aplicar. Tiene límites: trabaja con lo que tú declaras y no ve tus documentos ni predice la entrevista.' },
+      { q: '¿Cuánto tarda?', a: 'Son tres pasos cortos y suele tomar pocos minutos si tienes tus datos a la mano.' },
+      { q: '¿Qué hago si el resultado sale bajo?', a: 'Úsalo como una guía de trabajo, no como una sentencia. Fortalece lo que sea real y, si quieres, un asesor puede revisar tu caso contigo.' },
+    ],
+    sources: [SRC_VISAS, SRC_DENIALS],
+    related: ['riesgo-de-rechazo-visa-perfil', 'como-llenar-ds-160-sin-errores', 'preguntas-entrevista-visa-americana', 'como-sacar-visa-americana-honduras'],
+    visaLinks: ALL_VISAS,
+    ctaTitle: 'Haz tu evaluación gratis ahora',
+    ctaText: 'En pocos minutos ves qué se ve fuerte en tu perfil y qué conviene fortalecer antes de pagar la tarifa.',
+    help: {
+      title: 'De la evaluación a un plan concreto',
+      intro: 'El resultado es el punto de partida. Lo que cambia tu caso es saber qué hacer con él.',
+      points: ['Un asesor revisa contigo tu caso real y te explica qué conviene fortalecer.', 'Te ayudamos a ordenar tu historia, tus documentos y tus respuestas.', 'Te orientamos con el DS-160 y la preparación de la entrevista.', 'Te decimos con honestidad si conviene aplicar ya o esperar.'],
+    },
+  },
+
 }
 
 export function guideUrl(slug: string) {
@@ -863,12 +1068,12 @@ export function guideMetadata(slug: string): Metadata {
     alternates: { canonical: url },
     twitter: {
       card: 'summary_large_image',
-      title: g.title,
+      title: g.metaTitle,
       description: g.description,
       images: [`${SITE_URL}/images/viajero-genius-v2.png`],
     },
     openGraph: {
-      title: g.title,
+      title: g.metaTitle,
       description: g.description,
       url,
       siteName: 'Genius Visa Consultants',

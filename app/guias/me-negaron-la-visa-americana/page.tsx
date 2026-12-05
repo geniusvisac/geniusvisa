@@ -11,8 +11,6 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: 'Me negaron la visa americana | Genius Visa Consultants',
   description: DESCRIPTION,
-  keywords:
-    'me negaron la visa americana, visa negada 214b, 221g visa, volver a aplicar visa americana, rechazo visa Honduras, qué hacer si me niegan la visa',
   alternates: {
     canonical: PAGE_URL,
   },
@@ -143,7 +141,7 @@ const structuredData = {
       description: DESCRIPTION,
       inLanguage: 'es',
       datePublished: '2026-11-18',
-      dateModified: '2026-11-18',
+      dateModified: '2026-12-04',
       mainEntityOfPage: PAGE_URL,
       image: `${SITE_URL}/images/viajero-genius-v2.png`,
       author: { '@type': 'Organization', name: 'Genius Visa Consultants', url: SITE_URL },
