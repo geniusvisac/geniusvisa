@@ -35,6 +35,13 @@ export type GuideMeta = { slug: string; cardTitle: string; summary: string }
 
 export const PUBLISHED = '2026-11-18'
 export const UPDATED = '2026-12-04'
+// Fecha de la última revisión de contenido por guía (si difiere de UPDATED).
+const UPDATED_BY_SLUG: Record<string, string> = {
+  'como-sacar-visa-americana-honduras': '2026-12-05',
+  'preguntas-entrevista-visa-americana': '2026-12-05',
+  'riesgo-de-rechazo-visa-perfil': '2026-12-05',
+}
+export const guideUpdated = (slug: string) => UPDATED_BY_SLUG[slug] ?? UPDATED
 
 // Autor visible y firmado en todas las guías (E-E-A-T).
 export const AUTHOR = {
@@ -1076,7 +1083,7 @@ export function guideMetadata(slug: string): Metadata {
       locale: 'es_HN',
       type: 'article',
       publishedTime: PUBLISHED,
-      modifiedTime: UPDATED,
+      modifiedTime: guideUpdated(slug),
       authors: [AUTHOR.name],
       images: [{ url: `${SITE_URL}/images/viajero-genius-v2.png`, width: 1200, height: 630, alt: 'Genius Visa Consultants - Tu Movilidad Global' }],
     },
