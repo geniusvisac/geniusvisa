@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
 import { JsonLd } from '@/components/json-ld'
+import { RelatedGuides } from '@/components/related-guides'
 import { faqPageSchema, breadcrumbSchema } from '@/lib/schema'
 
 export const metadata: Metadata = {
@@ -119,6 +120,8 @@ export default function VisaH1B() {
           </div>
         </div>
       </section>
+
+      <RelatedGuides slugs={['visa-h1b-quien-puede-aplicar', 'visa-familiares-como-pedirla']} accent={ACCENT} />
 
       <section className="bg-[#1A3A3A] py-20 px-6">
         <div className="max-w-4xl mx-auto">
