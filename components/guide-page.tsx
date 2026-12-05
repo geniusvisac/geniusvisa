@@ -20,7 +20,7 @@ export function GuideHeader() {
           <span className="hidden text-sm font-semibold tracking-widest uppercase text-white sm:block">Genius Visa Consultants</span>
         </a>
         <div className="flex items-center gap-5">
-          <a href="/guias" className="text-sm text-white/70 hover:text-white transition-colors">Guías</a>
+          <a href="/guias" className="text-sm text-white/70 hover:text-white transition-colors">Blog</a>
           <a href="/" className="text-sm text-white/70 hover:text-white transition-colors">← Inicio</a>
         </div>
       </nav>

@@ -69,7 +69,7 @@ export function Navbar() {
             href="/guias"
             className="hidden text-sm text-offwhite/80 transition-colors hover:text-gold xl:block"
           >
-            Guías
+            Blog
           </a>
         </div>
 
@@ -113,7 +113,7 @@ export function Navbar() {
             onClick={() => setOpen(false)}
             className="rounded-lg px-3 py-3 text-base text-offwhite/85 transition-colors hover:bg-white/5 hover:text-gold"
           >
-            Guías de visa
+            Blog y guías de visa
           </a>
           <a
             href="/viajes"
