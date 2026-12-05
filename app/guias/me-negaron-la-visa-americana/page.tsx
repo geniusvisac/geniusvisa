@@ -27,6 +27,9 @@ export const metadata: Metadata = {
     siteName: 'Genius Visa Consultants',
     locale: 'es_HN',
     type: 'article',
+    publishedTime: '2026-11-18',
+    modifiedTime: '2026-12-04',
+    authors: ['Miguel Ávila G.'],
     images: [
       {
         url: `${SITE_URL}/images/viajero-genius-v2.png`,

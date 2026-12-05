@@ -1075,6 +1075,9 @@ export function guideMetadata(slug: string): Metadata {
       siteName: 'Genius Visa Consultants',
       locale: 'es_HN',
       type: 'article',
+      publishedTime: PUBLISHED,
+      modifiedTime: UPDATED,
+      authors: [AUTHOR.name],
       images: [{ url: `${SITE_URL}/images/viajero-genius-v2.png`, width: 1200, height: 630, alt: 'Genius Visa Consultants - Tu Movilidad Global' }],
     },
   }

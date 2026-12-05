@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
-import { guideList } from '@/lib/guides'
-import { GuideHeader, GuideFooter } from '@/components/guide-page'
+import { guideList, PUBLISHED, UPDATED } from '@/lib/guides'
+import { GuideHeader, GuideFooter, fechaLarga } from '@/components/guide-page'
 
 const PAGE_URL = `${SITE_URL}/guias`
 const TITLE = 'Guías de visa americana para hondureños'
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: 'Guías de visa americana | Genius Visa Consultants',
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
+  other: { 'article:published_time': PUBLISHED, 'article:modified_time': UPDATED },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
@@ -40,6 +41,8 @@ const structuredData = {
       description: DESCRIPTION,
       inLanguage: 'es',
       url: PAGE_URL,
+      datePublished: PUBLISHED,
+      dateModified: UPDATED,
       publisher: {
         '@type': 'Organization',
         name: 'Genius Visa Consultants',
@@ -82,7 +85,7 @@ export default function GuiasIndex() {
           <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed mb-4">
             Respuestas claras a las preguntas que más nos hacen, en lenguaje sencillo y con información verificada en fuentes oficiales.
           </p>
-          <p className="text-white/40 text-xs">Actualizado: noviembre de 2026</p>
+          <p className="text-white/40 text-xs">Actualizado: <time dateTime={UPDATED}>{fechaLarga(UPDATED)}</time></p>
         </div>
       </section>
 
