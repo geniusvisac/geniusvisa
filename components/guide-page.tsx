@@ -4,7 +4,7 @@ import { guides, guideList, guideUrl, PUBLISHED, UPDATED, AUTHOR } from '@/lib/g
 const EVAL_URL = '/evaluacion'
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
-function fechaLarga(iso: string) {
+export function fechaLarga(iso: string) {
   const [y, m, d] = iso.split('-').map(Number)
   return `${d} de ${MESES[m - 1]} de ${y}`
 }
