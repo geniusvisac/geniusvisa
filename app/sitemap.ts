@@ -95,6 +95,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/guias/como-llenar-ds-160-sin-errores`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guias/evaluacion-gratis-visa-americana-con-ia`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/guias/riesgo-de-rechazo-visa-perfil`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
