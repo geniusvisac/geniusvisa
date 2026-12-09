@@ -1,5 +1,6 @@
 import { SITE_URL } from '@/lib/constants'
-import { guides, guideList, guideUrl, PUBLISHED, guideUpdated, AUTHOR } from '@/lib/guides'
+import { guides, guideList, guideUrl, guidePublished, guideUpdated, AUTHOR } from '@/lib/guides'
+import { LeadDownload } from '@/components/lead-download'
 
 const EVAL_URL = '/evaluacion'
 
@@ -108,7 +109,7 @@ export default function GuidePage({ slug }: { slug: string }) {
         headline: g.title,
         description: g.description,
         inLanguage: 'es',
-        datePublished: PUBLISHED,
+        datePublished: guidePublished(slug),
         dateModified: guideUpdated(slug),
         mainEntityOfPage: url,
         image: `${SITE_URL}/images/viajero-genius-v2.png`,
@@ -161,7 +162,7 @@ export default function GuidePage({ slug }: { slug: string }) {
           <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed mb-4">{g.intro}</p>
           <p className="text-white/50 text-sm mb-1">Por <strong className="text-white/80">{AUTHOR.name}</strong>, {AUTHOR.role.toLowerCase()}</p>
           <p className="text-white/40 text-xs">
-            Publicado: <time dateTime={PUBLISHED}>{fechaLarga(PUBLISHED)}</time> · Revisado: <time dateTime={guideUpdated(slug)}>{fechaLarga(guideUpdated(slug))}</time> · Lectura de {g.readMinutes} minutos
+            Publicado: <time dateTime={guidePublished(slug)}>{fechaLarga(guidePublished(slug))}</time> · Revisado: <time dateTime={guideUpdated(slug)}>{fechaLarga(guideUpdated(slug))}</time> · Lectura de {g.readMinutes} minutos
           </p>
         </div>
       </section>
@@ -263,6 +264,8 @@ export default function GuidePage({ slug }: { slug: string }) {
           </section>
         )
       })}
+
+      {g.download && <LeadDownload info={g.download} source={`guias/${slug}`} />}
 
       {g.help && <HelpBlock {...g.help} />}
 

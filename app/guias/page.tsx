@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
-import { guideList, PUBLISHED, UPDATED } from '@/lib/guides'
+import { guideList, PUBLISHED, UPDATED, LIST_UPDATED } from '@/lib/guides'
 import { GuideHeader, GuideFooter, fechaLarga } from '@/components/guide-page'
 
 const PAGE_URL = `${SITE_URL}/guias`
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: 'Guías de visa americana | Genius Visa Consultants',
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
-  other: { 'article:published_time': PUBLISHED, 'article:modified_time': UPDATED },
+  other: { 'article:published_time': PUBLISHED, 'article:modified_time': LIST_UPDATED },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
