@@ -19,7 +19,7 @@ export function GuidesTeaser() {
     <section id="guias" className="bg-background py-24 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="max-w-2xl">
-          <span className="text-sm font-medium tracking-wide text-teal">Blog y guías</span>
+          <span className="text-sm font-medium tracking-wide text-[#278069]">Blog y guías</span>
           <h2 className="mt-3 text-balance font-heading text-4xl text-primary md:text-5xl">
             Lo que más se pregunta sobre la visa americana
           </h2>

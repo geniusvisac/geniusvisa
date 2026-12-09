@@ -73,7 +73,7 @@ export default function ViajesPage() {
       <header className="fixed inset-x-0 top-0 z-50 bg-[#1A3A3A]/95 backdrop-blur-md shadow-lg">
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
           <a href="/viajes" className="flex items-center gap-3">
-            <img src="/images/logo-visa.webp" alt="Genius VC Travel" className="size-12 rounded-full" />
+            <img src="/images/logo-visa.webp" alt="Genius VC Travel" className="size-12 rounded-full object-cover" />
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="font-sans text-sm font-semibold tracking-widest uppercase text-white">Genius VC Travel</span>
               <span className="font-sans text-xs font-light tracking-widest uppercase text-[#C9A84C]">by Genius Visa Consultants</span>
