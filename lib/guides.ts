@@ -50,13 +50,15 @@ export const guidePublished = (slug: string) => PUBLISHED_BY_SLUG[slug] ?? PUBLI
 // Fecha de la última revisión de contenido por guía (si difiere de UPDATED).
 const UPDATED_BY_SLUG: Record<string, string> = {
   'como-sacar-visa-americana-honduras': '2026-12-05',
-  'preguntas-entrevista-visa-americana': '2026-12-09',
+  'preguntas-entrevista-visa-americana': '2026-12-09T18:11:00Z',
   'riesgo-de-rechazo-visa-perfil': '2026-12-09',
   'documentos-visa-turista-b1-b2': '2026-12-09',
-  'costo-tiempo-visa-americana-honduras': '2026-12-09',
+  'costo-tiempo-visa-americana-honduras': '2026-12-09T18:11:00Z',
   'que-es-arraigo-visa-americana-honduras': '2026-12-09',
   'estados-de-cuenta-visa-americana-cuanto-dinero': '2026-12-09',
   'renovar-visa-americana-sin-entrevista': '2026-12-09',
+  'visa-familiares-como-pedirla': '2026-12-09T18:11:00Z',
+  'evaluacion-gratis-visa-americana-con-ia': '2026-12-09T18:11:00Z',
 }
 export const guideUpdated = (slug: string) => UPDATED_BY_SLUG[slug] ?? UPDATED
 
@@ -89,6 +91,7 @@ export const guideList: GuideMeta[] = [
 const SRC_VISAS = { label: 'Departamento de Estado de EE. UU. — Visas', url: 'https://travel.state.gov/content/travel/en/us-visas.html' }
 const SRC_DENIALS = { label: 'Departamento de Estado de EE. UU. — Visa Denials', url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-denials.html' }
 const SRC_DS160 = { label: 'Formulario DS-160 (sistema CEAC)', url: 'https://ceac.state.gov/genniv/' }
+const SRC_RECIPROCITY = { label: 'Departamento de Estado — Reciprocidad por país: Honduras', url: 'https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Honduras.html' }
 const SRC_SEVIS = { label: 'Pago de la tarifa SEVIS I-901', url: 'https://www.fmjfee.com' }
 const SRC_FEES = { label: 'Departamento de Estado — Fees for Visa Services', url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html' }
 const SRC_H1B_FEE = { label: 'Columbia ISSO — Proclamación H-1B y orden judicial (1 oct. 2026)', url: 'https://isso.columbia.edu/news/white-house-issues-new-h-1b-proclamation-and-executive-order' }
@@ -353,7 +356,7 @@ const baseGuides: Record<string, Guide> = {
       { q: '¿Revisan mis redes sociales?', a: 'El DS-160 pide los identificadores de tus redes y debes declararlos con honestidad. Conviene revisar lo que tienes publicado antes de tu cita.' },
     ],
     sources: [SRC_VISAS],
-    related: ['documentos-visa-turista-b1-b2', 'me-negaron-la-visa-americana', 'riesgo-de-rechazo-visa-perfil', 'como-sacar-visa-americana-honduras', 'evaluacion-gratis-visa-americana-con-ia', 'que-es-arraigo-visa-americana-honduras'],
+    related: ['documentos-visa-turista-b1-b2', 'me-negaron-la-visa-americana', 'riesgo-de-rechazo-visa-perfil', 'como-sacar-visa-americana-honduras', 'evaluacion-gratis-visa-americana-con-ia', 'que-es-arraigo-visa-americana-honduras', 'costo-tiempo-visa-americana-honduras'],
     visaLinks: ALL_VISAS,
     ctaTitle: '¿Quieres practicar antes de tu entrevista?',
     ctaText: 'Un asesor puede revisar tu caso contigo y prepararte para explicar tu historia con claridad. Empieza con la evaluación gratuita.',
@@ -375,25 +378,34 @@ const baseGuides: Record<string, Guide> = {
     readMinutes: 6,
     quick: [
       'Para agendar tu cita pagas la tarifa consular de 185 dólares (B1/B2 o F1); no se devuelve aunque te la nieguen. Es el monto principal que se paga al solicitar.',
+      'Si buscas el “precio de la cita”: es esa misma tarifa. No existe un pago aparte por la cita; con el recibo de la tarifa agendas.',
       'La visa F1 tiene además la tarifa SEVIS de 350 dólares.',
       'La espera por la cita ha variado desde pocos meses hasta más de un año; revisa el calendario oficial con frecuencia.',
     ],
     sections: [
       {
         h2: 'Cuánto cuesta la cita y la visa en Honduras: tarifas oficiales',
-        lead: 'Estos son los montos de referencia, revisados el 4 de diciembre de 2026. Los montos pueden cambiar: confirma siempre el valor vigente en la fuente oficial antes de pagar.',
+        lead: 'Estos son los montos de referencia, revisados entre el 4 y el 9 de diciembre de 2026. Los montos pueden cambiar: confirma siempre el valor vigente en la fuente oficial antes de pagar.',
         table: {
           caption: 'Tarifas de la visa americana para hondureños (USD). Verificado: 4 de diciembre de 2026.',
           head: ['Concepto', 'Monto', 'Quién paga y cuándo', 'Fuente oficial'],
           rows: [
             ['Tarifa consular (MRV) — B1/B2, F, M, J', '185 USD', 'Todo solicitante, antes de la entrevista. No se devuelve si te niegan la visa.', 'travel.state.gov, Fees for Visa Services'],
             ['Tarifa SEVIS I-901 — F-1 y M-1', '350 USD', 'Estudiantes, después de recibir el I-20 y antes de la entrevista.', 'Portal oficial de pago SEVIS (fmjfee.com)'],
+            ['Cargo de reciprocidad al emitir la visa — B1/B2', 'Ninguno', 'La tabla de reciprocidad de Honduras no muestra cargo adicional para la B1/B2 y marca una validez de hasta 120 meses, si te la aprueban.', 'travel.state.gov, Reciprocidad por país: Honduras'],
           ],
         },
         cards: [
           { title: 'Visas de trabajo: costos del empleador', desc: 'En visas como la H-1B, el empleador presenta una petición con costos propios. Eso es distinto de la tarifa consular del solicitante.' },
         ],
         note: 'La tarifa consular no se devuelve aunque te nieguen la visa. Los menores también pagan.',
+      },
+      {
+        h2: '¿Cuánto cuesta la cita? Lo que pagas y lo que no',
+        paragraphs: [
+          'Mucha gente busca “el precio de la cita” o “el valor de la cita en la Embajada”. La respuesta corta: no hay un cobro separado por la cita. Pagas la tarifa de solicitud (185 USD en B1/B2, F, M y J), guardas el recibo y con él agendas tu cita en el sistema oficial.',
+          'La tarifa se paga una vez por solicitante, incluidos los menores, y no se devuelve si te niegan la visa. Si alguien te cobra extra por “reservar la cita” o “adelantar tu turno”, no es un cobro oficial.',
+        ],
       },
       {
         h2: 'Costos que casi nadie cuenta',
@@ -425,13 +437,16 @@ const baseGuides: Record<string, Guide> = {
       },
     ],
     faqs: [
+      { q: '¿Cuánto cuesta la cita para la visa americana en Honduras?', a: 'No hay un cobro aparte por la cita. Pagas la tarifa consular de 185 dólares (B1/B2, F, M y J) y, con ese recibo, agendas tu cita en el sistema oficial. Confirma siempre el monto vigente en la fuente oficial antes de pagar.' },
+      { q: '¿Cuánto cuesta sacar la visa americana por primera vez?', a: 'Para la visa de turista (B1/B2) la tarifa consular es de 185 dólares. Si es visa F1, se suma la tarifa SEVIS de 350 dólares. El pasaporte, el traslado a Tegucigalpa y la asesoría, si la contratas, son costos aparte.' },
+      { q: '¿Cuánto cuesta renovar la visa americana?', a: 'Renovar es una solicitud nueva: el Departamento de Estado indica que se repite el proceso aunque tu visa siga vigente, y cada solicitante paga la tarifa de la categoría que pide. Si crees que calificas para renovar sin entrevista, revisa nuestra guía sobre ese tema y confirma el monto vigente en la fuente oficial.' },
       { q: '¿Cuánto cuesta la visa americana en lempiras?', a: 'Los montos oficiales se pagan en dólares. En lempiras el valor cambia con el tipo de cambio del día en que pagas.' },
       { q: '¿Me devuelven la tarifa si me niegan la visa?', a: 'No. La tarifa consular no se devuelve aunque la visa sea negada. Por eso conviene fortalecer tu perfil antes de aplicar.' },
       { q: '¿Cuánto cobra un asesor?', a: 'Varía según el servicio y el caso. La asesoría es independiente de las tarifas oficiales, que se pagan al gobierno de EE. UU. y no al asesor. Pide siempre el detalle por escrito.' },
       { q: '¿Los menores de edad también pagan?', a: 'Sí. La tarifa consular se paga por solicitante, incluidos los menores.' },
       { q: '¿Cuánto tarda hoy una cita en Honduras?', a: 'Cambia constantemente. Consulta el calendario del sistema de citas de la Embajada y la herramienta de tiempos de espera del Departamento de Estado el mismo día que vayas a planear.' },
     ],
-    sources: [SRC_FEES, SRC_VISAS, SRC_SEVIS],
+    sources: [SRC_FEES, SRC_RECIPROCITY, SRC_VISAS, SRC_SEVIS],
     related: ['como-sacar-visa-americana-honduras', 'visa-f1-estudiante-paso-a-paso', 'visa-h1b-quien-puede-aplicar', 'como-elegir-asesor-de-visas', 'renovar-visa-americana-sin-entrevista'],
     visaLinks: ALL_VISAS,
     ctaTitle: 'Antes de pagar, revisa tu perfil',
@@ -712,7 +727,7 @@ const baseGuides: Record<string, Guide> = {
       { q: '¿Qué pasó con la pausa de visas de inmigrante?', a: 'El 21 de agosto de 2026 un tribunal federal la anuló y el Departamento de Estado confirmó que ya no está en vigor. El gobierno puede apelar y los casos afectados avanzan lentamente, así que confirma la situación vigente de tu caso con un abogado de inmigración.' },
     ],
     sources: [SRC_PAUSE, SRC_USCIS, SRC_VISAS],
-    related: ['como-sacar-visa-americana-honduras', 'visa-h1b-quien-puede-aplicar', 'documentos-visa-turista-b1-b2', 'como-elegir-asesor-de-visas'],
+    related: ['como-sacar-visa-americana-honduras', 'visa-h1b-quien-puede-aplicar', 'documentos-visa-turista-b1-b2', 'como-elegir-asesor-de-visas', 'costo-tiempo-visa-americana-honduras'],
     visaLinks: [
       { label: 'Visas familiares', href: '/visas/familiares' },
       { label: 'Visa de turista B1/B2', href: '/visas/b1-b2' },
@@ -1065,7 +1080,7 @@ const baseGuides: Record<string, Guide> = {
       { q: '¿Qué hago si el resultado sale bajo?', a: 'Úsalo como una guía de trabajo, no como una sentencia. Fortalece lo que sea real y, si quieres, un asesor puede revisar tu caso contigo.' },
     ],
     sources: [SRC_VISAS, SRC_DENIALS],
-    related: ['riesgo-de-rechazo-visa-perfil', 'como-llenar-ds-160-sin-errores', 'preguntas-entrevista-visa-americana', 'como-sacar-visa-americana-honduras'],
+    related: ['riesgo-de-rechazo-visa-perfil', 'como-llenar-ds-160-sin-errores', 'preguntas-entrevista-visa-americana', 'como-sacar-visa-americana-honduras', 'costo-tiempo-visa-americana-honduras'],
     visaLinks: ALL_VISAS,
     ctaTitle: 'Haz tu evaluación gratis ahora',
     ctaText: 'En pocos minutos ves qué se ve fuerte en tu perfil y qué conviene fortalecer antes de pagar la tarifa.',
