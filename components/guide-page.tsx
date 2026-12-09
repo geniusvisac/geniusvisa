@@ -6,7 +6,7 @@ const EVAL_URL = '/evaluacion'
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 export function fechaLarga(iso: string) {
-  const [y, m, d] = iso.split('-').map(Number)
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number)
   return `${d} de ${MESES[m - 1]} de ${y}`
 }
 const WA_URL = 'https://wa.me/50497410936'
