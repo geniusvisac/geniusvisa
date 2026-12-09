@@ -19,10 +19,10 @@ export const newGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 13
   'que-es-arraigo-visa-americana-honduras': {
     slug: 'que-es-arraigo-visa-americana-honduras',
-    metaTitle: 'Arraigo para la visa americana en Honduras: qué es y cómo probarlo | Genius Visa',
+    metaTitle: 'Arraigo para la visa americana: cómo probarlo | Genius Visa',
     title: '¿Qué es el arraigo para la visa americana y cómo lo pruebo?',
     eyebrow: 'Guía para hondureños',
-    description: 'Qué es el arraigo en la visa de turista, qué lazos con Honduras mira el oficial consular, con qué documentos se comprueban y qué errores evitar. Incluye una lista descargable. Diciembre de 2026.',
+    description: 'Qué es el arraigo en la visa de turista, qué lazos con Honduras mira el oficial, cómo se comprueban y qué errores evitar. Con lista descargable.',
     intro: 'En la entrevista de la visa de turista, el oficial no solo pregunta a qué vas. También necesita quedar convencido de que tu viaje es temporal y de que tienes motivos reales para volver a Honduras. A eso se le llama arraigo. Aquí te explicamos qué significa, qué lazos cuentan, cómo comprobarlos y qué no hacer.',
     readMinutes: 8,
     quick: [
@@ -127,10 +127,10 @@ export const newGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 14
   'estados-de-cuenta-visa-americana-cuanto-dinero': {
     slug: 'estados-de-cuenta-visa-americana-cuanto-dinero',
-    metaTitle: 'Estados de cuenta para la visa americana: cuánto dinero mostrar | Genius Visa',
+    metaTitle: 'Estados de cuenta para la visa: cuánto mostrar | Genius Visa',
     title: 'Estados de cuenta para la visa americana: ¿cuánto dinero y cuántos meses mostrar?',
     eyebrow: 'Guía para hondureños',
-    description: 'Cuánto dinero mostrar para la visa de turista, cuántos meses de estados de cuenta llevar, cómo explicar depósitos grandes y qué hacer si otra persona paga tu viaje. Diciembre de 2026.',
+    description: 'Cuánto dinero mostrar para la visa de turista, cuántos meses de estados de cuenta llevar y cómo explicar depósitos grandes o un viaje pagado por otra persona.',
     intro: 'Es una de las dudas más repetidas: “¿cuánto dinero tengo que tener en mi cuenta?”. La respuesta corta es que no existe una cifra mágica. Lo que el oficial busca es que tengas con qué pagar tu viaje y regresar, y que tu historia financiera tenga sentido. Aquí lo explicamos con calma.',
     readMinutes: 7,
     quick: [
@@ -227,10 +227,10 @@ export const newGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 15
   'renovar-visa-americana-sin-entrevista': {
     slug: 'renovar-visa-americana-sin-entrevista',
-    metaTitle: 'Renovar la visa americana sin entrevista: requisitos vigentes | Genius Visa',
+    metaTitle: 'Renovar la visa americana sin entrevista | Genius Visa',
     title: 'Renovar la visa americana sin entrevista: quién califica hoy',
     eyebrow: 'Guía actualizada',
-    description: 'Quién puede renovar la visa de turista B1/B2 sin entrevista, el plazo de 12 meses, los requisitos vigentes y qué hacer si te piden entrevista. Basada en la actualización del Departamento de Estado vigente desde el 1 de octubre de 2025.',
+    description: 'Quién puede renovar la visa de turista B1/B2 sin entrevista, el plazo de 12 meses, los requisitos vigentes y qué hacer si te piden entrevista.',
     intro: 'Mucha gente sigue creyendo que puede renovar su visa sin entrevista hasta 48 meses después de que venció. Esa regla cambió. Hoy el plazo es mucho más corto y se piden más condiciones. Aquí te explicamos quién puede calificar, cómo comprobarlo y qué hacer si te toca entrevista.',
     readMinutes: 6,
     quick: [
