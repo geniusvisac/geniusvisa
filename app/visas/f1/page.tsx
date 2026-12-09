@@ -63,7 +63,7 @@ export default function VisaF1() {
       <header className="fixed inset-x-0 top-0 z-50 bg-[#1A3A3A]/95 backdrop-blur-md shadow-lg">
         <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
           <a href="/" className="flex items-center gap-3">
-            <img src="/images/logo-visa.webp" alt="Genius Visa Consultants" className="size-10 rounded-full" />
+            <img src="/images/logo-visa.webp" alt="Genius Visa Consultants" className="size-10 rounded-full object-cover" />
             <span className="hidden text-sm font-semibold tracking-widest uppercase text-white sm:block">Genius Visa Consultants</span>
           </a>
           <div className="flex items-center gap-4">

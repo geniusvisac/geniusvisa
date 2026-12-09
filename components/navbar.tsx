@@ -43,7 +43,7 @@ export function Navbar() {
           <img
             src="/images/logo-visa.webp"
             alt="Genius Visa Consultants"
-            className="size-14 rounded-full md:size-16"
+            className="size-14 rounded-full object-cover md:size-16"
           />
           <span className="hidden flex-col leading-tight sm:flex">
             <span className="font-sans text-base font-semibold tracking-widest uppercase text-offwhite md:text-sm">
