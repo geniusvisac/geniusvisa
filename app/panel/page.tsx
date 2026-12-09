@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect, useCallback } from 'react'
+import { PanelLeads } from '@/components/panel-leads'
 import { FACTORS, refsForFactor, guideForPurpose, type FactorKey } from '@/lib/visa-model'
 import { openClientReport, detectLang } from '@/lib/report-payload'
 import { buildProposal, defaultConsularFee, DEFAULT_FEE_PER_PERSON, DEFAULT_DISCOUNT_PCT, DEFAULT_VALID_DAYS } from '@/lib/proposal'
@@ -271,6 +272,8 @@ export default function PanelPage() {
             </div>
           ))}
         </div>
+
+        <PanelLeads pass={pass} />
 
         {/* Filters */}
         <div className="flex flex-wrap gap-2 mb-4">

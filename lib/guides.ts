@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
+import { newGuides } from '@/lib/guides-nuevas'
+import type { DownloadInfo } from '@/components/lead-download'
 
 export type Step = { title: string; desc: string }
 export type Section = {
@@ -30,16 +32,29 @@ export type Guide = {
   ctaTitle: string
   ctaText: string
   help?: { title: string; intro: string; points: string[] }
+  download?: DownloadInfo
 }
 export type GuideMeta = { slug: string; cardTitle: string; summary: string }
 
 export const PUBLISHED = '2026-11-18'
 export const UPDATED = '2026-12-04'
+// Última vez que cambió el listado del blog (se agregaron guías nuevas).
+export const LIST_UPDATED = '2026-12-09'
+// Guías publicadas después de la fecha general (PUBLISHED).
+const PUBLISHED_BY_SLUG: Record<string, string> = {
+  'que-es-arraigo-visa-americana-honduras': '2026-12-09',
+  'estados-de-cuenta-visa-americana-cuanto-dinero': '2026-12-09',
+  'renovar-visa-americana-sin-entrevista': '2026-12-09',
+}
+export const guidePublished = (slug: string) => PUBLISHED_BY_SLUG[slug] ?? PUBLISHED
 // Fecha de la última revisión de contenido por guía (si difiere de UPDATED).
 const UPDATED_BY_SLUG: Record<string, string> = {
   'como-sacar-visa-americana-honduras': '2026-12-05',
   'preguntas-entrevista-visa-americana': '2026-12-05',
   'riesgo-de-rechazo-visa-perfil': '2026-12-05',
+  'que-es-arraigo-visa-americana-honduras': '2026-12-09',
+  'estados-de-cuenta-visa-americana-cuanto-dinero': '2026-12-09',
+  'renovar-visa-americana-sin-entrevista': '2026-12-09',
 }
 export const guideUpdated = (slug: string) => UPDATED_BY_SLUG[slug] ?? UPDATED
 
@@ -50,7 +65,7 @@ export const AUTHOR = {
   bio: 'Más de 15 años de experiencia orientando a solicitantes de visa americana en Honduras y Latinoamérica.',
 }
 
-// Listado de las 12 guías (la guía "me-negaron-la-visa-americana" tiene su propia página).
+// Listado de las 15 guías (la guía "me-negaron-la-visa-americana" tiene su propia página).
 export const guideList: GuideMeta[] = [
   { slug: 'como-sacar-visa-americana-honduras', cardTitle: '¿Cómo sacar la visa americana desde Honduras?', summary: 'El proceso completo: DS-160, pago, cita en la Embajada y entrevista, paso a paso.' },
   { slug: 'me-negaron-la-visa-americana', cardTitle: '¿Me negaron la visa americana? Qué hacer ahora', summary: 'Qué significan 214(b) y 221(g), si puedes volver a aplicar y qué errores evitar.' },
@@ -64,6 +79,9 @@ export const guideList: GuideMeta[] = [
   { slug: 'como-llenar-ds-160-sin-errores', cardTitle: '¿Cómo llenar el DS-160 sin errores?', summary: 'Los datos que más se equivocan, cómo guardar tu avance y qué hacer si te equivocas.' },
   { slug: 'evaluacion-gratis-visa-americana-con-ia', cardTitle: '¿Cómo funciona la evaluación gratis de visa con IA?', summary: 'Qué analiza, qué no puede decirte y cómo sacarle provecho antes de pagar la tarifa.' },
   { slug: 'riesgo-de-rechazo-visa-perfil', cardTitle: '¿Cómo saber si mi perfil tiene riesgo de rechazo?', summary: 'Qué mira el oficial y una autoevaluación para fortalecer tu perfil antes de aplicar.' },
+  { slug: 'que-es-arraigo-visa-americana-honduras', cardTitle: '¿Qué es el arraigo y cómo lo pruebo para la visa?', summary: 'Los lazos con Honduras que mira el oficial, cómo comprobarlos y una lista descargable para ordenar tu carpeta.' },
+  { slug: 'estados-de-cuenta-visa-americana-cuanto-dinero', cardTitle: 'Estados de cuenta para la visa: ¿cuánto dinero mostrar?', summary: 'Qué dice la norma, cuántos meses llevar, cómo explicar depósitos grandes y qué hacer si otra persona paga tu viaje.' },
+  { slug: 'renovar-visa-americana-sin-entrevista', cardTitle: 'Renovar la visa sin entrevista: quién califica hoy', summary: 'El plazo de 12 meses, los requisitos vigentes desde octubre de 2025 y qué hacer si te piden entrevista.' },
 ]
 
 const SRC_VISAS = { label: 'Departamento de Estado de EE. UU. — Visas', url: 'https://travel.state.gov/content/travel/en/us-visas.html' }
@@ -83,7 +101,7 @@ const ALL_VISAS = [
   { label: 'Visas familiares', href: '/visas/familiares' },
 ]
 
-export const guides: Record<string, Guide> = {
+const baseGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 1
   'como-sacar-visa-americana-honduras': {
     slug: 'como-sacar-visa-americana-honduras',
@@ -248,7 +266,7 @@ export const guides: Record<string, Guide> = {
       { q: '¿Qué pasa si me falta un documento obligatorio?', a: 'Podrían no admitirte a la entrevista o tendrías que reprogramar. Revisa tu confirmación de cita con anticipación y verifica el código de barras del DS-160.' },
     ],
     sources: [SRC_VISAS, SRC_DS160],
-    related: ['como-sacar-visa-americana-honduras', 'preguntas-entrevista-visa-americana', 'riesgo-de-rechazo-visa-perfil', 'me-negaron-la-visa-americana'],
+    related: ['como-sacar-visa-americana-honduras', 'preguntas-entrevista-visa-americana', 'riesgo-de-rechazo-visa-perfil', 'me-negaron-la-visa-americana', 'que-es-arraigo-visa-americana-honduras', 'estados-de-cuenta-visa-americana-cuanto-dinero'],
     visaLinks: ALL_VISAS,
     ctaTitle: '¿No sabes qué documentos te convienen?',
     ctaText: 'Haz la evaluación gratuita y un asesor te orienta sobre cómo respaldar tu caso con lo que sí tienes.',
@@ -333,7 +351,7 @@ export const guides: Record<string, Guide> = {
       { q: '¿Revisan mis redes sociales?', a: 'El DS-160 pide los identificadores de tus redes y debes declararlos con honestidad. Conviene revisar lo que tienes publicado antes de tu cita.' },
     ],
     sources: [SRC_VISAS],
-    related: ['documentos-visa-turista-b1-b2', 'me-negaron-la-visa-americana', 'riesgo-de-rechazo-visa-perfil', 'como-sacar-visa-americana-honduras', 'evaluacion-gratis-visa-americana-con-ia'],
+    related: ['documentos-visa-turista-b1-b2', 'me-negaron-la-visa-americana', 'riesgo-de-rechazo-visa-perfil', 'como-sacar-visa-americana-honduras', 'evaluacion-gratis-visa-americana-con-ia', 'que-es-arraigo-visa-americana-honduras'],
     visaLinks: ALL_VISAS,
     ctaTitle: '¿Quieres practicar antes de tu entrevista?',
     ctaText: 'Un asesor puede revisar tu caso contigo y prepararte para explicar tu historia con claridad. Empieza con la evaluación gratuita.',
@@ -412,7 +430,7 @@ export const guides: Record<string, Guide> = {
       { q: '¿Cuánto tarda hoy una cita en Honduras?', a: 'Cambia constantemente. Consulta el calendario del sistema de citas de la Embajada y la herramienta de tiempos de espera del Departamento de Estado el mismo día que vayas a planear.' },
     ],
     sources: [SRC_FEES, SRC_VISAS, SRC_SEVIS],
-    related: ['como-sacar-visa-americana-honduras', 'visa-f1-estudiante-paso-a-paso', 'visa-h1b-quien-puede-aplicar', 'como-elegir-asesor-de-visas'],
+    related: ['como-sacar-visa-americana-honduras', 'visa-f1-estudiante-paso-a-paso', 'visa-h1b-quien-puede-aplicar', 'como-elegir-asesor-de-visas', 'renovar-visa-americana-sin-entrevista'],
     visaLinks: ALL_VISAS,
     ctaTitle: 'Antes de pagar, revisa tu perfil',
     ctaText: 'La tarifa no se devuelve. Una evaluación gratuita te ayuda a decidir si tu perfil está listo o conviene fortalecerlo primero.',
@@ -879,7 +897,7 @@ export const guides: Record<string, Guide> = {
       { q: '¿Puedo mejorar mi perfil rápido?', a: 'Algunos puntos sí, como ordenar documentos y practicar tus respuestas. Otros, como la estabilidad laboral, toman tiempo. Lo importante es que lo que muestres sea real.' },
     ],
     sources: [SRC_VISAS, SRC_DENIALS],
-    related: ['me-negaron-la-visa-americana', 'preguntas-entrevista-visa-americana', 'documentos-visa-turista-b1-b2', 'como-elegir-asesor-de-visas', 'evaluacion-gratis-visa-americana-con-ia'],
+    related: ['me-negaron-la-visa-americana', 'preguntas-entrevista-visa-americana', 'documentos-visa-turista-b1-b2', 'como-elegir-asesor-de-visas', 'evaluacion-gratis-visa-americana-con-ia', 'que-es-arraigo-visa-americana-honduras'],
     visaLinks: ALL_VISAS,
     ctaTitle: 'Evalúa tu perfil antes de aplicar',
     ctaText: 'Es gratis, en línea y te muestra qué puntos conviene fortalecer antes de pagar la tarifa.',
@@ -1058,6 +1076,8 @@ export const guides: Record<string, Guide> = {
 
 }
 
+export const guides: Record<string, Guide> = { ...baseGuides, ...newGuides }
+
 export function guideUrl(slug: string) {
   return `${SITE_URL}/guias/${slug}`
 }
@@ -1082,7 +1102,7 @@ export function guideMetadata(slug: string): Metadata {
       siteName: 'Genius Visa Consultants',
       locale: 'es_HN',
       type: 'article',
-      publishedTime: PUBLISHED,
+      publishedTime: guidePublished(slug),
       modifiedTime: guideUpdated(slug),
       authors: [AUTHOR.name],
       images: [{ url: `${SITE_URL}/images/viajero-genius-v2.png`, width: 1200, height: 630, alt: 'Genius Visa Consultants - Tu Movilidad Global' }],

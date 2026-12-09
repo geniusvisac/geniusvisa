@@ -43,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/guias`,
-      lastModified: new Date('2026-12-05'),
+      lastModified: new Date('2026-12-09'),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -110,6 +110,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE_URL}/guias/riesgo-de-rechazo-visa-perfil`,
       lastModified: new Date(guideUpdated('riesgo-de-rechazo-visa-perfil')),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guias/que-es-arraigo-visa-americana-honduras`,
+      lastModified: new Date(guideUpdated('que-es-arraigo-visa-americana-honduras')),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guias/estados-de-cuenta-visa-americana-cuanto-dinero`,
+      lastModified: new Date(guideUpdated('estados-de-cuenta-visa-americana-cuanto-dinero')),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guias/renovar-visa-americana-sin-entrevista`,
+      lastModified: new Date(guideUpdated('renovar-visa-americana-sin-entrevista')),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
