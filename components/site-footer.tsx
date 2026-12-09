@@ -102,7 +102,7 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="mt-14 border-t border-white/10 pt-6">
-          <p className="text-center text-xs text-offwhite/45">
+          <p className="text-center text-xs text-offwhite/55">
             2026 Genius Visa Consultants · Genius VC Travel. Tegucigalpa, Honduras.
           </p>
         </div>
