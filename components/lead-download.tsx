@@ -8,6 +8,7 @@ export type DownloadInfo = { id: string; title: string; text: string; button: st
 
 export function LeadDownload({ info, source }: { info: DownloadInfo; source: string }) {
   const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [consent, setConsent] = useState(false)
   const [website, setWebsite] = useState('') // campo trampa para bots
@@ -20,6 +21,7 @@ export function LeadDownload({ info, source }: { info: DownloadInfo; source: str
     if (busy) return
     setErr('')
     if (name.trim().length < 2) { setErr('Escribe tu nombre.'); return }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) { setErr('Escribe un correo electrónico válido.'); return }
     if (phone.replace(/\D/g, '').length < 8) { setErr('Escribe un número de WhatsApp válido, con código de país si es de otro país.'); return }
     if (!consent) { setErr('Para enviarte el archivo necesitamos tu autorización para usar tus datos.'); return }
     setBusy(true)
@@ -27,7 +29,7 @@ export function LeadDownload({ info, source }: { info: DownloadInfo; source: str
       const res = await fetch('/api/recurso', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ resource: info.id, name, phone, consent, website, source }),
+        body: JSON.stringify({ resource: info.id, name, email, phone, consent, website, source }),
       })
       if (!res.ok) {
         let msg = 'No pudimos preparar el archivo. Intenta de nuevo en unos minutos.'
@@ -79,13 +81,17 @@ export function LeadDownload({ info, source }: { info: DownloadInfo; source: str
                 <input id="ld-phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={20} className={field} placeholder="+504 9999-9999" />
               </div>
             </div>
+            <div>
+              <label htmlFor="ld-email" className="block text-sm font-medium text-[#1A3A3A] mb-1.5">Tu correo electrónico</label>
+              <input id="ld-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={120} className={field} placeholder="tucorreo@ejemplo.com" />
+            </div>
             {/* Campo trampa: oculto para personas */}
             <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
               <label>Sitio web<input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
             </div>
             <label className="flex items-start gap-3 text-sm text-[#1A3A3A]/75 leading-relaxed cursor-pointer">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 size-4 accent-[#C9A84C] shrink-0" />
-              <span>Autorizo a Genius Visa Consultants a usar mi nombre y WhatsApp para enviarme este recurso y contactarme sobre mi trámite de visa. Puedo pedir que borren mis datos cuando quiera. <a href="/privacidad" className="underline">Política de privacidad</a>.</span>
+              <span>Autorizo a Genius Visa Consultants a usar mi nombre, correo y WhatsApp para enviarme este recurso y contactarme sobre mi trámite de visa. Puedo pedir que borren mis datos cuando quiera. <a href="/privacidad" className="underline">Política de privacidad</a>.</span>
             </label>
             {err && <p role="alert" className="text-sm text-[#B42318]">{err}</p>}
             <button type="submit" disabled={busy} className="inline-flex items-center justify-center rounded-full px-8 py-4 text-sm font-bold text-[#1A3A3A] hover:opacity-90 disabled:opacity-60" style={{ backgroundColor: ACCENT }}>

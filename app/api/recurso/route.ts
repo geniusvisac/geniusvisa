@@ -39,7 +39,9 @@ export async function POST(req: NextRequest) {
   const name = typeof body.name === 'string' ? body.name.replace(/\s+/g, ' ').trim().slice(0, 80) : ''
   const phone = typeof body.phone === 'string' ? body.phone.replace(/[^\d+]/g, '').slice(0, 20) : ''
   const digits = phone.replace(/\D/g, '')
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase().slice(0, 120) : ''
   if (name.length < 2) return err(400, 'Escribe tu nombre')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return err(400, 'Escribe un correo electrónico válido')
   if (digits.length < 8 || digits.length > 15) return err(400, 'Escribe un número de WhatsApp válido')
   if (body.consent !== true) return err(400, 'Debes aceptar el uso de tus datos para recibir el recurso')
 
@@ -48,7 +50,7 @@ export async function POST(req: NextRequest) {
 
   const source = typeof body.source === 'string' ? body.source.replace(/[^a-z0-9\-/]/gi, '').slice(0, 80) : ''
   // Si el guardado falla igual se entrega el archivo: la persona no debe quedarse sin su recurso.
-  await saveLead({ name, phone, resource, source })
+  await saveLead({ name, email, phone, resource, source })
 
   return new NextResponse(Buffer.from(res.b64, 'base64'), {
     status: 200,
