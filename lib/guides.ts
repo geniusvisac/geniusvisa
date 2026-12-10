@@ -50,11 +50,11 @@ export const guidePublished = (slug: string) => PUBLISHED_BY_SLUG[slug] ?? PUBLI
 // Fecha de la última revisión de contenido por guía (si difiere de UPDATED).
 const UPDATED_BY_SLUG: Record<string, string> = {
   'me-negaron-la-visa-americana': '2026-12-10',
-  'como-sacar-visa-americana-honduras': '2026-12-10',
+  'como-sacar-visa-americana-honduras': '2026-12-10T21:10:00Z',
   'preguntas-entrevista-visa-americana': '2026-12-10',
   'riesgo-de-rechazo-visa-perfil': '2026-12-09',
   'documentos-visa-turista-b1-b2': '2026-12-09',
-  'costo-tiempo-visa-americana-honduras': '2026-12-10',
+  'costo-tiempo-visa-americana-honduras': '2026-12-10T21:10:00Z',
   'que-es-arraigo-visa-americana-honduras': '2026-12-09',
   'estados-de-cuenta-visa-americana-cuanto-dinero': '2026-12-09',
   'renovar-visa-americana-sin-entrevista': '2026-12-09',
