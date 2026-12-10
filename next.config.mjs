@@ -20,6 +20,21 @@ const nextConfig = {
       },
     ]
   },
+  async headers() {
+    // Las páginas públicas de contenido no cambian entre visitas: la red de Vercel las guarda
+    // 10 minutos (y sirve la copia vieja mientras renueva) para que carguen rápido.
+    // Cada despliegue nuevo limpia esa copia. Panel, evaluación y APIs quedan fuera.
+    const cache = [
+      { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=600, stale-while-revalidate=86400' },
+    ]
+    return [
+      { source: '/guias', headers: cache },
+      { source: '/guias/:slug', headers: cache },
+      { source: '/visas/:slug', headers: cache },
+      { source: '/viajes', headers: cache },
+      { source: '/en/visas/:slug', headers: cache },
+    ]
+  },
   experimental: {
     optimizeCss: true,
   },
