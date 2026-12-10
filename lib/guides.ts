@@ -187,7 +187,7 @@ const baseGuides: Record<string, Guide> = {
       { q: '¿Qué pasa si me niegan la visa?', a: 'No se puede apelar, pero sí puedes volver a aplicar con una solicitud nueva cuando tengas algo distinto y real que demostrar. Lee nuestra guía sobre qué hacer después de una negativa.' },
     ],
     sources: [SRC_VISAS, SRC_DS160],
-    related: ['costo-tiempo-visa-americana-honduras', 'documentos-visa-turista-b1-b2', 'preguntas-entrevista-visa-americana', 'me-negaron-la-visa-americana', 'evaluacion-gratis-visa-americana-con-ia', 'como-elegir-asesor-de-visas', 'como-llenar-ds-160-sin-errores'],
+    related: ['costo-tiempo-visa-americana-honduras', 'documentos-visa-turista-b1-b2', 'preguntas-entrevista-visa-americana', 'me-negaron-la-visa-americana', 'evaluacion-gratis-visa-americana-con-ia', 'renovar-visa-americana-sin-entrevista', 'como-elegir-asesor-de-visas', 'como-llenar-ds-160-sin-errores'],
     visaLinks: ALL_VISAS,
     ctaTitle: '¿Quieres empezar con el pie derecho?',
     ctaText: 'Nuestra evaluación gratuita te muestra qué tan sólido se ve hoy tu perfil y qué puntos conviene fortalecer antes de pagar.',
