@@ -49,11 +49,12 @@ const PUBLISHED_BY_SLUG: Record<string, string> = {
 export const guidePublished = (slug: string) => PUBLISHED_BY_SLUG[slug] ?? PUBLISHED
 // Fecha de la última revisión de contenido por guía (si difiere de UPDATED).
 const UPDATED_BY_SLUG: Record<string, string> = {
-  'como-sacar-visa-americana-honduras': '2026-12-05',
-  'preguntas-entrevista-visa-americana': '2026-12-09T18:11:00Z',
+  'me-negaron-la-visa-americana': '2026-12-10',
+  'como-sacar-visa-americana-honduras': '2026-12-10',
+  'preguntas-entrevista-visa-americana': '2026-12-10',
   'riesgo-de-rechazo-visa-perfil': '2026-12-09',
   'documentos-visa-turista-b1-b2': '2026-12-09',
-  'costo-tiempo-visa-americana-honduras': '2026-12-09T18:11:00Z',
+  'costo-tiempo-visa-americana-honduras': '2026-12-10',
   'que-es-arraigo-visa-americana-honduras': '2026-12-09',
   'estados-de-cuenta-visa-americana-cuanto-dinero': '2026-12-09',
   'renovar-visa-americana-sin-entrevista': '2026-12-09',
@@ -110,10 +111,10 @@ const baseGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 1
   'como-sacar-visa-americana-honduras': {
     slug: 'como-sacar-visa-americana-honduras',
-    metaTitle: 'Cómo sacar la visa americana en Honduras | Genius Visa',
+    metaTitle: 'Cómo sacar la visa americana en Honduras: paso a paso 2026',
     title: '¿Cómo sacar la visa americana desde Honduras? Guía paso a paso',
     eyebrow: 'Guía para hondureños',
-    description: 'Guía paso a paso para sacar la visa americana desde Honduras: DS-160, pago, cita en la Embajada, entrevista y qué llevar. Datos de noviembre de 2026.',
+    description: 'Guía paso a paso para sacar la visa americana desde Honduras: DS-160, pago, cita en la Embajada, entrevista y qué llevar. Revisado en diciembre de 2026.',
     intro: 'Sacar la visa americana desde Honduras combina un trámite en línea y una entrevista presencial en la Embajada de Tegucigalpa. No es complicado, pero un dato mal escrito o un código que no coincide puede costarte meses. Aquí tienes el proceso completo, en orden.',
     readMinutes: 7,
     quick: [
@@ -178,6 +179,7 @@ const baseGuides: Record<string, Guide> = {
       },
     ],
     faqs: [
+      { q: '¿Cuáles son los requisitos para sacar la visa americana en Honduras?', a: 'Para la visa de turista necesitas pasaporte vigente, el DS-160 completo con su confirmación y código de barras, el comprobante de pago de la tarifa consular y tu cita agendada. Los documentos que respaldan tu historia dependen de tu caso: mira nuestra guía de documentos.' },
       { q: '¿Necesito un asesor para sacar la visa?', a: 'No es obligatorio. Puedes hacer todo el trámite tú mismo en los sitios oficiales. Un asesor sirve para ordenar tu historia, revisar tu formulario y prepararte para la entrevista, sobre todo si tu caso tiene complicaciones. Lo que ningún asesor puede hacer es garantizarte la visa.' },
       { q: '¿Puedo solicitar la visa en otro país?', a: 'Por lo general, las solicitudes de visa de no inmigrante se hacen en la embajada o el consulado del país donde resides o del que eres ciudadano. Confirma las reglas vigentes en el sitio de la Embajada antes de planear cualquier otra cosa.' },
       { q: '¿Cuánto tarda en salir la cita?', a: 'Depende de la demanda y cambia con el tiempo: en 2026 se han reportado esperas desde pocos meses hasta más de un año. Revisa el calendario del sistema de citas y la herramienta de tiempos de espera del Departamento de Estado.' },
@@ -185,7 +187,7 @@ const baseGuides: Record<string, Guide> = {
       { q: '¿Qué pasa si me niegan la visa?', a: 'No se puede apelar, pero sí puedes volver a aplicar con una solicitud nueva cuando tengas algo distinto y real que demostrar. Lee nuestra guía sobre qué hacer después de una negativa.' },
     ],
     sources: [SRC_VISAS, SRC_DS160],
-    related: ['costo-tiempo-visa-americana-honduras', 'documentos-visa-turista-b1-b2', 'preguntas-entrevista-visa-americana', 'me-negaron-la-visa-americana', 'como-elegir-asesor-de-visas', 'como-llenar-ds-160-sin-errores'],
+    related: ['costo-tiempo-visa-americana-honduras', 'documentos-visa-turista-b1-b2', 'preguntas-entrevista-visa-americana', 'me-negaron-la-visa-americana', 'evaluacion-gratis-visa-americana-con-ia', 'como-elegir-asesor-de-visas', 'como-llenar-ds-160-sin-errores'],
     visaLinks: ALL_VISAS,
     ctaTitle: '¿Quieres empezar con el pie derecho?',
     ctaText: 'Nuestra evaluación gratuita te muestra qué tan sólido se ve hoy tu perfil y qué puntos conviene fortalecer antes de pagar.',
@@ -285,10 +287,10 @@ const baseGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 4
   'preguntas-entrevista-visa-americana': {
     slug: 'preguntas-entrevista-visa-americana',
-    metaTitle: 'Preguntas de la entrevista de visa americana | Genius Visa',
+    metaTitle: 'Preguntas de la entrevista de visa americana de turista 2026',
     title: '¿Qué preguntas hacen en la entrevista de la visa americana?',
     eyebrow: 'Guía para hondureños',
-    description: 'Las preguntas más comunes de la entrevista de visa americana en la Embajada, cómo responder con claridad y los errores que más cuestan. Guía para hondureños.',
+    description: 'Qué preguntas hacen en la entrevista de la visa de turista en 2026: las más comunes, cómo responder con claridad y los errores que más cuestan.',
     intro: 'La entrevista consular es breve y decide mucho. No hay un guion fijo, pero las preguntas suelen girar alrededor de las mismas ideas: a qué vas, por cuánto tiempo, cómo lo pagas y por qué volverás. Prepararte bien no es memorizar respuestas, sino conocer tu propia historia.',
     readMinutes: 6,
     quick: [
@@ -349,6 +351,8 @@ const baseGuides: Record<string, Guide> = {
       },
     ],
     faqs: [
+      { q: '¿Qué preguntas hacen en la entrevista para la visa de turista en 2026?', a: 'No hay un guion fijo, pero casi siempre giran alrededor de a qué vas, por cuánto tiempo, quién paga el viaje, a qué te dedicas y qué te hará volver a Honduras. El oficial puede preguntar poco o mucho según tu caso; lo importante es que tus respuestas sean claras, ciertas y coincidan con tu DS-160.' },
+      { q: '¿Qué te preguntan en la entrevista para la visa?', a: 'Lo habitual es hablar de tu propósito de viaje, tu situación actual (trabajo, negocio o estudios), cómo cubrirás los gastos y tus vínculos con tu país. Responde con la verdad y en pocas frases; no necesitas memorizar un discurso.' },
       { q: '¿Cuánto dura la entrevista?', a: 'Suele ser breve, de pocos minutos. Por eso conviene saber explicar tu caso en pocas frases y con claridad.' },
       { q: '¿Debo hablar inglés?', a: 'Responde en el idioma en que puedas ser claro y seguro. Si no entiendes una pregunta, pide que la repitan en lugar de adivinar la respuesta.' },
       { q: '¿Qué hago si me pongo muy nervioso?', a: 'Respira antes de contestar, responde despacio y con frases cortas. Haber practicado con preguntas reales ayuda más que memorizar un texto.' },
@@ -370,15 +374,14 @@ const baseGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 5
   'costo-tiempo-visa-americana-honduras': {
     slug: 'costo-tiempo-visa-americana-honduras',
-    metaTitle: 'Precio de la visa americana en Honduras 2026 | Genius Visa',
+    metaTitle: 'Cuánto cuesta la cita de la visa americana en Honduras 2026',
     title: '¿Cuánto cuesta y cuánto tarda la visa americana en Honduras?',
     eyebrow: 'Guía para hondureños',
-    description: 'Precio de la visa americana en Honduras 2026: tarifa de 185 USD, costo de la cita, SEVIS para F1 y tiempos de espera. Revisado en diciembre de 2026.',
+    description: 'La cita no tiene cobro aparte: pagas la tarifa de 185 USD. Precio de la visa americana en Honduras 2026, SEVIS para F1, costos extra y tiempos de espera.',
     intro: 'El costo y el tiempo de la visa americana cambian con frecuencia, y hay datos sueltos por todas partes. Aquí separamos lo que es oficial de lo que todavía está en movimiento, para que sepas qué esperar y no pagues de más.',
     readMinutes: 6,
     quick: [
-      'Para agendar tu cita pagas la tarifa consular de 185 dólares (B1/B2 o F1); no se devuelve aunque te la nieguen. Es el monto principal que se paga al solicitar.',
-      'Si buscas el “precio de la cita”: es esa misma tarifa. No existe un pago aparte por la cita; con el recibo de la tarifa agendas.',
+      'Precio de la cita: no hay un cobro aparte. Pagas la tarifa consular de 185 dólares (B1/B2 o F1) y con ese recibo agendas. No se devuelve aunque te la nieguen.',
       'La visa F1 tiene además la tarifa SEVIS de 350 dólares.',
       'La espera por la cita ha variado desde pocos meses hasta más de un año; revisa el calendario oficial con frecuencia.',
     ],
@@ -401,7 +404,7 @@ const baseGuides: Record<string, Guide> = {
         note: 'La tarifa consular no se devuelve aunque te nieguen la visa. Los menores también pagan.',
       },
       {
-        h2: '¿Cuánto cuesta la cita? Lo que pagas y lo que no',
+        h2: '¿Cuánto cuesta la cita para la visa americana en Honduras? Lo que pagas y lo que no',
         paragraphs: [
           'Mucha gente busca “el precio de la cita” o “el valor de la cita en la Embajada”. La respuesta corta: no hay un cobro separado por la cita. Pagas la tarifa de solicitud (185 USD en B1/B2, F, M y J), guardas el recibo y con él agendas tu cita en el sistema oficial.',
           'La tarifa se paga una vez por solicitante, incluidos los menores, y no se devuelve si te niegan la visa. Si alguien te cobra extra por “reservar la cita” o “adelantar tu turno”, no es un cobro oficial.',
@@ -438,6 +441,7 @@ const baseGuides: Record<string, Guide> = {
     ],
     faqs: [
       { q: '¿Cuánto cuesta la cita para la visa americana en Honduras?', a: 'No hay un cobro aparte por la cita. Pagas la tarifa consular de 185 dólares (B1/B2, F, M y J) y, con ese recibo, agendas tu cita en el sistema oficial. Confirma siempre el monto vigente en la fuente oficial antes de pagar.' },
+      { q: '¿Cuánto vale la cita para la visa americana en 2026?', a: 'El precio de la cita es la tarifa consular de 185 dólares para B1/B2, F, M y J, y se paga una sola vez por solicitante. No hay un valor distinto por la cita. Antes de pagar, confirma el monto vigente en la fuente oficial.' },
       { q: '¿Cuánto cuesta sacar la visa americana por primera vez?', a: 'Para la visa de turista (B1/B2) la tarifa consular es de 185 dólares. Si es visa F1, se suma la tarifa SEVIS de 350 dólares. El pasaporte, el traslado a Tegucigalpa y la asesoría, si la contratas, son costos aparte.' },
       { q: '¿Cuánto cuesta renovar la visa americana?', a: 'Renovar es una solicitud nueva: el Departamento de Estado indica que se repite el proceso aunque tu visa siga vigente, y cada solicitante paga la tarifa de la categoría que pide. Si crees que calificas para renovar sin entrevista, revisa nuestra guía sobre ese tema y confirma el monto vigente en la fuente oficial.' },
       { q: '¿Cuánto cuesta la visa americana en lempiras?', a: 'Los montos oficiales se pagan en dólares. En lempiras el valor cambia con el tipo de cambio del día en que pagas.' },
@@ -447,7 +451,7 @@ const baseGuides: Record<string, Guide> = {
       { q: '¿Cuánto tarda hoy una cita en Honduras?', a: 'Cambia constantemente. Consulta el calendario del sistema de citas de la Embajada y la herramienta de tiempos de espera del Departamento de Estado el mismo día que vayas a planear.' },
     ],
     sources: [SRC_FEES, SRC_RECIPROCITY, SRC_VISAS, SRC_SEVIS],
-    related: ['como-sacar-visa-americana-honduras', 'visa-f1-estudiante-paso-a-paso', 'visa-h1b-quien-puede-aplicar', 'como-elegir-asesor-de-visas', 'renovar-visa-americana-sin-entrevista'],
+    related: ['como-sacar-visa-americana-honduras', 'evaluacion-gratis-visa-americana-con-ia', 'preguntas-entrevista-visa-americana', 'estados-de-cuenta-visa-americana-cuanto-dinero', 'renovar-visa-americana-sin-entrevista', 'como-elegir-asesor-de-visas'],
     visaLinks: ALL_VISAS,
     ctaTitle: 'Antes de pagar, revisa tu perfil',
     ctaText: 'La tarifa no se devuelve. Una evaluación gratuita te ayuda a decidir si tu perfil está listo o conviene fortalecerlo primero.',
