@@ -1,6 +1,6 @@
 import { redisConfig } from '@/lib/panel-auth'
 
-export type Lead = { name: string; phone: string; resource: string; source: string; consent: true; createdAt: string }
+export type Lead = { name: string; email: string; phone: string; resource: string; source: string; consent: true; createdAt: string }
 
 /** Guarda un contacto de recurso descargable en Upstash (SET + ZADD al índice). Nunca lanza error. */
 export async function saveLead(data: Omit<Lead, 'createdAt' | 'consent'>): Promise<boolean> {
