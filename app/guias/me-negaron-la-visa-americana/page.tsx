@@ -9,7 +9,7 @@ const DESCRIPTION =
   'Te negaron la visa americana: qué significan 214(b) y 221(g), si puedes volver a aplicar y qué errores evitar. Guía para hondureños.'
 
 export const metadata: Metadata = {
-  title: 'Me negaron la visa americana | Genius Visa Consultants',
+  title: '¿Me negaron la visa americana? Qué hacer ahora | Genius Visa',
   description: DESCRIPTION,
   alternates: {
     canonical: PAGE_URL,
@@ -144,7 +144,7 @@ const structuredData = {
       description: DESCRIPTION,
       inLanguage: 'es',
       datePublished: '2026-11-18',
-      dateModified: '2026-12-04',
+      dateModified: '2026-12-10',
       mainEntityOfPage: PAGE_URL,
       image: `${SITE_URL}/images/viajero-genius-v2.png`,
       author: { '@type': 'Organization', name: 'Genius Visa Consultants', url: SITE_URL },
