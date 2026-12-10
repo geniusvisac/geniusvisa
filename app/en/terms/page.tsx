@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Terms and Conditions | Genius Visa Consultants',
-  description: 'Terms and conditions of use for Genius Visa Consultants and Genius VC Travel services. Tegucigalpa, Honduras.',
+  description: 'Terms and conditions of use for the visa advisory and travel services of Genius Visa Consultants and Genius VC Travel. Tegucigalpa, Honduras.',
   alternates: {
     canonical: `${SITE_URL}/en/terms`,
     languages: {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Terms and Conditions | Genius Visa Consultants',
-    description: 'Terms and conditions of use for Genius Visa Consultants and Genius VC Travel services. Tegucigalpa, Honduras.',
+    description: 'Terms and conditions of use for the visa advisory and travel services of Genius Visa Consultants and Genius VC Travel. Tegucigalpa, Honduras.',
     url: `${SITE_URL}/en/terms`,
     siteName: 'Genius Visa Consultants',
     locale: 'en_US',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Terms and Conditions | Genius Visa Consultants',
-    description: 'Terms and conditions of use for Genius Visa Consultants and Genius VC Travel services. Tegucigalpa, Honduras.',
+    description: 'Terms and conditions of use for the visa advisory and travel services of Genius Visa Consultants and Genius VC Travel. Tegucigalpa, Honduras.',
     images: [`${SITE_URL}/images/viajero-genius-v2.png`],
   },
 }

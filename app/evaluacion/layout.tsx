@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Evaluación gratis de tu perfil para visa americana con IA | Genius Visa',
-  description: 'Evalúa tu perfil para visa americana gratis en 2 minutos. Nuestra IA analiza más de 40 variables consulares y te da un diagnóstico real. Tegucigalpa, Honduras.',
+  title: 'Evalúa tu perfil de visa americana gratis | Genius Visa',
+  description: 'Evalúa tu perfil para visa americana gratis en 2 minutos. Nuestra IA analiza más de 40 variables consulares y te da un diagnóstico real.',
   alternates: {
     canonical: `${SITE_URL}/evaluacion`,
     languages: {
