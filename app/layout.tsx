@@ -17,9 +17,9 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Genius Visa Consultants | Expertos en Visas Americanas · Honduras',
-  description: 'Más de 15 años ayudando a obtener visas americanas B1/B2, F1, H1B y más. Evaluación gratuita con IA. Servicio en 25+ países. Tegucigalpa, Honduras.',
-  keywords: 'visa americana Honduras, consultoría de visas, visa turismo, visa estudiante, visa trabajo, Tegucigalpa, Genius Visa Consultants, Genius VC Travel',
+  title: 'Asesoría de Visa Americana en Honduras | Genius Visa',
+  description: 'Asesores de visa americana en Honduras con más de 15 años de experiencia. Evaluación gratis con IA y acompañamiento hasta tu entrevista.',
+  keywords: 'asesor de visa americana Honduras, asesoría de visas, visa americana Honduras, consultoría de visas, visa turismo, visa estudiante, visa trabajo, Tegucigalpa, Genius Visa Consultants, Genius VC Travel',
   authors: [{ name: 'Genius Visa Consultants' }],
   creator: 'Genius Visa Consultants',
   publisher: 'Genius Visa Consultants',
@@ -81,7 +81,7 @@ function structuredData(lang: 'es' | 'en') {
   ]
   const description = lang === 'en'
     ? 'Specialized U.S. visa consulting with over 15 years of experience'
-    : 'Consultoría especializada en visas americanas con más de 15 años de experiencia'
+    : 'Asesoría especializada en visas americanas con más de 15 años de experiencia'
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -118,6 +118,16 @@ function structuredData(lang: 'es' | 'en') {
         openingHours: ['Mo-Fr 08:00-18:00', 'Sa 09:00-13:00'],
         sameAs,
         parentOrganization: { '@id': orgId },
+        areaServed: { '@type': 'Country', name: 'Honduras' },
+        makesOffer: {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            serviceType: lang === 'en' ? 'U.S. visa consulting' : 'Asesoría de visa americana',
+            provider: { '@id': orgId },
+            areaServed: { '@type': 'Country', name: 'Honduras' },
+          },
+        },
       },
       {
         '@type': 'WebSite',

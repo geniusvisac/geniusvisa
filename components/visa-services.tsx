@@ -56,7 +56,7 @@ export function VisaServices() {
             Genius Visa Consultants
           </span>
           <h2 className="mt-3 text-balance font-heading text-4xl text-primary md:text-5xl">
-            Expertos en visas americanas
+            Asesoría de visa americana en Honduras
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
             Cada caso es único. Te guiamos paso a paso para que llegues a tu
