@@ -12,7 +12,7 @@ export function About() {
             Más de 15 años abriendo fronteras
           </h2>
           <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed">
-            Somos Genius una firma de consultoría migratoria y viajes premium
+            Somos Genius, asesores de visa americana y una firma de viajes premium
             fundada en Tegucigalpa, Honduras, con presencia en más de 25 países.
           </p>
         </div>
