@@ -259,7 +259,7 @@ export default function EnglishPage() {
             <p className="mx-auto mt-5 max-w-xl leading-relaxed text-white/70">Our AI tool evaluates your profile in minutes and gives you a real diagnosis, at no cost.</p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#C9A84C]/40 bg-[#C9A84C]/10 px-4 py-2">
               <span className="relative flex size-2"><span className="absolute inline-flex h-full w-full rounded-full bg-[#C9A84C] opacity-75"></span><span className="relative inline-flex size-2 rounded-full bg-[#C9A84C]"></span></span>
-              <span className="text-xs font-semibold text-[#C9A84C] tracking-wide">Algorithm updated with June 2026 consular criteria</span>
+              <span className="text-xs font-semibold text-[#C9A84C] tracking-wide">Algorithm updated with December 2026 consular criteria</span>
             </div>
             <div className="mt-8">
               <a href={EVAL_URL} className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-9 py-4 text-base font-semibold text-[#1A3A3A] transition-transform duration-300 hover:scale-[1.03]">
