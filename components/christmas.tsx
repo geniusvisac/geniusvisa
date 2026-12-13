@@ -212,88 +212,62 @@ export function ChristmasSnow() {
 }
 
 /**
- * Gorro de Santa que abraza la curva del botón de WhatsApp.
- * Referencias: ribete esponjoso con ondulaciones, pliegue en la tela y punta que cae por el peso del pompón.
- * Dibujo centrado en el círculo (radio 28).
+ * Gorro de duende (imagen del cliente) puesto sobre el botón redondo de WhatsApp.
+ * El borde curvo del gorro abraza la parte alta del círculo; el cascabel queda a la derecha.
  */
 export function SantaHat() {
   if (!CHRISTMAS_THEME) return null
   return (
-    <svg
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/images/gorro-duende.webp"
+      alt=""
       aria-hidden="true"
-      viewBox="-28 -28 56 56"
-      className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible drop-shadow"
-      style={{ transform: 'rotate(18deg)' }}
-    >
-      <defs>
-        <linearGradient id="xmas-hat-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#D8403F" />
-          <stop offset="1" stopColor="#8A1D25" />
-        </linearGradient>
-        <radialGradient id="xmas-pom-g" cx="0.38" cy="0.32" r="0.8">
-          <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="1" stopColor="#DDD7C8" />
-        </radialGradient>
-      </defs>
-      {/* cuerpo: cono ancho que cae hacia la derecha */}
-      <path
-        d="M -17.2 -24.6 C -17 -41, -3 -53, 12 -50.5 C 25 -48, 35 -40, 37 -25 C 31 -33, 25 -33, 19.3 -23 A 30 30 0 0 0 -17.2 -24.6 Z"
-        fill="url(#xmas-hat-g)"
-      />
-      {/* pliegue de la tela */}
-      <path d="M 4 -49 C 8 -42, 10 -36, 8.5 -28" fill="none" stroke="#6E1219" strokeOpacity=".55" strokeWidth="1.3" strokeLinecap="round" />
-      <path d="M -13 -30 C -11 -41, -3 -49, 5 -50 C -2 -43, -5 -35, -6 -26 Z" fill="#fff" opacity=".16" />
-      {/* ribete esponjoso, siguiendo el círculo */}
-      <path d="M -21 -20.4 A 29.3 29.3 0 0 1 22.2 -19.1 L 18.7 -16 A 25 25 0 0 0 -17.4 -17.6 Z" fill="#F8F6F1" />
-      <g fill="#F8F6F1">
-      <circle cx="-22.11" cy="-19.22" r="3.5" />
-      <circle cx="-17.81" cy="-23.26" r="3.5" />
-      <circle cx="-12.79" cy="-26.36" r="3.5" />
-      <circle cx="-7.25" cy="-28.39" r="3.5" />
-      <circle cx="-1.42" cy="-29.27" r="3.5" />
-      <circle cx="4.47" cy="-28.96" r="3.5" />
-      <circle cx="10.18" cy="-27.47" r="3.5" />
-      <circle cx="15.48" cy="-24.88" r="3.5" />
-      <circle cx="20.15" cy="-21.27" r="3.5" />
-      <circle cx="24.0" cy="-16.81" r="3.5" />
-      </g>
-      {/* pompón con textura */}
-      <g fill="url(#xmas-pom-g)">
-        <circle cx="37" cy="-22" r="4.4" />
-        <circle cx="34.2" cy="-23.6" r="2.4" />
-        <circle cx="39.6" cy="-23.4" r="2.2" />
-        <circle cx="36.6" cy="-18.6" r="2.4" />
-      </g>
-    </svg>
+      width={360}
+      height={301}
+      className="pointer-events-none absolute left-1/2 top-0 z-10 w-[58px] max-w-none -translate-x-1/2 -translate-y-[78%] rotate-[6deg] drop-shadow"
+    />
   )
 }
 
-/** Reno en pleno salto, mira a la derecha (~55 de largo). Rudolf lleva la nariz roja encendida. */
-function Reindeer({ x, y, rudolph = false }: { x: number; y: number; rudolph?: boolean }) {
+/** Reno en pleno salto, mira a la derecha, centrado en el cuerpo. Las patas se mueven solas (SMIL). */
+function Reindeer({ rudolph = false, phase = 0 }: { rudolph?: boolean; phase?: number }) {
   const body = '#8A5A3B'
   const dark = '#6A4129'
+  const swing = (cx: number, cy: number, from: number, to: number) => (
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      values={`${from} ${cx} ${cy};${to} ${cx} ${cy};${from} ${cx} ${cy}`}
+      dur="0.75s"
+      begin={`-${phase}s`}
+      repeatCount="indefinite"
+    />
+  )
   return (
-    <g transform={`translate(${x} ${y}) scale(1.15)`}>
-      {/* patas en salto, con pezuñas */}
-      <path d="M 9 5 L 23 9 M 5 6 L 18 14 M -8 5 L -23 9 M -4 6 L -17 14" stroke={dark} strokeWidth="3" strokeLinecap="round" fill="none" />
-      <g fill="#2B1B12">
-        <circle cx="23.4" cy="9.2" r="1.9" />
-        <circle cx="18.2" cy="14.2" r="1.9" />
-        <circle cx="-23.4" cy="9.2" r="1.9" />
-        <circle cx="-17.2" cy="14.2" r="1.9" />
+    <g transform="scale(1.15)">
+      {/* patas delanteras (se estiran hacia adelante) */}
+      <g>
+        {swing(8, 5, -14, 16)}
+        <path d="M 9 5 L 23 9 M 5 6 L 18 14" stroke={dark} strokeWidth="3" strokeLinecap="round" fill="none" />
+        <circle cx="23.4" cy="9.2" r="1.9" fill="#2B1B12" />
+        <circle cx="18.2" cy="14.2" r="1.9" fill="#2B1B12" />
       </g>
-      {/* cola */}
+      {/* patas traseras (se estiran hacia atrás) */}
+      <g>
+        {swing(-6, 5, 14, -16)}
+        <path d="M -8 5 L -23 9 M -4 6 L -17 14" stroke={dark} strokeWidth="3" strokeLinecap="round" fill="none" />
+        <circle cx="-23.4" cy="9.2" r="1.9" fill="#2B1B12" />
+        <circle cx="-17.2" cy="14.2" r="1.9" fill="#2B1B12" />
+      </g>
       <circle cx="-17" cy="-4" r="2.6" fill="#F8F6F1" />
-      {/* cuerpo y cuello corto */}
       <ellipse cx="0" cy="0" rx="17" ry="8.5" fill={body} />
       <ellipse cx="-2" cy="3" rx="12" ry="4" fill="#A87450" opacity=".55" />
       <path d="M 8 -6 L 17 -17 L 24 -12 L 15 4 Z" fill={body} />
-      {/* cabeza hacia adelante */}
       <ellipse cx="25" cy="-15.5" rx="7.2" ry="4.7" transform="rotate(16 25 -15.5)" fill={body} />
       <ellipse cx="31" cy="-13.4" rx="3.6" ry="3" fill={dark} />
       <path d="M 20.5 -19.5 L 18.5 -26 L 24.5 -21 Z" fill={dark} />
       <circle cx="26" cy="-17.6" r="1" fill="#1A1A1A" />
-      {/* astas */}
       <path
         d="M 22 -20 L 19.5 -29 M 19.5 -29 L 15.5 -31 M 19.5 -29 L 21.5 -34.5 M 26 -20 L 26 -28.5 M 26 -28.5 L 30.5 -30.5 M 26 -28.5 L 24 -34"
         stroke="#D9B96A"
@@ -301,12 +275,11 @@ function Reindeer({ x, y, rudolph = false }: { x: number; y: number; rudolph?: b
         strokeLinecap="round"
         fill="none"
       />
-      {/* arnés dorado */}
       <path d="M 10 -5 C 8 0, 8 4, 10 7" stroke="#C9A84C" strokeWidth="1.8" fill="none" strokeLinecap="round" />
       {rudolph && (
         <g>
-          <circle className="xmas-nose" cx="34" cy="-12.6" r="8" fill="url(#xmas-nose-g)" />
-          <circle cx="34" cy="-12.6" r="2.8" fill="#FF3B3B" />
+          <circle className="xmas-nose" cx="34" cy="-12.6" r="9" fill="url(#xmas-nose-g)" />
+          <circle className="xmas-nose-core" cx="34" cy="-12.6" r="2.9" fill="#FF3B3B" />
           <circle cx="33.2" cy="-13.4" r="0.9" fill="#FFD6D6" />
         </g>
       )}
@@ -314,10 +287,50 @@ function Reindeer({ x, y, rudolph = false }: { x: number; y: number; rudolph?: b
   )
 }
 
-/** Trineo de Santa rojo con tres renos; Rudolf al frente (mira a la derecha, centrado en 0,0). */
+/** Trineo de Santa (centrado en 0,0, mira a la derecha, ~120 de ancho). */
+function Sleigh() {
+  return (
+    <g>
+      <path d="M -54 30 L 38 30 C 54 30 62 24 60 12 C 58 20 52 22 46 22" fill="none" stroke="#C9A84C" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M -26 14 L -28 30 M 18 14 L 16 30" stroke="#C9A84C" strokeWidth="2.6" strokeLinecap="round" />
+      <rect x="-44" y="-22" width="20" height="18" rx="2" fill="#F8F6F1" />
+      <rect x="-36" y="-22" width="4" height="18" fill="#B02A30" />
+      <rect x="-44" y="-15" width="20" height="4" fill="#B02A30" />
+      <rect x="-22" y="-32" width="16" height="28" rx="2" fill="#C9A84C" />
+      <rect x="-16" y="-32" width="4" height="28" fill="#B02A30" />
+      <path d="M -14 -32 C -20 -40 -8 -40 -14 -32 M -14 -32 C -8 -40 -20 -40 -14 -32" fill="none" stroke="#B02A30" strokeWidth="2" />
+      <rect x="2" y="-24" width="20" height="22" rx="8" fill="#B02A30" />
+      <circle cx="12" cy="-29" r="6.4" fill="#E9C7A4" />
+      <path d="M 6.2 -26.6 C 7 -17.5 17 -17.5 17.8 -26.6 C 15 -23.6 9 -23.6 6.2 -26.6 Z" fill="#F8F6F1" />
+      <path d="M 5.4 -31.6 C 4.6 -41 12 -46 18 -42.4 C 21.4 -40.4 22.4 -37 21.4 -34.6 L 18.6 -31.6 Z" fill="#B02A30" />
+      <rect x="4.4" y="-33.6" width="15.2" height="3.6" rx="1.8" fill="#F8F6F1" />
+      <circle cx="22" cy="-37.4" r="2.8" fill="#F8F6F1" />
+      <path
+        d="M -56 -20 C -60 -2 -52 16 -30 20 L 36 20 C 52 20 58 6 62 -16 C 54 -8 48 -6 38 -6 L -34 -6 C -46 -6 -52 -12 -56 -20 Z"
+        fill="#B02A30"
+      />
+      <path d="M -34 -6 L 38 -6" stroke="#C9A84C" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M -40 8 C -20 14 20 14 44 6" fill="none" stroke="#C9A84C" strokeWidth="1.4" opacity=".8" strokeLinecap="round" />
+    </g>
+  )
+}
+
+/**
+ * Equipo completo: trineo + 3 renos con Rudolf al frente.
+ * Cada pieza lleva data-part y data-off (distancia detrás de Rudolf, en unidades del dibujo):
+ * el Hero coloca cada una en su propio punto de la ruta, así el tiro se curva y se mece como un trineo real.
+ */
+export const TEAM_SCALE = 0.7
+export const TEAM_PARTS = [
+  { id: 'rudolph', off: 0 },
+  { id: 'r2', off: 62 },
+  { id: 'r1', off: 124 },
+  { id: 'sleigh', off: 236 },
+] as const
+
 export function SantaSleigh() {
   return (
-    <g transform="translate(-100 0)">
+    <g>
       <defs>
         <radialGradient id="xmas-nose-g">
           <stop offset="0" stopColor="#FF2D2D" stopOpacity=".95" />
@@ -326,39 +339,27 @@ export function SantaSleigh() {
         </radialGradient>
       </defs>
       <style>{`
-        @keyframes xmas-nose{0%,100%{opacity:.55}50%{opacity:1}}
-        .xmas-nose{animation:xmas-nose 1.4s ease-in-out infinite}
-        @media (prefers-reduced-motion: reduce){.xmas-nose{animation:none}}
+        @keyframes xmas-blink{0%,100%{opacity:.25}15%{opacity:1}30%{opacity:.4}50%{opacity:1}70%{opacity:.3}85%{opacity:.9}}
+        @keyframes xmas-core{0%,100%{fill:#B71C1C}15%,50%,85%{fill:#FF4D4D}30%,70%{fill:#D32F2F}}
+        .xmas-nose{animation:xmas-blink 1.1s ease-in-out infinite}
+        .xmas-nose-core{animation:xmas-core 1.1s ease-in-out infinite}
+        @media (prefers-reduced-motion: reduce){.xmas-nose,.xmas-nose-core{animation:none}}
       `}</style>
-      {/* riendas doradas hasta Rudolf */}
-      <path d="M 60 -6 C 100 -10, 160 -4, 232 -10" stroke="#C9A84C" strokeWidth="1.3" fill="none" strokeLinecap="round" />
-      <Reindeer x={116} y={-4} />
-      <Reindeer x={176} y={-9} />
-      <Reindeer x={236} y={-4} rudolph />
-      {/* patín dorado con voluta al frente */}
-      <path d="M -54 30 L 38 30 C 54 30 62 24 60 12 C 58 20 52 22 46 22" fill="none" stroke="#C9A84C" strokeWidth="3.4" strokeLinecap="round" />
-      <path d="M -26 14 L -28 30 M 18 14 L 16 30" stroke="#C9A84C" strokeWidth="2.6" strokeLinecap="round" />
-      {/* regalos */}
-      <rect x="-44" y="-22" width="20" height="18" rx="2" fill="#F8F6F1" />
-      <rect x="-36" y="-22" width="4" height="18" fill="#B02A30" />
-      <rect x="-44" y="-15" width="20" height="4" fill="#B02A30" />
-      <rect x="-22" y="-32" width="16" height="28" rx="2" fill="#C9A84C" />
-      <rect x="-16" y="-32" width="4" height="28" fill="#B02A30" />
-      <path d="M -14 -32 C -20 -40 -8 -40 -14 -32 M -14 -32 C -8 -40 -20 -40 -14 -32" fill="none" stroke="#B02A30" strokeWidth="2" />
-      {/* Santa */}
-      <rect x="2" y="-24" width="20" height="22" rx="8" fill="#B02A30" />
-      <circle cx="12" cy="-29" r="6.4" fill="#E9C7A4" />
-      <path d="M 6.2 -26.6 C 7 -17.5 17 -17.5 17.8 -26.6 C 15 -23.6 9 -23.6 6.2 -26.6 Z" fill="#F8F6F1" />
-      <path d="M 5.4 -31.6 C 4.6 -41 12 -46 18 -42.4 C 21.4 -40.4 22.4 -37 21.4 -34.6 L 18.6 -31.6 Z" fill="#B02A30" />
-      <rect x="4.4" y="-33.6" width="15.2" height="3.6" rx="1.8" fill="#F8F6F1" />
-      <circle cx="22" cy="-37.4" r="2.8" fill="#F8F6F1" />
-      {/* cuerpo del trineo */}
-      <path
-        d="M -56 -20 C -60 -2 -52 16 -30 20 L 36 20 C 52 20 58 6 62 -16 C 54 -8 48 -6 38 -6 L -34 -6 C -46 -6 -52 -12 -56 -20 Z"
-        fill="#B02A30"
-      />
-      <path d="M -34 -6 L 38 -6" stroke="#C9A84C" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M -40 8 C -20 14 20 14 44 6" fill="none" stroke="#C9A84C" strokeWidth="1.4" opacity=".8" strokeLinecap="round" />
+      {[0, 1, 2].map((n) => (
+        <line key={n} data-rein={n} stroke="#C9A84C" strokeWidth="1.2" strokeLinecap="round" />
+      ))}
+      <g data-part="sleigh">
+        <Sleigh />
+      </g>
+      <g data-part="r1">
+        <Reindeer phase={0.35} />
+      </g>
+      <g data-part="r2">
+        <Reindeer phase={0} />
+      </g>
+      <g data-part="rudolph">
+        <Reindeer rudolph phase={0.5} />
+      </g>
     </g>
   )
 }

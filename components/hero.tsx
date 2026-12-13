@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from './reveal'
-import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow, SantaSleigh } from './christmas'
+import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow, SantaSleigh, TEAM_PARTS, TEAM_SCALE } from './christmas'
 import { CHRISTMAS_THEME } from '@/lib/season'
 
 const EVAL_URL = '/evaluacion'
@@ -17,7 +17,7 @@ const stats = [
 /* ── Vuelo del avión (único momento de movimiento del Hero) ───────────── */
 const FLIGHT_PATH = 'M -40 470 C 260 500 420 150 760 190 C 990 216 1100 100 1270 20'
 const FLIGHT_DELAY_MS = 600
-const FLIGHT_DURATION_MS = 3200
+const FLIGHT_DURATION_MS = CHRISTMAS_THEME ? 5200 : 3200
 const TRAIL_REST_OPACITY = 0 // 0 = la estela se desvanece por completo; 0.25 = queda tenue
 
 const easeInOutCubic = (t: number) =>
@@ -47,11 +47,78 @@ export function Hero() {
       const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI
       plane.setAttribute(
         'transform',
-        CHRISTMAS_THEME
-          ? `translate(${a.x} ${a.y}) rotate(${angle}) scale(0.9)`
-          : `translate(${a.x} ${a.y}) rotate(${angle + 90}) scale(2.4) translate(-12 -12)`,
+        `translate(${a.x} ${a.y}) rotate(${angle + 90}) scale(2.4) translate(-12 -12)`,
       )
       trail.style.strokeDashoffset = `${total * (1 - p)}`
+    }
+
+    /* ── Navidad: trineo con renos. Cada pieza va en su propio punto de la ruta,
+       así el tiro se curva con el camino; los renos saltan y el trineo se mece. ── */
+    const S = TEAM_SCALE
+    const parts = CHRISTMAS_THEME
+      ? TEAM_PARTS.map((def) => ({
+          ...def,
+          el: plane.querySelector<SVGGElement>(`[data-part="${def.id}"]`),
+        }))
+      : []
+    const reins = CHRISTMAS_THEME ? Array.from(plane.querySelectorAll<SVGLineElement>('[data-rein]')) : []
+    const p0 = path.getPointAtLength(0)
+    const p0b = path.getPointAtLength(2)
+    const pEnd = path.getPointAtLength(total)
+    const pEndb = path.getPointAtLength(total - 2)
+    const dirStart = Math.atan2(p0b.y - p0.y, p0b.x - p0.x)
+    const dirEnd = Math.atan2(pEnd.y - pEndb.y, pEnd.x - pEndb.x)
+    const trailLen = TEAM_PARTS[TEAM_PARTS.length - 1].off * S
+    const START = -90 // Rudolf entra desde fuera de la pantalla
+    const END = total + trailLen + 90
+
+    // Punto y dirección de la ruta a la distancia s (se prolonga en línea recta antes y después)
+    const at = (s: number) => {
+      if (s < 0) return { x: p0.x + Math.cos(dirStart) * s, y: p0.y + Math.sin(dirStart) * s, a: dirStart }
+      if (s > total) return { x: pEnd.x + Math.cos(dirEnd) * (s - total), y: pEnd.y + Math.sin(dirEnd) * (s - total), a: dirEnd }
+      const q = path.getPointAtLength(s)
+      const q2 = path.getPointAtLength(Math.min(s + 2, total))
+      return { x: q.x, y: q.y, a: Math.atan2(q2.y - q.y, q2.x - q.x) }
+    }
+
+    const placeTeam = (p: number, now: number) => {
+      const head = START + p * (END - START)
+      const world: { x: number; y: number; a: number }[] = []
+      parts.forEach((part, i) => {
+        if (!part.el) return
+        const pt = at(head - part.off * S)
+        const isSleigh = part.id === 'sleigh'
+        // salto de los renos (con desfase) y vaivén suave del trineo
+        const hop = isSleigh ? Math.sin(now * 0.004) * 1.2 : -Math.abs(Math.sin(now * 0.0042 + i * 0.9)) * 7
+        const rock = isSleigh ? Math.sin(now * 0.0035) * 2.2 : Math.sin(now * 0.0042 + i * 0.9 + 1.2) * 5
+        const deg = (pt.a * 180) / Math.PI + rock
+        part.el.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${deg}) translate(0 ${hop}) scale(${S})`)
+        world[i] = { x: pt.x, y: pt.y, a: pt.a }
+      })
+      // riendas: del frente de una pieza a la parte de atrás de la siguiente (orden: rudolph, r2, r1, sleigh)
+      const anchor = (w: { x: number; y: number; a: number }, lx: number) => ({
+        x: w.x + Math.cos(w.a) * lx * S,
+        y: w.y + Math.sin(w.a) * lx * S,
+      })
+      const pairs: [number, number, number][] = [
+        [1, 20, -20], // r2 -> rudolph
+        [2, 20, -20], // r1 -> r2
+        [3, 62, -20], // sleigh -> r1
+      ]
+      pairs.forEach(([from, fx, tx], n) => {
+        const A = world[from]
+        const B = world[from - 1]
+        const rein = reins[n]
+        if (!A || !B || !rein) return
+        const a = anchor(A, fx)
+        const b = anchor(B, tx)
+        rein.setAttribute('x1', String(a.x))
+        rein.setAttribute('y1', String(a.y - 2))
+        rein.setAttribute('x2', String(b.x))
+        rein.setAttribute('y2', String(b.y - 2))
+      })
+      const headDist = Math.max(0, Math.min(total, head))
+      trail.style.strokeDashoffset = `${total * (1 - headDist / total)}`
     }
 
     let raf = 0
@@ -60,7 +127,8 @@ export function Hero() {
     const tick = (now: number) => {
       if (startTime === null) startTime = now
       const t = Math.min((now - startTime) / FLIGHT_DURATION_MS, 1)
-      place(easeInOutCubic(t))
+      if (CHRISTMAS_THEME) placeTeam(t * 0.75 + easeInOutCubic(t) * 0.25, now)
+      else place(easeInOutCubic(t))
       if (t < 1) {
         raf = requestAnimationFrame(tick)
       } else {
@@ -71,7 +139,8 @@ export function Hero() {
       }
     }
 
-    place(0)
+    if (CHRISTMAS_THEME) placeTeam(0, 0)
+    else place(0)
     const timer = window.setTimeout(() => {
       plane.style.opacity = '1'
       raf = requestAnimationFrame(tick)
