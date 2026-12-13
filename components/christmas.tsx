@@ -1,7 +1,31 @@
 'use client'
-import { useEffect, useRef } from 'react'
-import { ArrowRight, Snowflake } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Bell, Snowflake } from 'lucide-react'
 import { CHRISTMAS_THEME } from '@/lib/season'
+
+/** Mismo nombre que usa SleighFlight para repetir el vuelo con sonido. */
+const XMAS_FLIGHT_EVENT = 'xmas-flight'
+
+/** Botón de campana: el sonido solo se activa si el visitante lo pide (los navegadores bloquean el audio automático). */
+function BellButton({ es }: { es: boolean }) {
+  const [calm, setCalm] = useState(true)
+  useEffect(() => {
+    setCalm(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
+  if (calm) return null
+  const label = es ? 'Escuchar las campanas del trineo' : 'Hear the sleigh bells'
+  return (
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new Event(XMAS_FLIGHT_EVENT))}
+      aria-label={label}
+      title={label}
+      className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/60 text-gold transition-colors hover:bg-gold hover:text-teal-deep"
+    >
+      <Bell className="size-4" />
+    </button>
+  )
+}
 
 /** Letrero de saludo: cápsula con marco dorado, copo y mensaje (dentro del hero, no fija). */
 export function ChristmasGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
@@ -26,6 +50,7 @@ export function ChristmasGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           {es ? 'Evalúa tu perfil gratis' : 'Free profile assessment'}
           <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
         </a>
+        <BellButton es={es} />
       </div>
     </div>
   )
