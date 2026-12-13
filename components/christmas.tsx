@@ -1,7 +1,41 @@
 'use client'
-import { useEffect, useRef } from 'react'
-import { ArrowRight, Snowflake } from 'lucide-react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { ArrowRight, Bell, BellRing, Snowflake } from 'lucide-react'
 import { CHRISTMAS_THEME } from '@/lib/season'
+import { getServerState, getState, pause, play, subscribe } from '@/lib/xmas-audio'
+
+/** Mismo nombre que usa SleighFlight para repetir el vuelo. */
+const XMAS_FLIGHT_EVENT = 'xmas-flight'
+
+/** Botón de campana: enciende o apaga la música de Navidad (y repite el vuelo del trineo al encenderla). */
+function BellButton({ es }: { es: boolean }) {
+  const { playing, blocked } = useSyncExternalStore(subscribe, getState, getServerState)
+  const label = playing
+    ? es ? 'Silenciar la música de Navidad' : 'Mute the Christmas music'
+    : es ? 'Escuchar la música de Navidad' : 'Play the Christmas music'
+  const onClick = async () => {
+    if (playing) {
+      pause()
+      return
+    }
+    if (await play()) window.dispatchEvent(new Event(XMAS_FLIGHT_EVENT))
+  }
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      aria-pressed={playing}
+      title={label}
+      className={`relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/60 text-gold transition-colors hover:bg-gold hover:text-teal-deep ${playing ? 'bg-gold/15' : ''}`}
+    >
+      {blocked && !playing && (
+        <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border border-gold/70" />
+      )}
+      {playing ? <BellRing className="size-4" /> : <Bell className="size-4" />}
+    </button>
+  )
+}
 
 /** Letrero de saludo: cápsula con marco dorado, copo y mensaje (dentro del hero, no fija). */
 export function ChristmasGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
@@ -26,6 +60,7 @@ export function ChristmasGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           {es ? 'Evalúa tu perfil gratis' : 'Free profile assessment'}
           <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
         </a>
+        <BellButton es={es} />
       </div>
     </div>
   )

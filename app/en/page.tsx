@@ -6,6 +6,7 @@ import { faqPageSchema } from '@/lib/schema'
 import { MobileNavEn } from '@/components/mobile-nav-en'
 import { Reveal } from '@/components/reveal'
 import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow } from '@/components/christmas'
+import { SleighFlight } from '@/components/christmas-flight'
 import { SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
@@ -100,6 +101,7 @@ export default function EnglishPage() {
         <ChristmasGlow />
         <ChristmasSnow />
         <ChristmasLights />
+        <SleighFlight />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-16 md:px-8 md:pb-12 md:pt-16">
           <ChristmasGreeting lang="en" />
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
