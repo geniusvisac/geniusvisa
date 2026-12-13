@@ -129,7 +129,7 @@ export function Hero() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href={EVAL_URL}
-                  className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] ${CHRISTMAS_THEME ? "bg-gradient-to-br from-[#C42A33] via-[#A91F29] to-[#86171F] text-[#F7D679] shadow-[0_6px_20px_rgba(134,23,31,0.45)] ring-1 ring-[#F4CF63]/50" : "bg-gold text-teal-deep"}`}
+                  className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] ${CHRISTMAS_THEME ? "bg-[#C9A84C] text-[#A91F29] shadow-[0_6px_20px_rgba(201,168,76,0.35)]" : "bg-gold text-teal-deep"}`}
                 >
                   Evaluar mi perfil gratis
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
