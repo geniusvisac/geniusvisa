@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from './reveal'
+import { ChristmasGlow, ChristmasGreeting, ChristmasSnow } from './christmas'
 
 const EVAL_URL = '/evaluacion'
 
@@ -97,8 +98,12 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 top-1/4 size-[28rem] rounded-full bg-teal/10 blur-3xl"
       />
+      <ChristmasGlow />
+      <ChristmasSnow />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-6 pt-20 md:px-8 md:pb-6 md:pt-20">
+
+        <ChristmasGreeting />
 
         {/* TOP: 2 columnas — texto izquierda, imagen derecha */}
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">

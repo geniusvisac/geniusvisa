@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { SantaHat } from './christmas'
 
 const WA_URL = 'https://wa.me/50497410936?text=Hola%20Genius%2C%20me%20interesa%20evaluar%20mi%20perfil%20para%20visa%20americana.'
 
@@ -25,6 +26,7 @@ export function WhatsappButton() {
 
       {/* Boton */}
       <span className="relative flex size-14 items-center justify-center rounded-full bg-[#25D366] shadow-lg">
+        <SantaHat />
         {/* Ping animation */}
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#25D366] opacity-30"></span>
         {/* WhatsApp icon */}
