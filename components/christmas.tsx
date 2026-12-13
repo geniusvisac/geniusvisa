@@ -225,7 +225,8 @@ export function SantaHat() {
       aria-hidden="true"
       width={360}
       height={301}
-      className="pointer-events-none absolute left-1/2 top-0 z-10 w-[64px] max-w-none -translate-x-1/2 -translate-y-[63%] rotate-[5deg] drop-shadow"
+      className="pointer-events-none absolute left-1/2 top-0 z-10 w-[64px] max-w-none drop-shadow"
+      style={{ transform: 'translate(-45%, -63%) rotate(4deg)', transformOrigin: '45% 77%' }}
     />
   )
 }
