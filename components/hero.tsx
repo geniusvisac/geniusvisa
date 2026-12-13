@@ -2,7 +2,8 @@
 import { useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from './reveal'
-import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow } from './christmas'
+import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow, SantaSleigh } from './christmas'
+import { CHRISTMAS_THEME } from '@/lib/season'
 
 const EVAL_URL = '/evaluacion'
 
@@ -46,7 +47,9 @@ export function Hero() {
       const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI
       plane.setAttribute(
         'transform',
-        `translate(${a.x} ${a.y}) rotate(${angle + 90}) scale(2.4) translate(-12 -12)`,
+        CHRISTMAS_THEME
+          ? `translate(${a.x} ${a.y}) rotate(${angle}) scale(1.35)`
+          : `translate(${a.x} ${a.y}) rotate(${angle + 90}) scale(2.4) translate(-12 -12)`,
       )
       trail.style.strokeDashoffset = `${total * (1 - p)}`
     }
@@ -203,10 +206,14 @@ export function Hero() {
           style={{ strokeDasharray: 4000, strokeDashoffset: 4000 }}
         />
         <g ref={planeRef} style={{ opacity: 0 }}>
-          <path
-            d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
-            fill="#C9A84C"
-          />
+          {CHRISTMAS_THEME ? (
+            <SantaSleigh />
+          ) : (
+            <path
+              d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
+              fill="#C9A84C"
+            />
+          )}
         </g>
       </svg>
     </section>

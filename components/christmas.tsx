@@ -212,8 +212,8 @@ export function ChristmasSnow() {
 }
 
 /**
- * Gorro de Santa que abraza la curva del botón redondo de WhatsApp.
- * El dibujo está centrado en el círculo (radio 28): el borde blanco es un arco del mismo círculo.
+ * Gorro de Santa estilizado que abraza la curva del botón redondo de WhatsApp.
+ * Dibujo centrado en el círculo (radio 28): el ribete es un arco del mismo círculo.
  */
 export function SantaHat() {
   if (!CHRISTMAS_THEME) return null
@@ -221,29 +221,72 @@ export function SantaHat() {
     <svg
       aria-hidden="true"
       viewBox="-28 -28 56 56"
-      className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible drop-shadow-md"
-      style={{ transform: 'rotate(28deg)' }}
+      className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible drop-shadow"
+      style={{ transform: 'rotate(24deg)' }}
     >
-      {/* cuerpo */}
+      <defs>
+        <linearGradient id="xmas-hat-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#D23B3B" />
+          <stop offset="1" stopColor="#8E1F26" />
+        </linearGradient>
+        <radialGradient id="xmas-pom-g" cx="0.4" cy="0.35" r="0.75">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#E4DFD2" />
+        </radialGradient>
+      </defs>
+      {/* cuerpo: cono fino que cae hacia un lado */}
       <path
-        d="M -25.3 -21.2 C -24 -40, -8 -54, 14 -50 C 22 -48, 28 -44, 31 -38 C 30 -34, 27 -28, 25.3 -21.2 A 33 33 0 0 0 -25.3 -21.2 Z"
-        fill="#A82B2B"
+        d="M -17.8 -25.4 C -16 -40, -4 -52, 12 -52 C 26 -52, 36 -44, 38 -33 C 33 -37, 27 -37, 21.9 -21.9 A 31 31 0 0 0 -17.8 -25.4 Z"
+        fill="url(#xmas-hat-g)"
       />
+      {/* pliegue de luz */}
       <path
-        d="M -25.3 -21.2 C -24 -40, -8 -54, 14 -50 C 6 -40, -4 -30, -8 -23 A 33 33 0 0 0 -25.3 -21.2 Z"
-        fill="#C13A3A"
-        opacity=".6"
+        d="M -12 -28 C -10 -40, 0 -48, 12 -49 C 2 -42, -2 -34, -4 -25 Z"
+        fill="#fff"
+        opacity=".14"
       />
-      {/* ribete: franja de la misma curva del círculo */}
+      {/* ribete delgado, mismo arco que el círculo */}
       <path
-        d="M -21.7 -15.2 A 26.5 26.5 0 0 1 21.7 -15.2 L 27 -19 A 33 33 0 0 0 -27 -19 Z"
+        d="M -19.26 -25.56 A 32 32 0 0 1 23.4 -21.8 L 19.75 -18.4 A 27 27 0 0 0 -16.25 -21.56 Z"
         fill="#F8F6F1"
         stroke="#F8F6F1"
-        strokeWidth="2.5"
+        strokeWidth="2"
         strokeLinejoin="round"
       />
       {/* pompón */}
-      <circle cx="31" cy="-37" r="4.6" fill="#F8F6F1" />
+      <circle cx="38" cy="-32" r="4.2" fill="url(#xmas-pom-g)" />
     </svg>
+  )
+}
+
+/** Trineo de Santa rojo (mira hacia la derecha; centrado en 0,0, ~120 de ancho). */
+export function SantaSleigh() {
+  return (
+    <g>
+      {/* patín dorado con voluta al frente */}
+      <path d="M -54 30 L 38 30 C 54 30 62 24 60 12 C 58 20 52 22 46 22" fill="none" stroke="#C9A84C" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M -26 14 L -28 30 M 18 14 L 16 30" stroke="#C9A84C" strokeWidth="2.6" strokeLinecap="round" />
+      {/* regalos */}
+      <rect x="-44" y="-22" width="20" height="18" rx="2" fill="#F8F6F1" />
+      <rect x="-36" y="-22" width="4" height="18" fill="#B02A30" />
+      <rect x="-44" y="-15" width="20" height="4" fill="#B02A30" />
+      <rect x="-22" y="-32" width="16" height="28" rx="2" fill="#C9A84C" />
+      <rect x="-16" y="-32" width="4" height="28" fill="#B02A30" />
+      <path d="M -14 -32 C -20 -40 -8 -40 -14 -32 M -14 -32 C -8 -40 -20 -40 -14 -32" fill="none" stroke="#B02A30" strokeWidth="2" />
+      {/* Santa */}
+      <rect x="2" y="-24" width="20" height="22" rx="8" fill="#B02A30" />
+      <circle cx="12" cy="-29" r="6.4" fill="#E9C7A4" />
+      <path d="M 6.2 -26.6 C 7 -17.5 17 -17.5 17.8 -26.6 C 15 -23.6 9 -23.6 6.2 -26.6 Z" fill="#F8F6F1" />
+      <path d="M 5.4 -31.6 C 4.6 -41 12 -46 18 -42.4 C 21.4 -40.4 22.4 -37 21.4 -34.6 L 18.6 -31.6 Z" fill="#B02A30" />
+      <rect x="4.4" y="-33.6" width="15.2" height="3.6" rx="1.8" fill="#F8F6F1" />
+      <circle cx="22" cy="-37.4" r="2.8" fill="#F8F6F1" />
+      {/* cuerpo del trineo */}
+      <path
+        d="M -56 -20 C -60 -2 -52 16 -30 20 L 36 20 C 52 20 58 6 62 -16 C 54 -8 48 -6 38 -6 L -34 -6 C -46 -6 -52 -12 -56 -20 Z"
+        fill="#B02A30"
+      />
+      <path d="M -34 -6 L 38 -6" stroke="#C9A84C" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M -40 8 C -20 14 20 14 44 6" fill="none" stroke="#C9A84C" strokeWidth="1.4" opacity=".8" strokeLinecap="round" />
+    </g>
   )
 }
