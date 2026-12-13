@@ -2,6 +2,8 @@
 import { useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from './reveal'
+import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow, SantaSleigh, TEAM_PARTS, TEAM_SCALE } from './christmas'
+import { CHRISTMAS_THEME } from '@/lib/season'
 
 const EVAL_URL = '/evaluacion'
 
@@ -15,7 +17,7 @@ const stats = [
 /* ── Vuelo del avión (único momento de movimiento del Hero) ───────────── */
 const FLIGHT_PATH = 'M -40 470 C 260 500 420 150 760 190 C 990 216 1100 100 1270 20'
 const FLIGHT_DELAY_MS = 600
-const FLIGHT_DURATION_MS = 3200
+const FLIGHT_DURATION_MS = CHRISTMAS_THEME ? 5200 : 3200
 const TRAIL_REST_OPACITY = 0 // 0 = la estela se desvanece por completo; 0.25 = queda tenue
 
 const easeInOutCubic = (t: number) =>
@@ -50,13 +52,83 @@ export function Hero() {
       trail.style.strokeDashoffset = `${total * (1 - p)}`
     }
 
+    /* ── Navidad: trineo con renos. Cada pieza va en su propio punto de la ruta,
+       así el tiro se curva con el camino; los renos saltan y el trineo se mece. ── */
+    const S = TEAM_SCALE
+    const parts = CHRISTMAS_THEME
+      ? TEAM_PARTS.map((def) => ({
+          ...def,
+          el: plane.querySelector<SVGGElement>(`[data-part="${def.id}"]`),
+        }))
+      : []
+    const reins = CHRISTMAS_THEME ? Array.from(plane.querySelectorAll<SVGLineElement>('[data-rein]')) : []
+    const p0 = path.getPointAtLength(0)
+    const p0b = path.getPointAtLength(2)
+    const pEnd = path.getPointAtLength(total)
+    const pEndb = path.getPointAtLength(total - 2)
+    const dirStart = Math.atan2(p0b.y - p0.y, p0b.x - p0.x)
+    const dirEnd = Math.atan2(pEnd.y - pEndb.y, pEnd.x - pEndb.x)
+    const trailLen = TEAM_PARTS[TEAM_PARTS.length - 1].off * S
+    const START = -90 // Rudolf entra desde fuera de la pantalla
+    const END = total + trailLen + 90
+
+    // Punto y dirección de la ruta a la distancia s (se prolonga en línea recta antes y después)
+    const at = (s: number) => {
+      if (s < 0) return { x: p0.x + Math.cos(dirStart) * s, y: p0.y + Math.sin(dirStart) * s, a: dirStart }
+      if (s > total) return { x: pEnd.x + Math.cos(dirEnd) * (s - total), y: pEnd.y + Math.sin(dirEnd) * (s - total), a: dirEnd }
+      const q = path.getPointAtLength(s)
+      const q2 = path.getPointAtLength(Math.min(s + 2, total))
+      return { x: q.x, y: q.y, a: Math.atan2(q2.y - q.y, q2.x - q.x) }
+    }
+
+    const placeTeam = (p: number, now: number) => {
+      const head = START + p * (END - START)
+      const world: { x: number; y: number; a: number }[] = []
+      parts.forEach((part, i) => {
+        if (!part.el) return
+        const pt = at(head - part.off * S)
+        const isSleigh = part.id === 'sleigh'
+        // salto de los renos (con desfase) y vaivén suave del trineo
+        const hop = isSleigh ? Math.sin(now * 0.004) * 1.2 : -Math.abs(Math.sin(now * 0.0042 + i * 0.9)) * 7
+        const rock = isSleigh ? Math.sin(now * 0.0035) * 2.2 : Math.sin(now * 0.0042 + i * 0.9 + 1.2) * 5
+        const deg = (pt.a * 180) / Math.PI + rock
+        part.el.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${deg}) translate(0 ${hop}) scale(${S})`)
+        world[i] = { x: pt.x, y: pt.y, a: pt.a }
+      })
+      // riendas: del frente de una pieza a la parte de atrás de la siguiente (orden: rudolph, r2, r1, sleigh)
+      const anchor = (w: { x: number; y: number; a: number }, lx: number) => ({
+        x: w.x + Math.cos(w.a) * lx * S,
+        y: w.y + Math.sin(w.a) * lx * S,
+      })
+      const pairs: [number, number, number][] = [
+        [1, 20, -20], // r2 -> rudolph
+        [2, 20, -20], // r1 -> r2
+        [3, 62, -20], // sleigh -> r1
+      ]
+      pairs.forEach(([from, fx, tx], n) => {
+        const A = world[from]
+        const B = world[from - 1]
+        const rein = reins[n]
+        if (!A || !B || !rein) return
+        const a = anchor(A, fx)
+        const b = anchor(B, tx)
+        rein.setAttribute('x1', String(a.x))
+        rein.setAttribute('y1', String(a.y - 2))
+        rein.setAttribute('x2', String(b.x))
+        rein.setAttribute('y2', String(b.y - 2))
+      })
+      const headDist = Math.max(0, Math.min(total, head))
+      trail.style.strokeDashoffset = `${total * (1 - headDist / total)}`
+    }
+
     let raf = 0
     let startTime: number | null = null
 
     const tick = (now: number) => {
       if (startTime === null) startTime = now
       const t = Math.min((now - startTime) / FLIGHT_DURATION_MS, 1)
-      place(easeInOutCubic(t))
+      if (CHRISTMAS_THEME) placeTeam(t * 0.75 + easeInOutCubic(t) * 0.25, now)
+      else place(easeInOutCubic(t))
       if (t < 1) {
         raf = requestAnimationFrame(tick)
       } else {
@@ -67,7 +139,8 @@ export function Hero() {
       }
     }
 
-    place(0)
+    if (CHRISTMAS_THEME) placeTeam(0, 0)
+    else place(0)
     const timer = window.setTimeout(() => {
       plane.style.opacity = '1'
       raf = requestAnimationFrame(tick)
@@ -97,8 +170,13 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-24 top-1/4 size-[28rem] rounded-full bg-teal/10 blur-3xl"
       />
+      <ChristmasGlow />
+      <ChristmasSnow />
+        <ChristmasLights />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-6 pt-20 md:px-8 md:pb-6 md:pt-20">
+
+        <ChristmasGreeting />
 
         {/* TOP: 2 columnas — texto izquierda, imagen derecha */}
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
@@ -197,10 +275,14 @@ export function Hero() {
           style={{ strokeDasharray: 4000, strokeDashoffset: 4000 }}
         />
         <g ref={planeRef} style={{ opacity: 0 }}>
-          <path
-            d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
-            fill="#C9A84C"
-          />
+          {CHRISTMAS_THEME ? (
+            <SantaSleigh />
+          ) : (
+            <path
+              d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"
+              fill="#C9A84C"
+            />
+          )}
         </g>
       </svg>
     </section>
