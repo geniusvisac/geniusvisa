@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Evalúa tu perfil de visa americana gratis | Genius Visa',
-  description: 'Evalúa tu perfil para visa americana gratis en 2 minutos. Nuestra IA analiza más de 40 variables consulares y te da un diagnóstico real.',
+  description: 'Evalúa tu perfil para visa americana gratis en 2 minutos. Obtén un puntaje de 0 a 100 en 6 factores, con fortalezas, riesgos y recomendaciones.',
   alternates: {
     canonical: `${SITE_URL}/evaluacion`,
     languages: {

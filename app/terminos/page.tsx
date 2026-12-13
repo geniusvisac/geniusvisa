@@ -36,7 +36,7 @@ export default function Terminos() {
       <div className="max-w-3xl mx-auto">
         <p className="text-[#C9A84C] text-sm tracking-widest uppercase mb-4">Legal</p>
         <h1 className="text-4xl text-white mb-2">Términos y Condiciones</h1>
-        <p className="text-white/40 text-sm mb-12">Última actualización: junio 2026</p>
+        <p className="text-white/40 text-sm mb-12">Última actualización: diciembre 2026</p>
         {[
           { title: "1. Objeto", body: "Estos términos regulan el uso del sitio web y los servicios ofrecidos por Genius Visa Consultants y Genius VC Travel." },
           { title: "2. Naturaleza del servicio", body: "Genius Visa Consultants es una firma de consultoría migratoria. No somos abogados de inmigración ni representantes legales ante ninguna entidad gubernamental. Nuestros servicios son de orientación, preparación y acompañamiento." },

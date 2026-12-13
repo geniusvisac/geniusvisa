@@ -189,7 +189,7 @@ function build(p: ProposalData): Document {
         heading('Documentos requeridos por persona'), docsBox,
         heading('¿Por qué elegir Genius Visa Consultants?'), why,
         new Paragraph({ pageBreakBefore: true, keepNext: true, spacing: { after: 60 }, border: { bottom: { style: BorderStyle.SINGLE, size: 10, color: TEAL, space: 3 } }, children: [run('▌ ', { color: GOLD, bold: true }), run('Términos y condiciones', { bold: true, color: TEAL, size: 19, caps: true })] }),
-        new Paragraph({ spacing: { after: 120 }, children: [run('Última actualización: junio 2026', { size: 16, color: '9CA3AF' })] }),
+        new Paragraph({ spacing: { after: 120 }, children: [run('Última actualización: diciembre 2026', { size: 16, color: '9CA3AF' })] }),
         ...p.terms.map((t, i) => {
           const k = t.indexOf(':')
           return new Paragraph({ spacing: { after: 110, line: 264 }, keepLines: true, children: [run(`${i + 1}. ${t.slice(0, k + 1)}`, { bold: true, size: 17, color: '1F2937' }), run(t.slice(k + 1), { size: 17, color: '4B5563' })] })

@@ -107,7 +107,7 @@ export default function VisaB1B2() {
           <h2 className="font-heading text-3xl text-[#1A3A3A] font-bold mb-8">El proceso con Genius</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-            { num: '01', title: 'Evaluación gratuita', desc: 'Analizamos tu perfil con IA y te decimos tu probabilidad real de aprobación.' },
+            { num: '01', title: 'Evaluación gratuita', desc: 'Analizamos tu perfil con IA y te mostramos tu puntaje de 0 a 100 con fortalezas y factores de riesgo.' },
             { num: '02', title: 'Preparación completa', desc: 'Revisamos toda tu documentación, llenamos el DS-160 y te preparamos para la entrevista.' },
             { num: '03', title: 'Acompañamiento total', desc: 'Te acompañamos hasta el día de tu entrevista y te preparamos para cada pregunta.' },
           ].map((step) => (
@@ -140,7 +140,7 @@ export default function VisaB1B2() {
       <section className="py-20 px-6" style={{ backgroundColor: ACCENT }}>
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="font-heading text-3xl text-[#1A3A3A] font-bold mb-4">¿Listo para obtener tu visa B1/B2?</h2>
-          <p className="text-[#1A3A3A]/70 mb-8">Empieza con una evaluación gratuita y descubre tu probabilidad de aprobación en 2 minutos.</p>
+          <p className="text-[#1A3A3A]/70 mb-8">Empieza con una evaluación gratuita y conoce tu puntaje de 0 a 100 en 2 minutos.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={EVAL_URL} className="inline-flex items-center justify-center bg-[#1A3A3A] text-white px-8 py-4 rounded-full font-bold text-sm hover:opacity-90">Evaluar mi perfil gratis →</a>
             <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border-2 border-[#1A3A3A] text-[#1A3A3A] px-8 py-4 rounded-full font-medium text-sm hover:bg-[#1A3A3A] hover:text-white transition-colors">WhatsApp: +504 9741-0936</a>

@@ -36,7 +36,7 @@ export default function Privacidad() {
       <div className="max-w-3xl mx-auto">
         <p className="text-[#C9A84C] text-sm tracking-widest uppercase mb-4">Legal</p>
         <h1 className="text-4xl text-white mb-2">Política de Privacidad</h1>
-        <p className="text-white/40 text-sm mb-12">Última actualización: junio 2026</p>
+        <p className="text-white/40 text-sm mb-12">Última actualización: diciembre 2026</p>
         {[
           { title: "1. Responsable del tratamiento", body: "Genius Visa Consultants, con domicilio en Tegucigalpa, Honduras. Contacto: geniusvisac@gmail.com · +504 9741-0936." },
           { title: "2. Datos que recopilamos", body: "Nombre completo, nacionalidad, fecha de nacimiento, correo electrónico, número de teléfono/WhatsApp, información migratoria relevante para la evaluación de perfil, y datos de navegación." },
