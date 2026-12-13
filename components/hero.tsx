@@ -48,7 +48,7 @@ export function Hero() {
       plane.setAttribute(
         'transform',
         CHRISTMAS_THEME
-          ? `translate(${a.x} ${a.y}) rotate(${angle}) scale(1.35)`
+          ? `translate(${a.x} ${a.y}) rotate(${angle}) scale(0.9)`
           : `translate(${a.x} ${a.y}) rotate(${angle + 90}) scale(2.4) translate(-12 -12)`,
       )
       trail.style.strokeDashoffset = `${total * (1 - p)}`

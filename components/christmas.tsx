@@ -212,8 +212,9 @@ export function ChristmasSnow() {
 }
 
 /**
- * Gorro de Santa estilizado que abraza la curva del botón redondo de WhatsApp.
- * Dibujo centrado en el círculo (radio 28): el ribete es un arco del mismo círculo.
+ * Gorro de Santa que abraza la curva del botón de WhatsApp.
+ * Referencias: ribete esponjoso con ondulaciones, pliegue en la tela y punta que cae por el peso del pompón.
+ * Dibujo centrado en el círculo (radio 28).
  */
 export function SantaHat() {
   if (!CHRISTMAS_THEME) return null
@@ -222,47 +223,118 @@ export function SantaHat() {
       aria-hidden="true"
       viewBox="-28 -28 56 56"
       className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible drop-shadow"
-      style={{ transform: 'rotate(24deg)' }}
+      style={{ transform: 'rotate(18deg)' }}
     >
       <defs>
         <linearGradient id="xmas-hat-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#D23B3B" />
-          <stop offset="1" stopColor="#8E1F26" />
+          <stop offset="0" stopColor="#D8403F" />
+          <stop offset="1" stopColor="#8A1D25" />
         </linearGradient>
-        <radialGradient id="xmas-pom-g" cx="0.4" cy="0.35" r="0.75">
+        <radialGradient id="xmas-pom-g" cx="0.38" cy="0.32" r="0.8">
           <stop offset="0" stopColor="#FFFFFF" />
-          <stop offset="1" stopColor="#E4DFD2" />
+          <stop offset="1" stopColor="#DDD7C8" />
         </radialGradient>
       </defs>
-      {/* cuerpo: cono fino que cae hacia un lado */}
+      {/* cuerpo: cono ancho que cae hacia la derecha */}
       <path
-        d="M -17.8 -25.4 C -16 -40, -4 -52, 12 -52 C 26 -52, 36 -44, 38 -33 C 33 -37, 27 -37, 21.9 -21.9 A 31 31 0 0 0 -17.8 -25.4 Z"
+        d="M -17.2 -24.6 C -17 -41, -3 -53, 12 -50.5 C 25 -48, 35 -40, 37 -25 C 31 -33, 25 -33, 19.3 -23 A 30 30 0 0 0 -17.2 -24.6 Z"
         fill="url(#xmas-hat-g)"
       />
-      {/* pliegue de luz */}
-      <path
-        d="M -12 -28 C -10 -40, 0 -48, 12 -49 C 2 -42, -2 -34, -4 -25 Z"
-        fill="#fff"
-        opacity=".14"
-      />
-      {/* ribete delgado, mismo arco que el círculo */}
-      <path
-        d="M -19.26 -25.56 A 32 32 0 0 1 23.4 -21.8 L 19.75 -18.4 A 27 27 0 0 0 -16.25 -21.56 Z"
-        fill="#F8F6F1"
-        stroke="#F8F6F1"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      {/* pompón */}
-      <circle cx="38" cy="-32" r="4.2" fill="url(#xmas-pom-g)" />
+      {/* pliegue de la tela */}
+      <path d="M 4 -49 C 8 -42, 10 -36, 8.5 -28" fill="none" stroke="#6E1219" strokeOpacity=".55" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M -13 -30 C -11 -41, -3 -49, 5 -50 C -2 -43, -5 -35, -6 -26 Z" fill="#fff" opacity=".16" />
+      {/* ribete esponjoso, siguiendo el círculo */}
+      <path d="M -21 -20.4 A 29.3 29.3 0 0 1 22.2 -19.1 L 18.7 -16 A 25 25 0 0 0 -17.4 -17.6 Z" fill="#F8F6F1" />
+      <g fill="#F8F6F1">
+      <circle cx="-22.11" cy="-19.22" r="3.5" />
+      <circle cx="-17.81" cy="-23.26" r="3.5" />
+      <circle cx="-12.79" cy="-26.36" r="3.5" />
+      <circle cx="-7.25" cy="-28.39" r="3.5" />
+      <circle cx="-1.42" cy="-29.27" r="3.5" />
+      <circle cx="4.47" cy="-28.96" r="3.5" />
+      <circle cx="10.18" cy="-27.47" r="3.5" />
+      <circle cx="15.48" cy="-24.88" r="3.5" />
+      <circle cx="20.15" cy="-21.27" r="3.5" />
+      <circle cx="24.0" cy="-16.81" r="3.5" />
+      </g>
+      {/* pompón con textura */}
+      <g fill="url(#xmas-pom-g)">
+        <circle cx="37" cy="-22" r="4.4" />
+        <circle cx="34.2" cy="-23.6" r="2.4" />
+        <circle cx="39.6" cy="-23.4" r="2.2" />
+        <circle cx="36.6" cy="-18.6" r="2.4" />
+      </g>
     </svg>
   )
 }
 
-/** Trineo de Santa rojo (mira hacia la derecha; centrado en 0,0, ~120 de ancho). */
+/** Reno en pleno salto, mira a la derecha (~55 de largo). Rudolf lleva la nariz roja encendida. */
+function Reindeer({ x, y, rudolph = false }: { x: number; y: number; rudolph?: boolean }) {
+  const body = '#8A5A3B'
+  const dark = '#6A4129'
+  return (
+    <g transform={`translate(${x} ${y}) scale(1.15)`}>
+      {/* patas en salto, con pezuñas */}
+      <path d="M 9 5 L 23 9 M 5 6 L 18 14 M -8 5 L -23 9 M -4 6 L -17 14" stroke={dark} strokeWidth="3" strokeLinecap="round" fill="none" />
+      <g fill="#2B1B12">
+        <circle cx="23.4" cy="9.2" r="1.9" />
+        <circle cx="18.2" cy="14.2" r="1.9" />
+        <circle cx="-23.4" cy="9.2" r="1.9" />
+        <circle cx="-17.2" cy="14.2" r="1.9" />
+      </g>
+      {/* cola */}
+      <circle cx="-17" cy="-4" r="2.6" fill="#F8F6F1" />
+      {/* cuerpo y cuello corto */}
+      <ellipse cx="0" cy="0" rx="17" ry="8.5" fill={body} />
+      <ellipse cx="-2" cy="3" rx="12" ry="4" fill="#A87450" opacity=".55" />
+      <path d="M 8 -6 L 17 -17 L 24 -12 L 15 4 Z" fill={body} />
+      {/* cabeza hacia adelante */}
+      <ellipse cx="25" cy="-15.5" rx="7.2" ry="4.7" transform="rotate(16 25 -15.5)" fill={body} />
+      <ellipse cx="31" cy="-13.4" rx="3.6" ry="3" fill={dark} />
+      <path d="M 20.5 -19.5 L 18.5 -26 L 24.5 -21 Z" fill={dark} />
+      <circle cx="26" cy="-17.6" r="1" fill="#1A1A1A" />
+      {/* astas */}
+      <path
+        d="M 22 -20 L 19.5 -29 M 19.5 -29 L 15.5 -31 M 19.5 -29 L 21.5 -34.5 M 26 -20 L 26 -28.5 M 26 -28.5 L 30.5 -30.5 M 26 -28.5 L 24 -34"
+        stroke="#D9B96A"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        fill="none"
+      />
+      {/* arnés dorado */}
+      <path d="M 10 -5 C 8 0, 8 4, 10 7" stroke="#C9A84C" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      {rudolph && (
+        <g>
+          <circle className="xmas-nose" cx="34" cy="-12.6" r="8" fill="url(#xmas-nose-g)" />
+          <circle cx="34" cy="-12.6" r="2.8" fill="#FF3B3B" />
+          <circle cx="33.2" cy="-13.4" r="0.9" fill="#FFD6D6" />
+        </g>
+      )}
+    </g>
+  )
+}
+
+/** Trineo de Santa rojo con tres renos; Rudolf al frente (mira a la derecha, centrado en 0,0). */
 export function SantaSleigh() {
   return (
-    <g>
+    <g transform="translate(-100 0)">
+      <defs>
+        <radialGradient id="xmas-nose-g">
+          <stop offset="0" stopColor="#FF2D2D" stopOpacity=".95" />
+          <stop offset="0.45" stopColor="#FF2D2D" stopOpacity=".35" />
+          <stop offset="1" stopColor="#FF2D2D" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <style>{`
+        @keyframes xmas-nose{0%,100%{opacity:.55}50%{opacity:1}}
+        .xmas-nose{animation:xmas-nose 1.4s ease-in-out infinite}
+        @media (prefers-reduced-motion: reduce){.xmas-nose{animation:none}}
+      `}</style>
+      {/* riendas doradas hasta Rudolf */}
+      <path d="M 60 -6 C 100 -10, 160 -4, 232 -10" stroke="#C9A84C" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+      <Reindeer x={116} y={-4} />
+      <Reindeer x={176} y={-9} />
+      <Reindeer x={236} y={-4} rudolph />
       {/* patín dorado con voluta al frente */}
       <path d="M -54 30 L 38 30 C 54 30 62 24 60 12 C 58 20 52 22 46 22" fill="none" stroke="#C9A84C" strokeWidth="3.4" strokeLinecap="round" />
       <path d="M -26 14 L -28 30 M 18 14 L 16 30" stroke="#C9A84C" strokeWidth="2.6" strokeLinecap="round" />
