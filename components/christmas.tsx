@@ -27,7 +27,7 @@ function BellButton({ es }: { es: boolean }) {
       aria-label={label}
       aria-pressed={playing}
       title={label}
-      className={`relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/60 text-gold transition-colors hover:bg-gold hover:text-teal-deep ${playing ? 'bg-gold/15' : ''}`}
+      className={`relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[#F4CF63]/70 text-[#F4CF63] transition-colors hover:bg-[#F4CF63] hover:text-[#7A141B] ${playing ? "bg-white/15" : ""}`}
     >
       {blocked && !playing && (
         <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border border-gold/70" />
@@ -37,30 +37,106 @@ function BellButton({ es }: { es: boolean }) {
   )
 }
 
-/** Letrero de saludo: cápsula con marco dorado, copo y mensaje (dentro del hero, no fija). */
+/** Flor de Nochebuena (poinsettia) para las esquinas del letrero. */
+function Poinsettia({ className = '' }: { className?: string }) {
+  const petals = Array.from({ length: 8 }, (_, i) => i * 45)
+  return (
+    <svg viewBox="-50 -50 100 100" aria-hidden="true" className={className}>
+      {petals.map((a) => (
+        <path key={`b${a}`} d="M0 0 C-13 -14 -11 -36 0 -46 C11 -36 13 -14 0 0Z" transform={`rotate(${a + 22})`} fill="#8E1520" />
+      ))}
+      {petals.map((a) => (
+        <path key={a} d="M0 0 C-11 -12 -9 -30 0 -38 C9 -30 11 -12 0 0Z" transform={`rotate(${a})`} fill="#C8283A" />
+      ))}
+      {petals.map((a) => (
+        <path key={`v${a}`} d="M0 -4 L0 -30" transform={`rotate(${a})`} stroke="#8E1520" strokeWidth="1" opacity=".5" />
+      ))}
+      <circle r="6" fill="#E3B94F" />
+      <circle cx="-2" cy="-2" r="1.6" fill="#4C8A3C" />
+      <circle cx="2.4" cy="-1" r="1.6" fill="#4C8A3C" />
+      <circle cx="0" cy="2.4" r="1.6" fill="#4C8A3C" />
+    </svg>
+  )
+}
+
+/** Arbolito con estrella y esferas. */
+function MiniTree({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 60 80" aria-hidden="true" className={className}>
+      <path d="M30 4 L33 12 L41 12 L35 17 L37 25 L30 20.5 L23 25 L25 17 L19 12 L27 12Z" fill="#F4CF63" />
+      <path d="M30 14 C22 26 12 34 6 44 C16 46 44 46 54 44 C48 34 38 26 30 14Z" fill="#6E9A45" />
+      <path d="M30 30 C20 42 8 52 2 64 C14 67 46 67 58 64 C52 52 40 42 30 30Z" fill="#7DAA50" />
+      <rect x="26" y="64" width="8" height="10" rx="1" fill="#5A3A22" />
+      <circle cx="22" cy="40" r="2.2" fill="#F4CF63" />
+      <circle cx="38" cy="46" r="2.2" fill="#F8F6F1" />
+      <circle cx="28" cy="56" r="2.2" fill="#F4CF63" />
+      <circle cx="44" cy="60" r="2.2" fill="#F8F6F1" />
+      <circle cx="16" cy="58" r="2.2" fill="#F8F6F1" />
+    </svg>
+  )
+}
+
+/** Luces diminutas que cuelgan por el borde superior del letrero. */
+function CardLights() {
+  const cols = ['#F4CF63', '#F8F6F1', '#F4CF63', '#FF9AA2']
+  const n = 16
+  const pts = Array.from({ length: n }, (_, i) => {
+    const x = 20 + (i * 360) / (n - 1)
+    const y = 6 + Math.sin((i / (n - 1)) * Math.PI * 3) * 3 + 6
+    return { x, y, c: cols[i % cols.length], i }
+  })
+  const wire = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y - 3}`).join(' ')
+  return (
+    <svg viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-5 w-full md:h-6">
+      <path d={wire} fill="none" stroke="#F4CF63" strokeOpacity=".55" strokeWidth="0.8" />
+      {pts.map((p) => (
+        <g key={p.i} className="xmas-bulb" style={{ animationDelay: `${(p.i % 5) * 0.5}s` }}>
+          <circle cx={p.x} cy={p.y + 3} r="4.5" fill={p.c} opacity=".25" />
+          <ellipse cx={p.x} cy={p.y + 3} rx="1.7" ry="2.4" fill={p.c} />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+/** Letrero de saludo: tarjeta roja navideña con luces, nochebuenas, arbolito y mensaje dorado (dentro del hero, no fija). */
 export function ChristmasGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   if (!CHRISTMAS_THEME) return null
   const es = lang === 'es'
   return (
     <div className="mb-8 mt-10 md:mt-14">
-      <div className="relative inline-flex max-w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-gold/50 bg-gradient-to-r from-gold/20 via-gold/10 to-transparent px-5 py-3 shadow-[0_0_32px_rgba(201,168,76,0.18)]">
-        <Snowflake aria-hidden="true" className="xmas-spin size-7 shrink-0 text-gold" strokeWidth={1.5} />
-        <div className="leading-tight">
-          <p className="font-heading text-lg text-offwhite md:text-2xl">
-            {es ? 'Feliz Navidad desde Genius' : 'Merry Christmas from Genius'}
+      <div className="relative inline-flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 overflow-hidden rounded-2xl border border-[#F4CF63]/40 bg-gradient-to-br from-[#C42A33] via-[#A91F29] to-[#86171F] px-5 pb-4 pt-7 shadow-[0_10px_36px_rgba(134,23,31,0.45)] md:gap-x-6 md:px-7 md:pb-5 md:pt-8">
+        <CardLights />
+        {/* copos tenues de fondo */}
+        <Snowflake aria-hidden="true" className="pointer-events-none absolute -left-3 top-8 size-14 text-white/10" strokeWidth={1} />
+        <Snowflake aria-hidden="true" className="pointer-events-none absolute right-24 bottom-1 size-10 text-white/10" strokeWidth={1} />
+        <Snowflake aria-hidden="true" className="pointer-events-none absolute left-[46%] top-9 size-7 text-white/10" strokeWidth={1} />
+        {/* nochebuenas en las esquinas */}
+        <Poinsettia className="pointer-events-none absolute -right-5 -top-3 size-20 rotate-12 opacity-95 md:size-24" />
+        <Poinsettia className="pointer-events-none absolute -bottom-6 -left-5 size-16 -rotate-12 opacity-90 md:size-20" />
+
+        <MiniTree className="relative z-[1] ml-4 h-14 w-11 shrink-0 drop-shadow md:ml-6 md:h-[4.5rem] md:w-14" />
+        <div className="relative z-[1] leading-tight">
+          <p className="text-xs tracking-wide text-white/90 md:text-sm">
+            {es ? 'Te deseamos una' : 'We wish you a'}
           </p>
-          <p className="mt-0.5 text-xs tracking-wide text-gold md:text-sm">
+          <p className="font-heading text-2xl font-bold italic text-[#F7D679] drop-shadow-[0_1px_0_rgba(0,0,0,0.25)] md:text-4xl">
+            {es ? 'Feliz Navidad' : 'Merry Christmas'}
+          </p>
+          <p className="mt-1 text-xs tracking-wide text-white/80 md:text-sm">
             {es ? 'Que 2027 te lleve más lejos' : 'May 2027 take you further'}
           </p>
         </div>
-        <a
-          href={es ? '/evaluacion' : '/en/evaluation'}
-          className="group ml-auto inline-flex items-center gap-1.5 rounded-full border border-gold/60 px-4 py-1.5 text-xs font-semibold text-gold transition-colors hover:bg-gold hover:text-teal-deep md:text-sm"
-        >
-          {es ? 'Evalúa tu perfil gratis' : 'Free profile assessment'}
-          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-        </a>
-        <BellButton es={es} />
+        <div className="relative z-[1] ml-auto flex items-center gap-2">
+          <a
+            href={es ? '/evaluacion' : '/en/evaluation'}
+            className="group inline-flex items-center gap-1.5 rounded-full bg-[#F4CF63] px-4 py-1.5 text-xs font-semibold text-[#7A141B] transition-colors hover:bg-white md:text-sm"
+          >
+            {es ? 'Evalúa tu perfil gratis' : 'Free profile assessment'}
+            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </a>
+          <BellButton es={es} />
+        </div>
       </div>
     </div>
   )
@@ -132,7 +208,7 @@ export function ChristmasGlow() {
   )
 }
 
-/** Nieve ligera: solo pantallas grandes, se apaga con "reducir movimiento" y cuando no se ve. */
+/** Nieve ligera (menos copos en celular), se apaga con "reducir movimiento" y cuando no se ve. */
 export function ChristmasSnow() {
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -140,9 +216,8 @@ export function ChristmasSnow() {
     if (!CHRISTMAS_THEME) return
     const canvas = ref.current
     if (!canvas) return
-    const desktop = window.matchMedia('(min-width: 1024px)')
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (!desktop.matches || calm.matches) return
+    if (calm.matches) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
@@ -177,7 +252,7 @@ export function ChristmasSnow() {
         }
       }
     }
-    const COUNT = 26
+    const COUNT = window.matchMedia('(min-width: 1024px)').matches ? 26 : 16
     const flakes = Array.from({ length: COUNT }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -241,7 +316,7 @@ export function ChristmasSnow() {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 hidden size-full lg:block"
+      className="pointer-events-none absolute inset-0 size-full"
     />
   )
 }
