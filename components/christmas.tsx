@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useSyncExternalStore } from 'react'
-import { ArrowRight, Bell, BellRing, Snowflake } from 'lucide-react'
+import { Bell, BellRing, Snowflake } from 'lucide-react'
 import { CHRISTMAS_THEME } from '@/lib/season'
 import { getServerState, getState, pause, play, subscribe } from '@/lib/xmas-audio'
 
@@ -99,42 +99,26 @@ function CardLights() {
   )
 }
 
-/** Letrero de saludo: tarjeta roja navideña con luces, nochebuenas, arbolito y mensaje dorado (dentro del hero, no fija). */
+/** Letrero de saludo: franja roja compacta (una sola línea) para no quitarle espacio al hero. */
 export function ChristmasGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   if (!CHRISTMAS_THEME) return null
   const es = lang === 'es'
   return (
-    <div className="mb-8 mt-10 md:mt-14">
-      <div className="relative inline-flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 overflow-hidden rounded-2xl border border-[#F4CF63]/40 bg-gradient-to-br from-[#C42A33] via-[#A91F29] to-[#86171F] px-5 pb-4 pt-7 shadow-[0_10px_36px_rgba(134,23,31,0.45)] md:gap-x-6 md:px-7 md:pb-5 md:pt-8">
-        <CardLights />
-        {/* copos tenues de fondo */}
-        <Snowflake aria-hidden="true" className="pointer-events-none absolute -left-3 top-8 size-14 text-white/10" strokeWidth={1} />
-        <Snowflake aria-hidden="true" className="pointer-events-none absolute right-24 bottom-1 size-10 text-white/10" strokeWidth={1} />
-        <Snowflake aria-hidden="true" className="pointer-events-none absolute left-[46%] top-9 size-7 text-white/10" strokeWidth={1} />
-        {/* nochebuenas en las esquinas */}
-        <Poinsettia className="pointer-events-none absolute -right-5 -top-3 size-20 rotate-12 opacity-95 md:size-24" />
-        <Poinsettia className="pointer-events-none absolute -bottom-6 -left-5 size-16 -rotate-12 opacity-90 md:size-20" />
+    <div className="mt-5 md:mt-6">
+      <div className="relative inline-flex max-w-full items-center gap-3 overflow-hidden rounded-xl border border-[#F4CF63]/40 bg-gradient-to-br from-[#C42A33] via-[#A91F29] to-[#86171F] py-1.5 pl-3 pr-2 shadow-[0_6px_22px_rgba(134,23,31,0.4)] md:gap-4 md:pl-4 md:pr-2.5">
+        <Snowflake aria-hidden="true" className="pointer-events-none absolute left-14 top-1 size-8 text-white/10" strokeWidth={1} />
+        <Snowflake aria-hidden="true" className="pointer-events-none absolute right-28 -bottom-2 size-9 text-white/10" strokeWidth={1} />
+        <Poinsettia className="pointer-events-none absolute -right-4 -top-5 size-14 rotate-12 opacity-90" />
+        <Poinsettia className="pointer-events-none absolute -bottom-6 -left-5 size-12 -rotate-12 opacity-90" />
 
-        <MiniTree className="relative z-[1] ml-4 h-14 w-11 shrink-0 drop-shadow md:ml-6 md:h-[4.5rem] md:w-14" />
-        <div className="relative z-[1] leading-tight">
-          <p className="text-xs tracking-wide text-white/90 md:text-sm">
-            {es ? 'Te deseamos una' : 'We wish you a'}
-          </p>
-          <p className="font-heading text-2xl font-bold italic text-[#F7D679] drop-shadow-[0_1px_0_rgba(0,0,0,0.25)] md:text-4xl">
+        <MiniTree className="relative z-[1] ml-3 h-9 w-7 shrink-0 drop-shadow md:ml-4 md:h-10 md:w-8" />
+        <p className="relative z-[1] leading-none">
+          <span className="hidden text-xs text-white/90 md:mr-2 md:inline">{es ? 'Te deseamos una' : 'We wish you a'}</span>
+          <span className="font-heading text-lg font-bold italic text-[#F7D679] drop-shadow-[0_1px_0_rgba(0,0,0,0.25)] md:text-2xl">
             {es ? 'Feliz Navidad' : 'Merry Christmas'}
-          </p>
-          <p className="mt-1 text-xs tracking-wide text-white/80 md:text-sm">
-            {es ? 'Que 2027 te lleve más lejos' : 'May 2027 take you further'}
-          </p>
-        </div>
-        <div className="relative z-[1] ml-auto flex items-center gap-2">
-          <a
-            href={es ? '/evaluacion' : '/en/evaluation'}
-            className="group inline-flex items-center gap-1.5 rounded-full bg-[#F4CF63] px-4 py-1.5 text-xs font-semibold text-[#7A141B] transition-colors hover:bg-white md:text-sm"
-          >
-            {es ? 'Evalúa tu perfil gratis' : 'Free profile assessment'}
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </a>
+          </span>
+        </p>
+        <div className="relative z-[1] flex items-center gap-2">
           <BellButton es={es} />
         </div>
       </div>
