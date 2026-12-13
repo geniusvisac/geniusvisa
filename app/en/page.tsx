@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/json-ld'
 import { faqPageSchema } from '@/lib/schema'
 import { MobileNavEn } from '@/components/mobile-nav-en'
 import { Reveal } from '@/components/reveal'
+import { CHRISTMAS_THEME } from '@/lib/season'
 import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow } from '@/components/christmas'
 import { SleighFlight } from '@/components/christmas-flight'
 import { SITE_URL } from '@/lib/constants'
@@ -102,8 +103,7 @@ export default function EnglishPage() {
         <ChristmasSnow />
         <ChristmasLights />
         <SleighFlight />
-        <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-16 md:px-8 md:pb-12 md:pt-16">
-          <ChristmasGreeting lang="en" />
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-28 md:px-8 md:pb-12 md:pt-32">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
 
             {/* LEFT */}
@@ -117,12 +117,13 @@ export default function EnglishPage() {
               </Reveal>
               <Reveal delay={300}>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a href={EVAL_URL} className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-7 py-3.5 text-sm font-semibold text-[#1A3A3A] transition-transform duration-300 hover:scale-[1.03]">
+                  <a href={EVAL_URL} className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] ${CHRISTMAS_THEME ? "bg-gradient-to-br from-[#C42A33] via-[#A91F29] to-[#86171F] text-[#F7D679] shadow-[0_6px_20px_rgba(134,23,31,0.45)] ring-1 ring-[#F4CF63]/50" : "bg-[#C9A84C] text-[#1A3A3A]"}`}>
                     Evaluate my profile for free <ArrowRight className="size-4" />
                   </a>
                   <a href="#visas" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:border-white/70">Our services</a>
                 </div>
               </Reveal>
+              <ChristmasGreeting lang="en" />
               <Reveal delay={450}>
                 <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-white/10 pt-4 md:mt-6 md:grid-cols-4">
                   {[

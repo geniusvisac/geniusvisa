@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useSyncExternalStore } from 'react'
-import { ArrowRight, Bell, BellRing, Snowflake } from 'lucide-react'
+import { Bell, BellRing, Snowflake } from 'lucide-react'
 import { CHRISTMAS_THEME } from '@/lib/season'
 import { getServerState, getState, pause, play, subscribe } from '@/lib/xmas-audio'
 
@@ -104,7 +104,7 @@ export function ChristmasGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   if (!CHRISTMAS_THEME) return null
   const es = lang === 'es'
   return (
-    <div className="mb-4 mt-10 md:mb-5 md:mt-12">
+    <div className="mt-5 md:mt-6">
       <div className="relative inline-flex max-w-full items-center gap-3 overflow-hidden rounded-xl border border-[#F4CF63]/40 bg-gradient-to-br from-[#C42A33] via-[#A91F29] to-[#86171F] py-1.5 pl-3 pr-2 shadow-[0_6px_22px_rgba(134,23,31,0.4)] md:gap-4 md:pl-4 md:pr-2.5">
         <Snowflake aria-hidden="true" className="pointer-events-none absolute left-14 top-1 size-8 text-white/10" strokeWidth={1} />
         <Snowflake aria-hidden="true" className="pointer-events-none absolute right-28 -bottom-2 size-9 text-white/10" strokeWidth={1} />
@@ -119,13 +119,6 @@ export function ChristmasGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           </span>
         </p>
         <div className="relative z-[1] flex items-center gap-2">
-          <a
-            href={es ? '/evaluacion' : '/en/evaluation'}
-            className="group hidden items-center gap-1.5 rounded-full bg-[#F4CF63] px-3.5 py-1.5 text-xs font-semibold text-[#7A141B] transition-colors hover:bg-white sm:inline-flex md:text-sm"
-          >
-            {es ? 'Evalúa tu perfil gratis' : 'Free profile assessment'}
-            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-          </a>
           <BellButton es={es} />
         </div>
       </div>

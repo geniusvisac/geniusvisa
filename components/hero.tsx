@@ -105,9 +105,7 @@ export function Hero() {
       <ChristmasSnow />
       <ChristmasLights />
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-6 pt-20 md:px-8 md:pb-6 md:pt-20">
-
-        <ChristmasGreeting />
+      <div className="relative mx-auto w-full max-w-7xl px-5 pb-6 pt-28 md:px-8 md:pb-6 md:pt-32">
 
         {/* TOP: 2 columnas — texto izquierda, imagen derecha */}
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
@@ -131,7 +129,7 @@ export function Hero() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href={EVAL_URL}
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-teal-deep transition-transform duration-300 hover:scale-[1.03]"
+                  className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] ${CHRISTMAS_THEME ? "bg-gradient-to-br from-[#C42A33] via-[#A91F29] to-[#86171F] text-[#F7D679] shadow-[0_6px_20px_rgba(134,23,31,0.45)] ring-1 ring-[#F4CF63]/50" : "bg-gold text-teal-deep"}`}
                 >
                   Evaluar mi perfil gratis
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -144,6 +142,7 @@ export function Hero() {
                 </a>
               </div>
             </Reveal>
+            <ChristmasGreeting />
           </div>
 
           {/* RIGHT — image */}
