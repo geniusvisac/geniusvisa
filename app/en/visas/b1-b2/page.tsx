@@ -109,7 +109,7 @@ export default function VisaB1B2EN() {
           <h2 className="font-heading text-3xl text-[#1A3A3A] font-bold mb-8">The Genius process</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-            { num: '01', title: 'Free evaluation', desc: 'We analyze your profile with AI and tell you your real probability of approval.' },
+            { num: '01', title: 'Free evaluation', desc: 'We analyze your profile with AI and show you your score from 0 to 100 with strengths and risk factors.' },
             { num: '02', title: 'Complete preparation', desc: 'We review all your documentation, complete the DS-160, and prepare you for the consular interview.' },
             { num: '03', title: 'Full support', desc: 'We accompany you until the day of your interview and prepare you for every question.' },
           ].map((step) => (
@@ -140,7 +140,7 @@ export default function VisaB1B2EN() {
       <section className="py-20 px-6" style={{ backgroundColor: ACCENT }}>
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="font-heading text-3xl text-[#1A3A3A] font-bold mb-4">Ready to get your B1/B2 visa?</h2>
-          <p className="text-[#1A3A3A]/70 mb-8">Start with a free evaluation and discover your approval probability in 2 minutes.</p>
+          <p className="text-[#1A3A3A]/70 mb-8">Start with a free evaluation and get your score from 0 to 100 in 2 minutes.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={EVAL_URL} className="inline-flex items-center justify-center bg-[#1A3A3A] text-white px-8 py-4 rounded-full font-bold text-sm hover:opacity-90">Evaluate my profile for free →</a>
             <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center border-2 border-[#1A3A3A] text-[#1A3A3A] px-8 py-4 rounded-full font-medium text-sm hover:bg-[#1A3A3A] hover:text-white transition-colors">WhatsApp: +504 9741-0936</a>

@@ -42,7 +42,7 @@ export default function Terms() {
       <div className="max-w-3xl mx-auto">
         <p className="text-[#C9A84C] text-sm tracking-widest uppercase mb-4">Legal</p>
         <h1 className="text-4xl text-white mb-2">Terms and Conditions</h1>
-        <p className="text-white/40 text-sm mb-12">Last updated: June 2026</p>
+        <p className="text-white/40 text-sm mb-12">Last updated: December 2026</p>
         {[
           { title: "1. Purpose", body: "These terms govern the use of the website and the services offered by Genius Visa Consultants and Genius VC Travel." },
           { title: "2. Nature of the service", body: "Genius Visa Consultants is an immigration consulting firm. We are not immigration attorneys nor legal representatives before any government entity. Our services are guidance, preparation, and support oriented." },

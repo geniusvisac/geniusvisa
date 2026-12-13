@@ -19,7 +19,7 @@ export function AiEvaluation() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-[#C9A84C] opacity-75"></span>
               <span className="relative inline-flex size-2 rounded-full bg-[#C9A84C]"></span>
             </span>
-            <span className="text-xs font-semibold text-[#C9A84C] tracking-wide">Algoritmo actualizado con criterios consulares a Junio 2026</span>
+            <span className="text-xs font-semibold text-[#C9A84C] tracking-wide">Algoritmo actualizado con criterios consulares a Diciembre 2026</span>
           </div>
           <div className="mt-8">
             <a href="/evaluacion" className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold px-9 py-4 text-base font-semibold text-teal-deep transition-transform duration-300 hover:scale-[1.03]">

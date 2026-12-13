@@ -42,7 +42,7 @@ export default function Privacy() {
       <div className="max-w-3xl mx-auto">
         <p className="text-[#C9A84C] text-sm tracking-widest uppercase mb-4">Legal</p>
         <h1 className="text-4xl text-white mb-2">Privacy Policy</h1>
-        <p className="text-white/40 text-sm mb-12">Last updated: June 2026</p>
+        <p className="text-white/40 text-sm mb-12">Last updated: December 2026</p>
         {[
           { title: "1. Data controller", body: "Genius Visa Consultants, domiciled in Tegucigalpa, Honduras. Contact: geniusvisac@gmail.com · +504 9741-0936." },
           { title: "2. Data we collect", body: "Full name, nationality, date of birth, email address, phone/WhatsApp number, immigration-related information relevant to profile assessment, and browsing data." },

@@ -206,7 +206,7 @@ export default function PropuestaPage() {
               {/* Términos y aceptación: página propia */}
               <section style={{ marginTop: 28 }}>
                 <H>Términos y condiciones</H>
-                <p className="text-xs text-gray-400 mb-3">Última actualización: junio 2026</p>
+                <p className="text-xs text-gray-400 mb-3">Última actualización: diciembre 2026</p>
                 <ol className="space-y-1.5">
                   {p.terms.map((t, i) => {
                     const k = t.indexOf(':')
