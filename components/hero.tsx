@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Reveal } from './reveal'
-import { ChristmasGlow, ChristmasGreeting, ChristmasSnow } from './christmas'
+import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow } from './christmas'
 
 const EVAL_URL = '/evaluacion'
 
@@ -100,6 +100,7 @@ export function Hero() {
       />
       <ChristmasGlow />
       <ChristmasSnow />
+        <ChristmasLights />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-6 pt-20 md:px-8 md:pb-6 md:pt-20">
 
