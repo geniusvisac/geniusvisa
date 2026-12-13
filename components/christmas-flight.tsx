@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import { CHRISTMAS_THEME } from '@/lib/season'
-import { playSleighBells } from '@/lib/bells'
+import { tryAutoplay } from '@/lib/xmas-audio'
 import { SantaSleigh, TEAM_PARTS, TEAM_SCALE } from './christmas'
 
 const FLIGHT_PATH = 'M -40 470 C 260 500 420 150 760 190 C 990 216 1100 100 1270 20'
@@ -10,13 +10,13 @@ const FLIGHT_DURATION_MS = 5200
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
-/** Evento para repetir el vuelo desde el botón de campana (con sonido). */
+/** Evento para repetir el vuelo desde el botón de campana. */
 export const XMAS_FLIGHT_EVENT = 'xmas-flight'
 
 /**
  * Trineo con renos que cruza el hero. Cada pieza va en su propio punto de la ruta,
  * así el tiro se curva con el camino; los renos saltan y el trineo se mece.
- * Se ejecuta una vez al cargar (sin sonido) y otra vez cada vez que el visitante toca la campana (con sonido).
+ * Se ejecuta una vez al cargar y otra vez cada vez que el visitante enciende la música con la campana.
  */
 export function SleighFlight() {
   const pathRef = useRef<SVGPathElement>(null)
@@ -101,16 +101,13 @@ export function SleighFlight() {
 
     let raf = 0
     let timer = 0
-    let stopSound: (() => void) | null = null
 
     const cancel = () => {
       window.clearTimeout(timer)
       cancelAnimationFrame(raf)
-      stopSound?.()
-      stopSound = null
     }
 
-    const run = (withSound: boolean, delay: number) => {
+    const run = (delay: number) => {
       cancel()
       team.style.transition = 'none'
       team.style.opacity = '0'
@@ -119,7 +116,6 @@ export function SleighFlight() {
       placeTeam(0, 0)
       timer = window.setTimeout(() => {
         team.style.opacity = '1'
-        if (withSound) stopSound = playSleighBells(FLIGHT_DURATION_MS)
         let startTime: number | null = null
         const tick = (now: number) => {
           if (startTime === null) startTime = now
@@ -138,9 +134,11 @@ export function SleighFlight() {
       }, delay)
     }
 
-    const onReplay = () => run(true, 0)
+    const onReplay = () => run(0)
     window.addEventListener(XMAS_FLIGHT_EVENT, onReplay)
-    run(false, FLIGHT_DELAY_MS)
+    run(FLIGHT_DELAY_MS)
+    // la música se intenta junto con el vuelo; si el navegador la bloquea, queda el botón de campana
+    void tryAutoplay()
 
     return () => {
       window.removeEventListener(XMAS_FLIGHT_EVENT, onReplay)

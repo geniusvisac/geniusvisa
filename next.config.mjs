@@ -33,6 +33,8 @@ const nextConfig = {
       { source: '/visas/:slug', headers: cache },
       { source: '/viajes', headers: cache },
       { source: '/en/visas/:slug', headers: cache },
+      // Música de Navidad: archivo que no cambia, el navegador la guarda una semana
+      { source: '/audio/:file', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
     ]
   },
   experimental: {
