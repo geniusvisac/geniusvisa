@@ -211,20 +211,39 @@ export function ChristmasSnow() {
   )
 }
 
-/** Gorro de Santa para el botón de WhatsApp (rojo apagado y blanco hueso, nada chillón). */
+/**
+ * Gorro de Santa que abraza la curva del botón redondo de WhatsApp.
+ * El dibujo está centrado en el círculo (radio 28): el borde blanco es un arco del mismo círculo.
+ */
 export function SantaHat() {
   if (!CHRISTMAS_THEME) return null
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 40 34"
-      className="pointer-events-none absolute -right-2.5 -top-4 z-10 w-9 drop-shadow-md"
-      style={{ transform: 'scaleX(-1) rotate(-18deg)' }}
+      viewBox="-28 -28 56 56"
+      className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible drop-shadow-md"
+      style={{ transform: 'rotate(28deg)' }}
     >
-      <path d="M6 24 C 8 8, 20 2, 30 6 C 26 10, 28 18, 34 24 Z" fill="#A82B2B" />
-      <path d="M6 24 C 8 8, 20 2, 30 6 C 24 12, 20 18, 17 24 Z" fill="#C13A3A" opacity=".55" />
-      <rect x="3" y="22" width="34" height="8" rx="4" fill="#F8F6F1" />
-      <circle cx="31" cy="6" r="4.2" fill="#F8F6F1" />
+      {/* cuerpo */}
+      <path
+        d="M -25.3 -21.2 C -24 -40, -8 -54, 14 -50 C 22 -48, 28 -44, 31 -38 C 30 -34, 27 -28, 25.3 -21.2 A 33 33 0 0 0 -25.3 -21.2 Z"
+        fill="#A82B2B"
+      />
+      <path
+        d="M -25.3 -21.2 C -24 -40, -8 -54, 14 -50 C 6 -40, -4 -30, -8 -23 A 33 33 0 0 0 -25.3 -21.2 Z"
+        fill="#C13A3A"
+        opacity=".6"
+      />
+      {/* ribete: franja de la misma curva del círculo */}
+      <path
+        d="M -21.7 -15.2 A 26.5 26.5 0 0 1 21.7 -15.2 L 27 -19 A 33 33 0 0 0 -27 -19 Z"
+        fill="#F8F6F1"
+        stroke="#F8F6F1"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      />
+      {/* pompón */}
+      <circle cx="31" cy="-37" r="4.6" fill="#F8F6F1" />
     </svg>
   )
 }
