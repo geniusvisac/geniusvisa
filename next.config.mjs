@@ -27,7 +27,20 @@ const nextConfig = {
     const cache = [
       { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=600, stale-while-revalidate=86400' },
     ]
+    // Cabeceras de seguridad para todas las páginas y APIs:
+    // - X-Frame-Options / frame-ancestors: nadie puede meter el sitio (ni el panel) dentro de otra página.
+    // - nosniff: el navegador no adivina el tipo de archivo.
+    // - Referrer-Policy: al salir a otro sitio solo se comparte el dominio, no la ruta completa.
+    // - Permissions-Policy: el sitio no usa cámara, micrófono ni ubicación; se bloquean.
+    const security = [
+      { key: 'X-Frame-Options', value: 'DENY' },
+      { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+    ]
     return [
+      { source: '/:path*', headers: security },
       { source: '/guias', headers: cache },
       { source: '/guias/:slug', headers: cache },
       { source: '/visas/:slug', headers: cache },
