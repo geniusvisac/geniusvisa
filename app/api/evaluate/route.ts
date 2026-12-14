@@ -67,6 +67,8 @@ interface Item { title: string; text: string; factor?: FactorKey }
 const MISSING_DETAIL = /\b(no\s+(se\s+|est[aá]n?\s+)?(detall|especific|document|precis|aclar)|sin\s+(detalle|especific|document)|falta\s+de\s+(detalle|informaci|document|especific)|not\s+(specified|detailed|documented|provided|clear)|no\s+details?|lack\s+of\s+(detail|information|documentation|specif)|unspecified|undocumented)/i
 // Defensa adicional: no tener familiares en EE. UU. nunca es un riesgo (es lo contrario: los familiares allá jalan a quedarse)
 const NO_US_RELATIVES = /(no\s+(tiene|tienen|cuenta\s+con|posee|have|has)\s+(close\s+)?(familiares?|parientes|relatives|family)\s+(cercanos\s+|members\s+)?(en|in|dentro\s+de)\s+(ee|estados|e\.?u|the\s+u)|sin\s+(familiares?|parientes)\s+(cercanos\s+)?en\s+(ee|estados)|(ausencia|falta)\s+de\s+(arraigo\s+familiar|familiares?|v[ií]nculos?\s+familiares?)\s+en\s+(ee|estados)|(absence|lack)\s+of\s+(family|relatives)\s+(ties\s+)?in\s+the\s+u|without\s+(family|relatives)\s+in\s+the\s+u)/i
+// Defensa adicional: en recomendaciones y entrevista no se presenta como concesión («aunque no tiene familiares en EE. UU.»): es una ventaja
+const NO_RELATIVES_AS_CONCESSION = /(aunque|a\s+pesar\s+de\s+que|si\s+bien|although|even\s+though|despite)\s+(usted\s+|you\s+)?[^.;]{0,25}?(no\s+(tiene|tienen|cuenta\s+con|have|has)|have\s+no|has\s+no|sin|without)\s+[^.;]{0,30}?(familiares?|parientes|relatives|family)/i
 const isFactor = (v: unknown): v is FactorKey => typeof v === 'string' && (FACTOR_ORDER as string[]).includes(v)
 
 function cleanItems(v: unknown, max: number): Item[] {
@@ -121,8 +123,8 @@ async function generateAnalysis(prompt: string): Promise<Outcome> {
       summary: typeof raw.summary === 'string' ? raw.summary.trim().slice(0, 900) : '',
       strengths: cleanItems(raw.strengths, 4),
       risks: cleanItems(raw.risks, 8).filter(r => !MISSING_DETAIL.test(`${r.title} ${r.text}`) && !NO_US_RELATIVES.test(`${r.title} ${r.text}`)).slice(0, 4),
-      recommendations: cleanItems(raw.recommendations, 4),
-      interview: cleanItems(raw.interview, 4),
+      recommendations: cleanItems(raw.recommendations, 6).filter(r => !NO_RELATIVES_AS_CONCESSION.test(`${r.title} ${r.text}`)).slice(0, 4),
+      interview: cleanItems(raw.interview, 6).filter(r => !NO_RELATIVES_AS_CONCESSION.test(`${r.title} ${r.text}`)).slice(0, 4),
     }
     if (!analysis.summary || (!analysis.strengths.length && !analysis.risks.length)) {
       return fail(502, 'Respuesta incompleta')
@@ -156,7 +158,10 @@ export async function POST(req: NextRequest) {
       score: a.score, scoreMax: a.max, breakdown: a.breakdown, level: a.level,
       confidence: calcCompleteness({ ...input, gender, country, name, email, phone }),
     }
-    const breakdown = a.breakdown.map(x => `- ${FACTORS[x.key].es.label} (clave: ${x.key}): ${x.points}/${x.max}`).join('\n')
+    const breakdown = a.breakdown.map(x => `- ${FACTORS[x.key].es.label} (clave: ${x.key}): ${x.points}/${x.max} (${Math.round(x.points / x.max * 100)}%)`).join('\n')
+    // El factor más débil lo calcula el servidor (menor porcentaje del máximo): la IA no debe decidirlo por su cuenta
+    const weakest = [...a.breakdown].sort((x, y) => x.points / x.max - y.points / y.max)[0]
+    const weakestLine = `FACTOR MÁS DÉBIL (menor porcentaje del máximo): ${FACTORS[weakest.key].es.label} (clave: ${weakest.key})`
 
     const prompt = `Eres un asesor experto en visas de no inmigrante de EE. UU. Analizas el perfil con base en los factores que el Departamento de Estado indica a los oficiales consulares en su manual (9 FAM): la presunción de intención inmigrante (INA 214(b)), la residencia en el exterior y los arraigos, la estadía temporal, las actividades no permitidas durante la visita y el historial de solicitudes y rechazos.
 
@@ -168,6 +173,7 @@ ${profileText(input, country)}
 PUNTAJE DEL MODELO: ${a.score}/100
 DESGLOSE POR FACTOR (un valor negativo en el historial significa que antecedentes graves restaron puntos):
 ${breakdown}
+${weakestLine}
 
 REGLAS:
 - Basa cada punto SOLO en las respuestas del perfil y en el desglose. No inventes datos ni hechos que no estén arriba.
@@ -182,6 +188,11 @@ REGLAS:
 - El cuestionario SOLO pregunta lo que aparece en el perfil. NO pregunta: la naturaleza, el valor ni la ubicación de la propiedad; el nombre o tipo de empresa; el salario exacto; el itinerario, las fechas ni el destino del viaje; con quién viaja; ni detalles de los familiares en EE. UU. NUNCA presentes como riesgo la falta de esos detalles ni de documentación, porque nunca se pidieron.
 - Un riesgo solo puede basarse en una respuesta declarada que sea desfavorable o en un factor con puntaje bajo del desglose. Si la persona declaró algo favorable (por ejemplo, que tiene propiedad), preséntalo como fortaleza tal como lo declaró. Reunir documentos de respaldo va en Recomendaciones, nunca como riesgo.
 - NO menciones puntos ni cálculos internos del puntaje. Explica los riesgos en términos del perfil (por ejemplo, «el rechazo reciente» o «el antecedente de deportación»), sin hablar de puntajes.
+- Si en el resumen dices cuál es el factor más débil, usa EXACTAMENTE el indicado arriba como «FACTOR MÁS DÉBIL»; no lo decidas por tu cuenta.
+- Riesgos: incluye cada dato marcado [desfavorable] del perfil (hasta 3 riesgos), empezando por los que más pesan en el desglose. Un dato [intermedio] solo si su factor es el más débil. No dejes fuera un dato [desfavorable].
+- Si el historial es «primera solicitud», puedes decir en el resumen, como contexto y NO como riesgo, que aún no cuenta con una visa previa que respalde su perfil.
+- Viajar al exterior solo demuestra experiencia viajera. NO digas que demuestra cumplimiento migratorio, respeto de visas ni nada que el cuestionario no pregunta.
+- En recomendaciones y consejos de entrevista NO uses «aunque», «a pesar de» ni «si bien» al hablar de no tener familiares en EE. UU.: es una ventaja, nunca una concesión.
 - Máximo 3 ítems por lista. Cada texto: 1 o 2 oraciones. El resumen: 3 oraciones.
 - ${lang === 'en' ? 'IDIOMA: escribe TODOS los textos (summary, title y text) en INGLÉS (English). Las claves del JSON no cambian.' : 'IDIOMA: escribe todos los textos en español.'}
 
