@@ -1,6 +1,6 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
-import { Check, LoaderCircle } from 'lucide-react'
+import { Check, FileSearch, LoaderCircle } from 'lucide-react'
 import { Reveal } from './reveal'
 import { FACTORS, FACTOR_ORDER, type FactorKey } from '@/lib/visa-model'
 
@@ -108,7 +108,9 @@ export function AiMockup() {
               <div className="h-[26rem] overflow-y-auto p-5" aria-live="polite">
                 {!started && (
                   <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-                    <span className="text-4xl">🤖</span>
+                    <span className="flex size-16 items-center justify-center rounded-full border border-[#C9A84C]/30 bg-[#C9A84C]/10" aria-hidden="true">
+                      <FileSearch className="size-7 text-[#C9A84C]" strokeWidth={1.5} />
+                    </span>
                     <p className="text-white/40 text-sm">Pulsa &quot;Ver demostración&quot; para ver cómo funciona la evaluación, paso a paso</p>
                   </div>
                 )}
