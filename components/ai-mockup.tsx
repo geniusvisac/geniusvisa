@@ -1,6 +1,6 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
-import { Check, FileSearch, LoaderCircle } from 'lucide-react'
+import { Check, LoaderCircle } from 'lucide-react'
 import { Reveal } from './reveal'
 import { FACTORS, FACTOR_ORDER, type FactorKey } from '@/lib/visa-model'
 
@@ -107,11 +107,32 @@ export function AiMockup() {
 
               <div className="h-[26rem] overflow-y-auto p-5" aria-live="polite">
                 {!started && (
-                  <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-                    <span className="flex size-16 items-center justify-center rounded-full border border-[#C9A84C]/30 bg-[#C9A84C]/10" aria-hidden="true">
-                      <FileSearch className="size-7 text-[#C9A84C]" strokeWidth={1.5} />
-                    </span>
-                    <p className="text-white/40 text-sm">Pulsa &quot;Ver demostración&quot; para ver cómo funciona la evaluación, paso a paso</p>
+                  <div className="flex h-full flex-col justify-center" aria-label="Vista previa del resultado">
+                    <div className="flex items-center gap-5 opacity-60">
+                      <div className="relative size-24 shrink-0">
+                        <svg viewBox="0 0 90 90" className="size-24 -rotate-90" aria-hidden="true">
+                          <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="8" />
+                          <circle cx="45" cy="45" r="38" fill="none" stroke="#C9A84C" strokeOpacity="0.45" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${ring * 0.12} ${ring}`} />
+                        </svg>
+                        <div className="absolute inset-0 flex flex-col items-center justify-center">
+                          <span className="font-heading text-3xl font-bold leading-none text-white/35">—</span>
+                          <span className="text-[10px] text-white/40">de 100</span>
+                        </div>
+                      </div>
+                      <p className="text-xs leading-relaxed text-white/45">Aquí aparecerá tu puntaje de 0 a 100, desglosado en 6 factores.</p>
+                    </div>
+                    <ul className="mt-5 space-y-3 opacity-50" aria-hidden="true">
+                      {FACTOR_ORDER.map((k) => (
+                        <li key={k}>
+                          <div className="mb-1 flex items-baseline justify-between gap-3">
+                            <span className="text-xs font-semibold text-white/60">{FACTORS[k].es.label}</span>
+                            <span className="shrink-0 text-xs tabular-nums text-white/30">— / {FACTORS[k].max}</span>
+                          </div>
+                          <div className="h-1.5 rounded-full bg-white/10" />
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-5 text-center text-xs text-white/45">Pulsa &quot;Ver demostración&quot; para ver cómo funciona, paso a paso</p>
                   </div>
                 )}
 
