@@ -191,7 +191,9 @@ REGLAS:
 - Si en el resumen dices cuál es el factor más débil, usa EXACTAMENTE el indicado arriba como «FACTOR MÁS DÉBIL»; no lo decidas por tu cuenta.
 - Riesgos: incluye cada dato marcado [desfavorable] del perfil (hasta 3 riesgos), empezando por los que más pesan en el desglose. Un dato [intermedio] solo si su factor es el más débil. No dejes fuera un dato [desfavorable].
 - Si el historial es «primera solicitud», puedes decir en el resumen, como contexto y NO como riesgo, que aún no cuenta con una visa previa que respalde su perfil.
-- Viajar al exterior solo demuestra experiencia viajera. NO digas que demuestra cumplimiento migratorio, respeto de visas ni nada que el cuestionario no pregunta.
+- Viajar al exterior solo demuestra experiencia viajera. NO hables de «trámites», «procedimientos» ni «cumplimiento» migratorio, ni del respeto de visas, ni de nada que el cuestionario no pregunta.
+- Cada riesgo y cada explicación de un factor débil debe citar SOLO respuestas que pertenecen a ese factor. Propósito y duración = propósito y duración del viaje. Arraigo laboral = ocupación, tiempo en el empleo, ingresos y educación. Arraigo familiar = estado civil, propiedad, familiares en EE. UU. y edad. Financiamiento = quién paga y fondos. Historial migratorio y legal = historial con EE. UU., rechazos y antecedentes penales. Historial de viajes = viajes al exterior. Nunca atribuyas a un factor datos de otro (por ejemplo, el tiempo en el empleo NO es parte del historial migratorio).
+- El cuestionario NO pregunta por hijos ni dependientes: no los menciones ni digas «sin dependientes». De una persona soltera di solo que tiene menos vínculos familiares propios que respalden su regreso.
 - En recomendaciones y consejos de entrevista NO uses «aunque», «a pesar de» ni «si bien» al hablar de no tener familiares en EE. UU.: es una ventaja, nunca una concesión.
 - Máximo 3 ítems por lista. Cada texto: 1 o 2 oraciones. El resumen: 3 oraciones.
 - ${lang === 'en' ? 'IDIOMA: escribe TODOS los textos (summary, title y text) en INGLÉS (English). Las claves del JSON no cambian.' : 'IDIOMA: escribe todos los textos en español.'}
