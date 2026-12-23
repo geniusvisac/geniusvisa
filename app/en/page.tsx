@@ -202,10 +202,10 @@ export default function EnglishPage() {
                   <span className="inline-flex size-12 items-center justify-center rounded-xl bg-[#1A3A3A] text-white"><service.icon className="size-6" /></span>
                   <div className="mt-5 flex items-baseline gap-2">
                     <h3 className="font-heading text-xl text-[#1A3A3A]">{service.title}</h3>
-                    <span className="text-xs text-[#C9A84C]">{service.tag}</span>
+                    <span className="text-xs text-gold-ink">{service.tag}</span>
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-[#1A3A3A]/60">{service.desc}</p>
-                  <a href={service.href} className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#C9A84C] transition-colors hover:text-[#1A3A3A]">Learn more <ArrowRight className="size-3.5" /></a>
+                  <a href={service.href} className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold-ink transition-colors hover:text-[#1A3A3A]">Learn more <ArrowRight className="size-3.5" /></a>
                 </div>
               </Reveal>
             ))}
@@ -227,7 +227,7 @@ export default function EnglishPage() {
       <section className="bg-[#F8F6F1] py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal className="mx-auto max-w-2xl text-center mb-16">
-            <p className="text-[#C9A84C] text-sm font-semibold tracking-widest uppercase mb-4">How it works</p>
+            <p className="text-gold-ink text-sm font-semibold tracking-widest uppercase mb-4">How it works</p>
             <h2 className="font-heading text-4xl text-[#1A3A3A] md:text-5xl font-bold">Your path to success in 3 steps</h2>
             <p className="mt-4 text-[#1A3A3A] text-lg font-medium">A process designed to maximize your approval chances.</p>
           </Reveal>
@@ -240,7 +240,7 @@ export default function EnglishPage() {
               <Reveal key={step.num} delay={i * 120}>
                 <div className="bg-white rounded-2xl p-8 shadow-md border border-[#1A3A3A]/10 hover:shadow-xl transition-shadow h-full flex flex-col">
                   <span className="font-heading text-7xl font-black text-[#C9A84C] leading-none mb-4">{step.num}</span>
-                  <span className="inline-block text-xs font-bold text-[#C9A84C] bg-[#C9A84C]/15 px-3 py-1 rounded-full mb-4 w-fit uppercase tracking-wider">{step.sub}</span>
+                  <span className="inline-block text-xs font-bold text-gold-ink bg-[#C9A84C]/15 px-3 py-1 rounded-full mb-4 w-fit uppercase tracking-wider">{step.sub}</span>
                   <h3 className="font-heading text-2xl font-bold text-[#1A3A3A] mb-3">{step.title}</h3>
                   <p className="text-[#1A3A3A]/75 leading-relaxed text-sm flex-1 font-medium">{step.desc}</p>
                   {step.cta && <a href={EVAL_URL} className="mt-6 inline-flex items-center gap-2 bg-[#C9A84C] text-[#1A3A3A] px-6 py-3 rounded-full text-sm font-bold hover:opacity-90 w-fit">Evaluate now</a>}
@@ -276,7 +276,7 @@ export default function EnglishPage() {
       <section id="pricing" className="bg-[#F8F6F1] py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal className="mx-auto max-w-2xl text-center mb-16">
-            <p className="text-[#C9A84C] text-sm font-semibold tracking-widest uppercase mb-4">Full transparency</p>
+            <p className="text-gold-ink text-sm font-semibold tracking-widest uppercase mb-4">Full transparency</p>
             <h2 className="font-heading text-4xl text-[#1A3A3A] md:text-5xl font-bold">No surprises. No fine print.</h2>
             <p className="mt-4 text-[#1A3A3A]/60 text-lg">Start for free. Scale when you&apos;re ready.</p>
           </Reveal>
@@ -297,7 +297,7 @@ export default function EnglishPage() {
                   <ul className="space-y-3 flex-1 mb-8">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2">
-                        <span className="text-[#C9A84C] mt-0.5 text-sm font-bold">✓</span>
+                        <span className={`${plan.highlighted ? 'text-[#C9A84C]' : 'text-gold-ink'} mt-0.5 text-sm font-bold`}>✓</span>
                         <span className={`text-sm ${plan.highlighted ? 'text-white/80' : 'text-[#1A3A3A]/70'}`}>{feature}</span>
                       </li>
                     ))}
@@ -315,7 +315,7 @@ export default function EnglishPage() {
       <section id="travel" className="bg-[#F8F6F1] py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal className="max-w-2xl">
-            <span className="text-sm font-medium tracking-wide text-[#C9A84C]">Genius VC Travel</span>
+            <span className="text-sm font-medium tracking-wide text-gold-ink">Genius VC Travel</span>
             <h2 className="mt-3 font-heading text-4xl text-[#1A3A3A] md:text-5xl font-bold">Travel differently. Travel with Genius.</h2>
             <p className="mt-4 leading-relaxed text-[#1A3A3A]/60">A premium travel agency for those seeking more than a destination: an experience.</p>
           </Reveal>

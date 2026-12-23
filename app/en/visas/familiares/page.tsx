@@ -45,7 +45,7 @@ const ACCENT = '#9B59B6'
 
 const faqs = [
   { q: `Who qualifies for an H4 visa?`, a: `The spouse and children under 21 of an H1B, H2B or other H-category visa holder.` },
-  { q: `Can the H4 spouse work?`, a: `In certain cases yes, if the H1B holder has a pending I-140 approval.` },
+  { q: `Can the H4 spouse work?`, a: `In certain cases yes, if the H1B holder already has an approved I-140 petition, or was granted an H1B extension beyond the sixth year while pursuing permanent residence. The spouse also needs a work permit (Form I-765) before starting work.` },
   { q: `When can I apply for dependent visas?`, a: `At the same time as the primary holder or after the primary holder already has their visa approved.` },
   { q: `Can children study?`, a: `Yes. Dependent minors can attend elementary and secondary school.` },
 ]

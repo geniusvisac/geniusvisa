@@ -22,7 +22,7 @@ export function TravelSection() {
     <section id="viajes" className="bg-offwhite py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal className="max-w-2xl">
-          <span className="text-sm font-medium tracking-wide text-gold">
+          <span className="text-sm font-medium tracking-wide text-gold-ink">
             Genius VC Travel
           </span>
           <h2 className="mt-3 text-balance font-heading text-4xl text-primary md:text-5xl">

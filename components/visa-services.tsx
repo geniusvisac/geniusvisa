@@ -75,14 +75,14 @@ export function VisaServices() {
                   <h3 className="font-heading text-xl text-primary">
                     {service.title}
                   </h3>
-                  <span className="text-xs text-gold">{service.tag}</span>
+                  <span className="text-xs text-gold-ink">{service.tag}</span>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {service.desc}
                 </p>
                 <a
                   href={service.href}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold transition-colors hover:text-teal-deep"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold-ink transition-colors hover:text-teal-deep"
                 >
                   Saber más
                   <ArrowRight className="size-3.5" />

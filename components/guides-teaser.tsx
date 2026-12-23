@@ -37,7 +37,7 @@ export function GuidesTeaser() {
               >
                 <h3 className="font-heading text-lg text-primary">{g.cardTitle}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{g.summary}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold transition-colors group-hover:text-teal-deep">
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gold-ink transition-colors group-hover:text-teal-deep">
                   Leer guía
                   <ArrowRight className="size-3.5" aria-hidden="true" />
                 </span>
@@ -47,7 +47,7 @@ export function GuidesTeaser() {
         </ul>
 
         <div className="mt-10">
-          <a href="/guias" className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep hover:text-gold">
+          <a href="/guias" className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-deep hover:text-gold-ink">
             Ver todas las guías
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </a>

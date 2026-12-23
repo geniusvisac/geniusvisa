@@ -64,7 +64,7 @@ export function Pricing() {
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center mb-16">
-            <p className="text-[#C9A84C] text-sm font-semibold tracking-widest uppercase mb-4">Transparencia total</p>
+            <p className="text-gold-ink text-sm font-semibold tracking-widest uppercase mb-4">Transparencia total</p>
             <h2 className="font-heading text-4xl text-[#1A3A3A] md:text-5xl font-bold">Sin sorpresas. Sin letra pequeña.</h2>
             <p className="mt-4 text-[#1A3A3A]/60 text-lg">Empieza gratis. Escala cuando estés listo.</p>
           </div>
@@ -84,7 +84,7 @@ export function Pricing() {
                 <ul className="space-y-3 flex-1 mb-8">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2">
-                      <span className="text-[#C9A84C] mt-0.5 text-sm font-bold">✓</span>
+                      <span className={`${plan.highlighted ? 'text-[#C9A84C]' : 'text-gold-ink'} mt-0.5 text-sm font-bold`}>✓</span>
                       <span className={`text-sm ${plan.highlighted ? 'text-white/80' : 'text-[#1A3A3A]/70'}`}>{feature}</span>
                     </li>
                   ))}

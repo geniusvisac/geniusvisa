@@ -235,7 +235,7 @@ export default function MeNegaronLaVisa() {
           <div className="space-y-6">
             {refusalTypes.map((r) => (
               <div key={r.code} className="bg-white rounded-2xl p-7 shadow-sm border-t-4" style={{ borderColor: ACCENT }}>
-                <span className="font-heading text-3xl font-black" style={{ color: ACCENT }}>{r.code}</span>
+                <span className="font-heading text-3xl font-black" style={{ color: 'var(--color-gold-ink)' }}>{r.code}</span>
                 <h3 className="font-heading text-xl font-bold text-[#1A3A3A] mt-2 mb-3">{r.title}</h3>
                 <p className="text-[#1A3A3A]/70 leading-relaxed text-sm mb-3">{r.desc}</p>
                 <p className="text-[#1A3A3A] text-sm font-semibold">{r.tone}</p>

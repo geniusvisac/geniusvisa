@@ -40,7 +40,7 @@ const ACCENT = '#9B59B6'
 
 const faqs = [
   { q: `¿Quién califica para visa H4?`, a: `El cónyuge e hijos menores de 21 años del titular de visa H1B, H2B u otras categorías H.` },
-  { q: `¿El cónyuge con H4 puede trabajar?`, a: `En ciertos casos sí, si el titular H1B tiene aprobación I-140 pendiente.` },
+  { q: `¿El cónyuge con H4 puede trabajar?`, a: `En ciertos casos sí, si el titular H1B ya tiene la petición I-140 aprobada, o si obtuvo una extensión de su H1B más allá del sexto año mientras tramita su residencia. Además, el cónyuge necesita su permiso de trabajo (formulario I-765) antes de empezar.` },
   { q: `¿Cuándo puedo solicitar las visas dependientes?`, a: `Al mismo tiempo que el titular o después de que el titular ya tenga su visa aprobada.` },
   { q: `¿Los hijos pueden estudiar?`, a: `Sí. Los dependientes menores pueden asistir a escuela primaria y secundaria.` },
 ]

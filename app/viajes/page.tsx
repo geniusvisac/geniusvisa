@@ -129,7 +129,7 @@ export default function ViajesPage() {
       <section id="categorias" className="bg-[#F8F6F1] py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal className="max-w-2xl">
-            <span className="text-sm font-medium tracking-wide text-[#C9A84C]">Experiencias</span>
+            <span className="text-sm font-medium tracking-wide text-gold-ink">Experiencias</span>
             <h2 className="mt-3 font-heading text-4xl text-[#1A3A3A] md:text-5xl font-bold">Cada viaje cuenta una historia distinta</h2>
             <p className="mt-4 leading-relaxed text-[#1A3A3A]/60">Elige el tipo de experiencia que buscas. Nosotros nos encargamos del resto.</p>
           </Reveal>
@@ -189,7 +189,7 @@ export default function ViajesPage() {
       <section id="destinos" className="bg-[#F8F6F1] py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal className="max-w-2xl">
-            <span className="text-sm font-medium tracking-wide text-[#C9A84C]">Destinos destacados</span>
+            <span className="text-sm font-medium tracking-wide text-gold-ink">Destinos destacados</span>
             <h2 className="mt-3 font-heading text-4xl text-[#1A3A3A] md:text-5xl font-bold">Lugares que se quedan contigo</h2>
             <p className="mt-4 leading-relaxed text-[#1A3A3A]/60">Una muestra de lo que diseñamos para nuestros viajeros.</p>
           </Reveal>

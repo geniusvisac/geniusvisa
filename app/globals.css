@@ -14,6 +14,8 @@
   --color-teal-darkest: #122a2a;
   --color-teal: #3db89e;
   --color-gold: #c9a84c;
+  /* Dorado para texto pequeño sobre fondos claros (contraste AA). Sobre verde se usa --color-gold. */
+  --color-gold-ink: #7a5f1c;
   --color-offwhite: #f8f6f1;
 
   --color-background: var(--background);

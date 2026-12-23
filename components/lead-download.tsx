@@ -56,7 +56,7 @@ export function LeadDownload({ info, source }: { info: DownloadInfo; source: str
   return (
     <section className="bg-[#F8F6F1] py-16 px-6" aria-labelledby="descarga-titulo">
       <div className="max-w-3xl mx-auto rounded-2xl bg-white p-8 md:p-10 shadow-sm border-t-4" style={{ borderColor: ACCENT }}>
-        <span className="inline-block text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: ACCENT }}>Recurso gratuito · PDF</span>
+        <span className="inline-block text-xs font-semibold tracking-widest uppercase mb-3" style={{ color: 'var(--color-gold-ink)' }}>Recurso gratuito · PDF</span>
         <h2 id="descarga-titulo" className="font-heading text-2xl md:text-3xl text-[#1A3A3A] font-bold mb-3">{info.title}</h2>
         <p className="text-[#1A3A3A]/70 leading-relaxed mb-6">{info.text}</p>
 
