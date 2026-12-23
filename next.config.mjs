@@ -12,6 +12,8 @@ const nextConfig = {
   async redirects() {
     // El dominio antiguo de Vercel aún aparece en Google: se redirige al dominio principal.
     return [
+      // Los enlaces ya enviados de la guía 2026 abren la versión actual.
+      { source: '/guia-genius-visa-2026.pdf', destination: '/guia-genius-visa-2027.pdf', permanent: true },
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'genius-visa-and-travel.vercel.app' }],
