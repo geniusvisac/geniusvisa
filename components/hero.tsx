@@ -1,7 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { Reveal } from './reveal'
 import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow } from './christmas'
 import { SleighFlight } from './christmas-flight'
 import { CHRISTMAS_THEME } from '@/lib/season'
@@ -112,20 +111,20 @@ export function Hero() {
 
           {/* LEFT — text content */}
           <div className="pt-2">
-            <Reveal>
+            <div className="hero-rise">
               <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-4 py-1.5 text-xs tracking-wide text-gold">
                 Genius Visa Consultants · Genius VC Travel
               </span>
-            </Reveal>
+            </div>
             <h1 className="mt-5 text-balance font-heading text-4xl leading-[1.05] text-offwhite md:text-5xl lg:text-6xl">
               Tu movilidad global, nuestra misión
             </h1>
-            <Reveal delay={200}>
+            <div className="hero-rise" style={{ animationDelay: '200ms' }}>
               <p className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-offwhite/70">
                 Más de 15 años conectando personas con el mundo. Visas, viajes y libertad.
               </p>
-            </Reveal>
-            <Reveal delay={300}>
+            </div>
+            <div className="hero-rise" style={{ animationDelay: '300ms' }}>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href={EVAL_URL}
@@ -141,26 +140,36 @@ export function Hero() {
                   Conoce nuestros servicios
                 </a>
               </div>
-            </Reveal>
+            </div>
             <ChristmasGreeting />
           </div>
 
           {/* RIGHT — image */}
-          <Reveal delay={150} className="hidden lg:block">
+          {/* La foto solo se ve en pantallas grandes: se adelanta ahí y el celular no la descarga */}
+          <link
+            rel="preload"
+            as="image"
+            href="/images/genius-vc-travel-lounge.webp"
+            media="(min-width: 1024px)"
+            fetchPriority="high"
+          />
+          <div className="hero-rise hidden lg:block" style={{ animationDelay: '150ms' }}>
             <div className="relative w-full mt-2">
               <img
-                src="/images/genius-vc-travel-lounge.png"
+                src="/images/genius-vc-travel-lounge.webp"
                 alt="Consultor Genius VC Travel asesorando a una pareja en sala de reuniones de lujo"
                 className="w-full rounded-2xl object-cover shadow-xl"
-                loading="eager"
+                loading="lazy"
+                width={1200}
+                height={710}
               />
             </div>
-          </Reveal>
+          </div>
 
         </div>
 
         {/* BOTTOM: estadísticas en fila completa bajo las 2 columnas */}
-        <Reveal delay={450}>
+        <div className="hero-rise" style={{ animationDelay: '450ms' }}>
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6 md:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label}>
@@ -169,7 +178,7 @@ export function Hero() {
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
 
       </div>
 

@@ -106,6 +106,20 @@
   animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Entrada del Hero: solo desplazamiento, el texto es visible desde el primer instante */
+@keyframes hero-rise {
+  from { transform: translateY(16px); }
+  to { transform: translateY(0); }
+}
+
+.hero-rise {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise { animation: none; }
+}
+
 /* Marquee */
 @keyframes marquee {
   from {
