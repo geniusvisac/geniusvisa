@@ -4,13 +4,13 @@ import { guideList, PUBLISHED, UPDATED, LIST_UPDATED } from '@/lib/guides'
 import { GuideHeader, GuideFooter, fechaLarga } from '@/components/guide-page'
 
 const PAGE_URL = `${SITE_URL}/guias`
-const TITLE = 'Guías de visa americana para hondureños'
+const TITLE = 'Visa americana en Honduras: guías paso a paso'
 const DESCRIPTION =
-  'Guías claras sobre la visa americana en Honduras: cómo sacarla, documentos, entrevista, costos, visa F1, H1B, familiares y qué hacer si te niegan la visa.'
+  'Cómo sacarla, renovarla sin entrevista, cuánto cuesta, qué preguntan y qué hacer si te la niegan. Guías claras para hondureños.'
 const ACCENT = '#C9A84C'
 
 export const metadata: Metadata = {
-  title: 'Guías de visa americana | Genius Visa Consultants',
+  title: 'Visa americana en Honduras: guías paso a paso | Genius',
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
   other: { 'article:published_time': PUBLISHED, 'article:modified_time': LIST_UPDATED },

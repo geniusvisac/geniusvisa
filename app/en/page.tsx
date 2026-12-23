@@ -11,8 +11,8 @@ import { SleighFlight } from '@/components/christmas-flight'
 import { SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'Genius Visa Consultants | US Visa Experts · Honduras',
-  description: 'Over 15 years helping people obtain US visas B1/B2, F1, H1B and more. Free AI evaluation. Service in 25+ countries. Tegucigalpa, Honduras.',
+  title: 'US Visa Consultants in Honduras | Free Profile Evaluation',
+  description: 'Applying for a US visa from Honduras? Get a free AI profile evaluation and guidance from advisors with 15+ years of experience.',
   keywords: 'US visa consultant Honduras, american visa help, B1 B2 visa, F1 visa, H1B visa, visa consultant Latin America',
   alternates: {
     canonical: `${SITE_URL}/en`,
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     url: `${SITE_URL}/en`,
-    title: 'Genius Visa Consultants | US Visa Experts · Honduras',
-    description: 'Over 15 years helping people obtain US visas. Free AI evaluation available now.',
+    title: 'US Visa Consultants in Honduras | Free Profile Evaluation',
+    description: 'Applying for a US visa from Honduras? Get a free AI profile evaluation and guidance from advisors with 15+ years of experience.',
     siteName: 'Genius Visa Consultants',
     locale: 'en_US',
     type: 'website',
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Genius Visa Consultants | US Visa Experts · Honduras',
-    description: 'Over 15 years helping people obtain US visas B1/B2, F1, H1B and more. Free AI evaluation. Service in 25+ countries. Tegucigalpa, Honduras.',
+    title: 'US Visa Consultants in Honduras | Free Profile Evaluation',
+    description: 'Applying for a US visa from Honduras? Get a free AI profile evaluation and guidance from advisors with 15+ years of experience.',
     images: [`${SITE_URL}/images/viajero-genius-v2.png`],
   },
 }

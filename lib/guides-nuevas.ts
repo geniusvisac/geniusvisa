@@ -127,10 +127,10 @@ export const newGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 14
   'estados-de-cuenta-visa-americana-cuanto-dinero': {
     slug: 'estados-de-cuenta-visa-americana-cuanto-dinero',
-    metaTitle: 'Estados de cuenta para la visa: cuánto mostrar | Genius Visa',
+    metaTitle: '¿Cuánto dinero mostrar para la visa americana? Guía 2027',
     title: 'Estados de cuenta para la visa americana: ¿cuánto dinero y cuántos meses mostrar?',
     eyebrow: 'Guía para hondureños',
-    description: 'Cuánto dinero mostrar para la visa de turista, cuántos meses de estados de cuenta llevar y cómo explicar depósitos grandes o un viaje pagado por otra persona.',
+    description: 'No hay un saldo mínimo oficial. Mira cómo calcular lo que necesitas, cuántos meses llevar y cómo explicar depósitos grandes.',
     intro: 'Es una de las dudas más repetidas: “¿cuánto dinero tengo que tener en mi cuenta?”. La respuesta corta es que no existe una cifra mágica. Lo que el oficial busca es que tengas con qué pagar tu viaje y regresar, y que tu historia financiera tenga sentido. Aquí lo explicamos con calma.',
     readMinutes: 7,
     quick: [

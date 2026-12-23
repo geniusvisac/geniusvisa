@@ -111,7 +111,7 @@ const baseGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 1
   'como-sacar-visa-americana-honduras': {
     slug: 'como-sacar-visa-americana-honduras',
-    metaTitle: 'Cómo sacar la visa americana en Honduras: paso a paso 2026',
+    metaTitle: 'Cómo sacar la visa americana en Honduras: paso a paso 2027',
     title: '¿Cómo sacar la visa americana desde Honduras? Guía paso a paso',
     eyebrow: 'Guía para hondureños',
     description: 'Guía paso a paso para sacar la visa americana desde Honduras: DS-160, pago, cita en la Embajada, entrevista y qué llevar. Revisado en diciembre de 2026.',
@@ -287,10 +287,10 @@ const baseGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 4
   'preguntas-entrevista-visa-americana': {
     slug: 'preguntas-entrevista-visa-americana',
-    metaTitle: 'Preguntas de la entrevista de visa americana de turista 2026',
+    metaTitle: 'Preguntas de la entrevista de visa americana de turista 2027',
     title: '¿Qué preguntas hacen en la entrevista de la visa americana?',
     eyebrow: 'Guía para hondureños',
-    description: 'Qué preguntas hacen en la entrevista de la visa de turista en 2026: las más comunes, cómo responder con claridad y los errores que más cuestan.',
+    description: 'Qué preguntas hacen en la entrevista de la visa de turista en 2027: las más comunes, cómo responder con claridad y los errores que más cuestan.',
     intro: 'La entrevista consular es breve y decide mucho. No hay un guion fijo, pero las preguntas suelen girar alrededor de las mismas ideas: a qué vas, por cuánto tiempo, cómo lo pagas y por qué volverás. Prepararte bien no es memorizar respuestas, sino conocer tu propia historia.',
     readMinutes: 6,
     quick: [
@@ -374,10 +374,10 @@ const baseGuides: Record<string, Guide> = {
   // ───────────────────────────────────────────── 5
   'costo-tiempo-visa-americana-honduras': {
     slug: 'costo-tiempo-visa-americana-honduras',
-    metaTitle: 'Cuánto cuesta la cita de la visa americana en Honduras 2026',
+    metaTitle: 'Visa americana en Honduras 2027: precio (185 USD) y espera',
     title: '¿Cuánto cuesta y cuánto tarda la visa americana en Honduras?',
     eyebrow: 'Guía para hondureños',
-    description: 'La cita no tiene cobro aparte: pagas la tarifa de 185 USD. Precio de la visa americana en Honduras 2026, SEVIS para F1, costos extra y tiempos de espera.',
+    description: 'La tarifa es de 185 USD y la cita no se cobra aparte. Mira los costos extra que casi nadie cuenta y cuánto puede tardar tu entrevista.',
     intro: 'El costo y el tiempo de la visa americana cambian con frecuencia, y hay datos sueltos por todas partes. Aquí separamos lo que es oficial de lo que todavía está en movimiento, para que sepas qué esperar y no pagues de más.',
     readMinutes: 6,
     quick: [
