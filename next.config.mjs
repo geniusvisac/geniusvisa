@@ -54,6 +54,8 @@ const nextConfig = {
   },
   experimental: {
     optimizeCss: true,
+    // Los estilos van dentro del HTML: el navegador no espera un archivo CSS aparte.
+    inlineCss: true,
   },
 }
 

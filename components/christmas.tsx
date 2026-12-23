@@ -317,8 +317,8 @@ export function SantaHat() {
       src="/images/gorro-duende.webp"
       alt=""
       aria-hidden="true"
-      width={360}
-      height={301}
+      width={192}
+      height={161}
       className="pointer-events-none absolute left-1/2 top-0 z-10 w-[64px] max-w-none drop-shadow"
       style={{ transform: 'translate(-45%, -63%) rotate(4deg)', transformOrigin: '45% 77%' }}
     />
