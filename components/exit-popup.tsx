@@ -49,8 +49,8 @@ export function ExitPopup() {
         reply_to: email,
         to_name: 'Cliente',
         from_name: 'Genius Visa Consultants',
-        message: `Aqui esta tu guia gratuita: ${SITE_URL}/guia-genius-visa-2026.pdf`,
-        guide_url: `${SITE_URL}/guia-genius-visa-2026.pdf`,
+        message: `Aqui esta tu guia gratuita: ${SITE_URL}/guia-genius-visa-2027.pdf`,
+        guide_url: `${SITE_URL}/guia-genius-visa-2027.pdf`,
       })
 
       // Tambien notificar a Genius via Formspree
@@ -102,7 +102,7 @@ export function ExitPopup() {
                 Descarga gratis nuestra guia:
               </p>
               <p className="mt-1 text-[#C9A84C] font-semibold text-sm">
-                Los 5 errores que causan el rechazo de la visa americana en 2026
+                Los 5 errores que causan el rechazo de la visa americana en 2027
               </p>
             </div>
             <ul className="space-y-2 mb-6">
