@@ -1,10 +1,13 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, Headphones } from 'lucide-react'
 import { NEWYEAR_THEME } from '@/lib/season'
 
 /** Medianoche del 1 de enero de 2027 en Honduras (UTC-6, sin horario de verano). */
 const NEW_YEAR_UTC = Date.UTC(2027, 0, 1, 6, 0, 0)
 const IMG = '/images/ano-nuevo'
+/** Fly Me to the Moon, Frank Sinatra y Count Basie (se abre en Spotify; el sitio no aloja la canción). */
+const SONG_URL = 'https://open.spotify.com/track/4ucYyjswsZoAya2TCr3kcA'
 
 const GOLD_TEXT =
   'bg-[linear-gradient(180deg,#FFF1BF_0%,#E9C765_45%,#B8862B_100%)] bg-clip-text text-transparent'
@@ -50,7 +53,7 @@ export function NewYearGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 
   return (
     <div className="mt-6">
-      <div className="inline-flex max-w-full flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-[#E3BE5A]/45 bg-[#0D2222]/80 px-5 py-3 shadow-[0_10px_34px_rgba(0,0,0,0.35)]">
+      <div className="relative inline-flex max-w-full flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-[#E3BE5A]/45 bg-[#0D2222]/80 px-5 pb-6 pt-3 shadow-[0_10px_34px_rgba(0,0,0,0.35)]">
         <p className="flex items-baseline gap-x-3 leading-none">
           <span className="font-heading text-xl italic text-[#F8F6F1] md:text-2xl">
             {es ? '¡Feliz Año Nuevo!' : 'Happy New Year!'}
@@ -76,6 +79,20 @@ export function NewYearGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             ))}
           </div>
         )}
+        {/* Va montado sobre el borde inferior para no empujar el contenido */}
+        <a
+          href={SONG_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group absolute -bottom-4 left-5 inline-flex h-8 items-center gap-2 whitespace-nowrap rounded-full border border-[#E3BE5A]/70 bg-[#0D2222] px-3.5 text-xs text-[#F8F6F1] transition-colors hover:bg-[#E3BE5A] hover:text-[#122a2a]"
+        >
+          <Headphones aria-hidden="true" className="size-3.5 text-[#F3DC93] group-hover:text-[#122a2a]" />
+          <span>
+            <em className="font-heading">Fly Me to the Moon</em>
+            {es ? ' · Escuchar en Spotify' : ' · Listen on Spotify'}
+          </span>
+          <ArrowUpRight aria-hidden="true" className="size-3.5" />
+        </a>
       </div>
     </div>
   )
