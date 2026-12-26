@@ -3,7 +3,15 @@ import { useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow } from './christmas'
 import { SleighFlight } from './christmas-flight'
-import { CHRISTMAS_THEME } from '@/lib/season'
+import {
+  NewYearFireworks,
+  NewYearFlight,
+  NewYearGreeting,
+  NewYearHanging,
+  NewYearMobileDecor,
+  NewYearPhotoDecor,
+} from './newyear'
+import { CHRISTMAS_THEME, GOLD_BUTTON, NEWYEAR_THEME } from '@/lib/season'
 
 const EVAL_URL = '/evaluacion'
 
@@ -33,7 +41,7 @@ export function Hero() {
     const trail = trailRef.current
     const plane = planeRef.current
     if (!path || !trail || !plane) return
-    if (CHRISTMAS_THEME) return // en Navidad el vuelo lo hace SleighFlight
+    if (CHRISTMAS_THEME || NEWYEAR_THEME) return // en temporada el vuelo lo hace SleighFlight / NewYearFlight
     // Respeta a quien pidió menos movimiento: no se anima nada
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -102,7 +110,9 @@ export function Hero() {
       />
       <ChristmasGlow />
       <ChristmasSnow />
+      <NewYearFireworks />
       <ChristmasLights />
+      <NewYearHanging />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-6 pt-28 md:px-8 md:pb-6 md:pt-32">
 
@@ -110,7 +120,7 @@ export function Hero() {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
 
           {/* LEFT — text content */}
-          <div className="pt-2">
+          <div className="relative z-[2] pt-2">
             <div className="hero-rise">
               <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-4 py-1.5 text-xs tracking-wide text-gold">
                 Genius Visa Consultants · Genius VC Travel
@@ -128,7 +138,7 @@ export function Hero() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href={EVAL_URL}
-                  className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] ${CHRISTMAS_THEME ? "bg-[#C9A84C] text-[#A91F29] shadow-[0_6px_20px_rgba(201,168,76,0.35)]" : "bg-gold text-teal-deep"}`}
+                  className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] ${CHRISTMAS_THEME ? "bg-[#C9A84C] text-[#A91F29] shadow-[0_6px_20px_rgba(201,168,76,0.35)]" : NEWYEAR_THEME ? GOLD_BUTTON : "bg-gold text-teal-deep"}`}
                 >
                   Evaluar mi perfil gratis
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -142,6 +152,8 @@ export function Hero() {
               </div>
             </div>
             <ChristmasGreeting />
+            <NewYearGreeting />
+            <NewYearMobileDecor />
           </div>
 
           {/* RIGHT — image */}
@@ -163,13 +175,14 @@ export function Hero() {
                 width={1200}
                 height={710}
               />
+              <NewYearPhotoDecor />
             </div>
           </div>
 
         </div>
 
         {/* BOTTOM: estadísticas en fila completa bajo las 2 columnas */}
-        <div className="hero-rise" style={{ animationDelay: '450ms' }}>
+        <div className="hero-rise relative z-[2]" style={{ animationDelay: '450ms' }}>
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6 md:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label}>
@@ -184,9 +197,10 @@ export function Hero() {
 
       {/* Vuelo del avión (en Navidad lo reemplaza el trineo): capa decorativa, sin bloquear clics */}
       {CHRISTMAS_THEME ? <SleighFlight /> : null}
+      <NewYearFlight />
       <svg
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-10 h-full w-full ${CHRISTMAS_THEME ? 'hidden' : ''}`}
+        className={`pointer-events-none absolute inset-0 z-10 h-full w-full ${CHRISTMAS_THEME || NEWYEAR_THEME ? 'hidden' : ''}`}
         viewBox="0 0 1200 600"
         preserveAspectRatio="xMidYMid slice"
       >

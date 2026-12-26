@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { Bell, BellRing, Snowflake } from 'lucide-react'
-import { CHRISTMAS_THEME } from '@/lib/season'
+import { CHRISTMAS_THEME, NEWYEAR_THEME } from '@/lib/season'
+import { PartyHat } from './newyear'
 import { getServerState, getState, pause, play, subscribe } from '@/lib/xmas-audio'
 
 /** Mismo nombre que usa SleighFlight para repetir el vuelo. */
@@ -128,12 +129,14 @@ export function ChristmasGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 
 /** Guirnalda de luces doradas bajo el menú. Titila suave; sin movimiento si se pidió reducirlo. */
 export function ChristmasLights() {
-  if (!CHRISTMAS_THEME) return null
+  if (!CHRISTMAS_THEME && !NEWYEAR_THEME) return null
   const W = 1200
   const SWAGS = 6
   const SAG = 26
   const sw = W / SWAGS
-  const colors = ['#E3CD8B', '#C9A84C', '#F8F6F1', '#C13A3A', '#E3CD8B', '#C9A84C']
+  const colors = NEWYEAR_THEME
+    ? ['#E3CD8B', '#C9A84C', '#F8F6F1', '#E3CD8B', '#C9A84C', '#F8F6F1']
+    : ['#E3CD8B', '#C9A84C', '#F8F6F1', '#C13A3A', '#E3CD8B', '#C9A84C']
   let wire = `M 0 4`
   const bulbs: { x: number; y: number; c: string; i: number }[] = []
   let n = 0
@@ -153,24 +156,40 @@ export function ChristmasLights() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-16 z-[5] h-14 overflow-hidden md:top-20"
+      className="pointer-events-none absolute inset-x-0 top-16 z-[5] h-[max(3.5rem,5vw)] overflow-hidden md:top-20"
     >
       <svg viewBox={`0 0 ${W} 60`} preserveAspectRatio="xMidYMin slice" className="size-full">
         <path d={wire} fill="none" stroke="#C9A84C" strokeOpacity="0.45" strokeWidth="1.2" />
-        {bulbs.map((b) => (
-          <g key={b.i} className="xmas-bulb" style={{ animationDelay: `${(b.i % 7) * 0.45}s` }}>
-            <circle cx={b.x} cy={b.y + 5} r="9" fill={b.c} opacity="0.16" />
-            <rect x={b.x - 1.6} y={b.y - 0.5} width="3.2" height="3.6" fill="#8a7230" />
-            <ellipse cx={b.x} cy={b.y + 6} rx="3.3" ry="4.6" fill={b.c} />
-          </g>
-        ))}
+        {bulbs.map((b) =>
+          NEWYEAR_THEME ? (
+            // foco apagado de fondo y, encima, el encendido que parpadea por grupos alternos
+            <g key={b.i}>
+              <rect x={b.x - 1.6} y={b.y - 0.5} width="3.2" height="3.6" fill="#8a7230" />
+              <ellipse cx={b.x} cy={b.y + 6} rx="3.3" ry="4.6" fill={b.c} opacity="0.28" />
+              <g className="ny-blink" style={{ animationDelay: `${-(b.i % 3) * 0.6}s` }}>
+                <circle cx={b.x} cy={b.y + 6} r="13" fill={b.c} opacity="0.14" />
+                <circle cx={b.x} cy={b.y + 6} r="8" fill={b.c} opacity="0.28" />
+                <ellipse cx={b.x} cy={b.y + 6} rx="3.5" ry="4.8" fill={b.c} />
+                <ellipse cx={b.x} cy={b.y + 6.4} rx="1.6" ry="2.4" fill="#FFFDF2" />
+              </g>
+            </g>
+          ) : (
+            <g key={b.i} className="xmas-bulb" style={{ animationDelay: `${(b.i % 7) * 0.45}s` }}>
+              <circle cx={b.x} cy={b.y + 5} r="9" fill={b.c} opacity="0.16" />
+              <rect x={b.x - 1.6} y={b.y - 0.5} width="3.2" height="3.6" fill="#8a7230" />
+              <ellipse cx={b.x} cy={b.y + 6} rx="3.3" ry="4.6" fill={b.c} />
+            </g>
+          ),
+        )}
       </svg>
       <style>{`
         @keyframes xmas-twinkle{0%,100%{opacity:.55}50%{opacity:1}}
         @keyframes xmas-rot{to{transform:rotate(360deg)}}
         .xmas-bulb{animation:xmas-twinkle 3.2s ease-in-out infinite}
         .xmas-spin{animation:xmas-rot 24s linear infinite}
-        @media (prefers-reduced-motion: reduce){.xmas-bulb,.xmas-spin{animation:none}}
+        @keyframes ny-blink{0%,42%{opacity:1}52%,90%{opacity:0}100%{opacity:1}}
+        .ny-blink{animation:ny-blink 1.8s linear infinite}
+        @media (prefers-reduced-motion: reduce){.xmas-bulb,.xmas-spin,.ny-blink{animation:none}}
       `}</style>
     </div>
   )
@@ -178,7 +197,7 @@ export function ChristmasLights() {
 
 /** Brillos dorados muy suaves y desenfocados (estáticos, sin peso). */
 export function ChristmasGlow() {
-  if (!CHRISTMAS_THEME) return null
+  if (!CHRISTMAS_THEME && !NEWYEAR_THEME) return null
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute left-[8%] top-[18%] size-40 rounded-full bg-gold/15 blur-3xl" />
@@ -310,6 +329,7 @@ export function ChristmasSnow() {
  * El borde curvo del gorro abraza la parte alta del círculo; el cascabel queda a la derecha.
  */
 export function SantaHat() {
+  if (NEWYEAR_THEME) return <PartyHat />
   if (!CHRISTMAS_THEME) return null
   return (
     // eslint-disable-next-line @next/next/no-img-element
