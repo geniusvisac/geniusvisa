@@ -1,13 +1,16 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Headphones } from 'lucide-react'
+import { Headphones, X } from 'lucide-react'
 import { NEWYEAR_THEME } from '@/lib/season'
 
 /** Medianoche del 1 de enero de 2027 en Honduras (UTC-6, sin horario de verano). */
 const NEW_YEAR_UTC = Date.UTC(2027, 0, 1, 6, 0, 0)
 const IMG = '/images/ano-nuevo'
-/** Fly Me to the Moon, Frank Sinatra y Count Basie (se abre en Spotify; el sitio no aloja la canción). */
-const SONG_URL = 'https://open.spotify.com/track/4ucYyjswsZoAya2TCr3kcA'
+/**
+ * Fly Me to the Moon, Frank Sinatra y Count Basie: reproductor oficial de Spotify (el sitio no aloja la canción).
+ * Solo se carga cuando el visitante toca el botón, así no pesa en la página.
+ */
+const SONG_EMBED = 'https://open.spotify.com/embed/track/4ucYyjswsZoAya2TCr3kcA?theme=0'
 
 const GOLD_TEXT =
   'bg-[linear-gradient(180deg,#FFF1BF_0%,#E9C765_45%,#B8862B_100%)] bg-clip-text text-transparent'
@@ -32,6 +35,7 @@ function afterLoad(run: () => void, delay: number) {
 /** Saludo con cuenta regresiva hasta la medianoche del 1 de enero. */
 export function NewYearGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const [left, setLeft] = useState<number | null>(null)
+  const [song, setSong] = useState(false)
   useEffect(() => {
     if (!NEWYEAR_THEME) return
     const tick = () => setLeft(NEW_YEAR_UTC - Date.now())
@@ -79,20 +83,37 @@ export function NewYearGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             ))}
           </div>
         )}
+        {song && (
+          <iframe
+            src={SONG_EMBED}
+            title={es ? 'Fly Me to the Moon, reproductor de Spotify' : 'Fly Me to the Moon, Spotify player'}
+            width="100%"
+            height="80"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            className="block h-20 w-full basis-full rounded-xl border-0 bg-[#1F4A4A]/60"
+          />
+        )}
         {/* Va montado sobre el borde inferior para no empujar el contenido */}
-        <a
-          href={SONG_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group absolute -bottom-4 left-5 inline-flex h-8 items-center gap-2 whitespace-nowrap rounded-full border border-[#E3BE5A]/70 bg-[#0D2222] px-3.5 text-xs text-[#F8F6F1] transition-colors hover:bg-[#E3BE5A] hover:text-[#122a2a]"
+        <button
+          type="button"
+          onClick={() => setSong((v) => !v)}
+          aria-expanded={song}
+          className="group absolute -bottom-4 left-5 inline-flex h-8 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-[#E3BE5A]/70 bg-[#0D2222] px-3.5 text-xs text-[#F8F6F1] transition-colors hover:bg-[#E3BE5A] hover:text-[#122a2a]"
         >
-          <Headphones aria-hidden="true" className="size-3.5 text-[#F3DC93] group-hover:text-[#122a2a]" />
-          <span>
-            <em className="font-heading">Fly Me to the Moon</em>
-            {es ? ' · Escuchar en Spotify' : ' · Listen on Spotify'}
-          </span>
-          <ArrowUpRight aria-hidden="true" className="size-3.5" />
-        </a>
+          {song ? (
+            <X aria-hidden="true" className="size-3.5 text-[#F3DC93] group-hover:text-[#122a2a]" />
+          ) : (
+            <Headphones aria-hidden="true" className="size-3.5 text-[#F3DC93] group-hover:text-[#122a2a]" />
+          )}
+          {song ? (
+            <span>{es ? 'Cerrar la música' : 'Close the music'}</span>
+          ) : (
+            <span>
+              {es ? 'Escuchar ' : 'Play '}
+              <em className="font-heading">Fly Me to the Moon</em>
+            </span>
+          )}
+        </button>
       </div>
     </div>
   )
