@@ -5,8 +5,15 @@ import { JsonLd } from '@/components/json-ld'
 import { faqPageSchema } from '@/lib/schema'
 import { MobileNavEn } from '@/components/mobile-nav-en'
 import { Reveal } from '@/components/reveal'
-import { NewYearFlight, NewYearGreeting, NewYearSparkles } from '@/components/newyear'
-import { CHRISTMAS_THEME } from '@/lib/season'
+import {
+  NewYearFireworks,
+  NewYearFlight,
+  NewYearGreeting,
+  NewYearHanging,
+  NewYearMobileDecor,
+  NewYearPhotoDecor,
+} from '@/components/newyear'
+import { CHRISTMAS_THEME, GOLD_BUTTON, NEWYEAR_THEME } from '@/lib/season'
 import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow } from '@/components/christmas'
 import { SleighFlight } from '@/components/christmas-flight'
 import { SITE_URL } from '@/lib/constants'
@@ -102,15 +109,16 @@ export default function EnglishPage() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/4 size-[28rem] rounded-full bg-[#3DB89E]/10 blur-3xl" />
         <ChristmasGlow />
         <ChristmasSnow />
-        <NewYearSparkles />
+        <NewYearFireworks />
         <ChristmasLights />
+        <NewYearHanging />
         <SleighFlight />
         <NewYearFlight />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-28 md:px-8 md:pb-12 md:pt-32">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
 
             {/* LEFT */}
-            <div className="pt-2">
+            <div className="relative z-[2] pt-2">
               <Reveal>
                 <span className="inline-flex items-center gap-2 rounded-full border border-[#C9A84C]/40 px-4 py-1.5 text-xs tracking-wide text-[#C9A84C]">Genius Visa Consultants · Genius VC Travel</span>
               </Reveal>
@@ -120,7 +128,7 @@ export default function EnglishPage() {
               </Reveal>
               <Reveal delay={300}>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a href={EVAL_URL} className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] ${CHRISTMAS_THEME ? "bg-[#C9A84C] text-[#A91F29] shadow-[0_6px_20px_rgba(201,168,76,0.35)]" : "bg-[#C9A84C] text-[#1A3A3A]"}`}>
+                  <a href={EVAL_URL} className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] ${CHRISTMAS_THEME ? "bg-[#C9A84C] text-[#A91F29] shadow-[0_6px_20px_rgba(201,168,76,0.35)]" : NEWYEAR_THEME ? GOLD_BUTTON : "bg-[#C9A84C] text-[#1A3A3A]"}`}>
                     Evaluate my profile for free <ArrowRight className="size-4" />
                   </a>
                   <a href="#visas" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:border-white/70">Our services</a>
@@ -128,6 +136,7 @@ export default function EnglishPage() {
               </Reveal>
               <ChristmasGreeting lang="en" />
               <NewYearGreeting lang="en" />
+              <NewYearMobileDecor />
               <Reveal delay={450}>
                 <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-white/10 pt-4 md:mt-6 md:grid-cols-4">
                   {[
@@ -154,6 +163,7 @@ export default function EnglishPage() {
                   className="w-full rounded-2xl object-cover shadow-xl"
                   loading="eager"
                 />
+                <NewYearPhotoDecor />
               </div>
             </Reveal>
 

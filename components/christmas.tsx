@@ -156,7 +156,7 @@ export function ChristmasLights() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 top-16 z-[5] h-14 overflow-hidden md:top-20"
+      className="pointer-events-none absolute inset-x-0 top-16 z-[5] h-[max(3.5rem,5vw)] overflow-hidden md:top-20"
     >
       <svg viewBox={`0 0 ${W} 60`} preserveAspectRatio="xMidYMin slice" className="size-full">
         <path d={wire} fill="none" stroke="#C9A84C" strokeOpacity="0.45" strokeWidth="1.2" />
