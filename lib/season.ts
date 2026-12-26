@@ -1,7 +1,7 @@
 /**
  * Interruptor de temporada. Cambia SEASON y listo:
  *   'christmas' = detalles navideños (saludo, nieve, trineo, gorro en WhatsApp, música).
- *   'newyear'   = Año Nuevo 2027 (cuenta regresiva, fuegos artificiales, avión con la bandera de Honduras, regalos, globos, esferas, gorro de fiesta).
+ *   'newyear'   = Año Nuevo 2027 (cuenta regresiva, fuegos artificiales, avión con la bandera de Honduras y pancarta 2027, regalos, globos, esferas, gorro de fiesta).
  *   null        = el sitio vuelve a su aspecto normal.
  */
 export type Season = 'christmas' | 'newyear' | null
