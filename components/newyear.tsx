@@ -7,6 +7,8 @@ import { getServerState, getState, pause, play, subscribe, tryAutoplay } from '@
 /** Medianoche del 1 de enero de 2027 en Honduras (UTC-6, sin horario de verano). */
 const NEW_YEAR_UTC = Date.UTC(2027, 0, 1, 6, 0, 0)
 const IMG = '/images/ano-nuevo'
+// Dos tamaños: el navegador baja el que corresponde a la pantalla.
+const RELOJ_SET = `${IMG}/reloj-regalos-480.webp 480w, ${IMG}/reloj-regalos-680.webp 680w`
 
 const GOLD_TEXT =
   'bg-[linear-gradient(180deg,#FFF1BF_0%,#E9C765_45%,#B8862B_100%)] bg-clip-text text-transparent'
@@ -524,7 +526,9 @@ export function NewYearPhotoDecor() {
         className="absolute -bottom-14 -left-12 w-[36%] max-w-none"
       />
       <img
-        src={`${IMG}/reloj-regalos.webp`}
+        src={`${IMG}/reloj-regalos-680.webp`}
+        srcSet={RELOJ_SET}
+        sizes="(min-width: 1280px) 360px, 30vw"
         alt=""
         width={680}
         height={388}
@@ -541,7 +545,9 @@ export function NewYearMobileDecor() {
   if (!NEWYEAR_THEME) return null
   return (
     <img
-      src={`${IMG}/reloj-regalos.webp`}
+      src={`${IMG}/reloj-regalos-480.webp`}
+      srcSet={RELOJ_SET}
+      sizes="256px"
       alt=""
       aria-hidden="true"
       width={680}
@@ -556,7 +562,7 @@ export function NewYearMobileDecor() {
 const HANGING = [
   { src: 'esfera-dorada', w: 46, right: '9.5%', len: 44, d: '0s', mobile: true },
   { src: 'estrella', w: 50, right: '5.6%', len: 128, d: '-1.6s', mobile: false },
-  { src: 'esfera-verde', w: 62, right: '1.6%', len: 62, d: '-2.7s', mobile: true },
+  { src: 'esfera-verde', small: true, w: 62, right: '1.6%', len: 62, d: '-2.7s', mobile: true },
 ]
 
 /** Esferas y estrella que cuelgan de la guirnalda y se mecen suave. */
@@ -572,7 +578,9 @@ export function NewYearHanging() {
         >
           <span className="w-px bg-gradient-to-b from-[#C9A84C]/60 to-[#F3DC93]" style={{ height: o.len }} />
           <img
-            src={`${IMG}/${o.src}.webp`}
+            src={o.small ? `${IMG}/${o.src}-112.webp` : `${IMG}/${o.src}.webp`}
+            srcSet={o.small ? `${IMG}/${o.src}-112.webp 112w, ${IMG}/${o.src}-130.webp 130w` : undefined}
+            sizes={o.small ? `${o.w}px` : undefined}
             alt=""
             width={130}
             height={151}
@@ -601,7 +609,8 @@ export function PartyHat() {
   return (
     <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 rotate-[14deg]">
       <img
-        src={`${IMG}/gorro-whatsapp.webp`}
+        src={`${IMG}/gorro-whatsapp-88.webp`}
+        srcSet={`${IMG}/gorro-whatsapp-88.webp 2x, ${IMG}/gorro-whatsapp-132.webp 3x`}
         alt=""
         width={132}
         height={189}
