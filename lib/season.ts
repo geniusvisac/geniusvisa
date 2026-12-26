@@ -10,6 +10,12 @@ export const SEASON = 'newyear' as Season
 export const CHRISTMAS_THEME = SEASON === 'christmas'
 export const NEWYEAR_THEME = SEASON === 'newyear'
 
+/**
+ * Música de Año Nuevo. Primero subir la canción (con licencia de uso comercial) a public/audio/ano-nuevo.mp3
+ * y después cambiar false por true. Con false no aparece el botón ni se descarga nada.
+ */
+export const NEWYEAR_MUSIC: boolean = false
+
 /** Dorado metálico para el botón principal (se usa en la portada en español y en inglés). */
 export const GOLD_BUTTON =
   'bg-[linear-gradient(100deg,#B8862B_0%,#F3DC93_32%,#D9B04E_58%,#F6E3A4_80%,#B8862B_100%)] text-[#122a2a] shadow-[0_8px_26px_rgba(227,190,90,0.35),inset_0_1px_0_rgba(255,255,255,0.55)]'

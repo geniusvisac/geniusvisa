@@ -1,11 +1,13 @@
+import { NEWYEAR_THEME } from '@/lib/season'
+
 /**
  * Música de Navidad del sitio (pista completa de ~47 s, /audio/navidad.mp3).
  * Un solo reproductor para toda la página. Los navegadores bloquean el sonido automático hasta que el
  * visitante toca algo, así que se INTENTA al cargar y, si lo bloquean, queda el botón de campana.
  */
-const SRC = '/audio/navidad.mp3'
+const SRC = NEWYEAR_THEME ? '/audio/ano-nuevo.mp3' : '/audio/navidad.mp3'
 const VOLUME = 0.55
-const SESSION_KEY = 'xmas-audio-tried'
+const SESSION_KEY = NEWYEAR_THEME ? 'ny-audio-tried' : 'xmas-audio-tried'
 
 type State = { playing: boolean; blocked: boolean }
 let state: State = { playing: false, blocked: false }

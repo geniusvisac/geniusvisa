@@ -1,6 +1,8 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
-import { NEWYEAR_THEME } from '@/lib/season'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Bell, BellRing } from 'lucide-react'
+import { NEWYEAR_MUSIC, NEWYEAR_THEME } from '@/lib/season'
+import { getServerState, getState, pause, play, subscribe, tryAutoplay } from '@/lib/xmas-audio'
 
 /** Medianoche del 1 de enero de 2027 en Honduras (UTC-6, sin horario de verano). */
 const NEW_YEAR_UTC = Date.UTC(2027, 0, 1, 6, 0, 0)
@@ -24,6 +26,28 @@ function afterLoad(run: () => void, delay: number) {
     window.clearTimeout(timer)
     window.removeEventListener('load', go)
   }
+}
+
+/** Campana: enciende o apaga la música. Late cuando el navegador bloqueó el sonido automático. */
+function MusicButton({ es }: { es: boolean }) {
+  const { playing, blocked } = useSyncExternalStore(subscribe, getState, getServerState)
+  useEffect(() => afterLoad(() => void tryAutoplay(), 600), [])
+  const label = playing ? (es ? 'Silenciar la música' : 'Mute the music') : es ? 'Escuchar la música' : 'Play the music'
+  return (
+    <button
+      type="button"
+      onClick={() => (playing ? pause() : void play())}
+      aria-label={label}
+      aria-pressed={playing}
+      title={label}
+      className={`relative inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#E3BE5A]/70 text-[#F3DC93] transition-colors hover:bg-[#E3BE5A] hover:text-[#122a2a] ${playing ? 'bg-[#E3BE5A]/25' : ''}`}
+    >
+      {blocked && !playing && (
+        <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full border border-[#E3BE5A]/70" />
+      )}
+      {playing ? <BellRing className="size-4" /> : <Bell className="size-4" />}
+    </button>
+  )
 }
 
 /** Saludo con cuenta regresiva hasta la medianoche del 1 de enero. */
@@ -50,7 +74,7 @@ export function NewYearGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 
   return (
     <div className="mt-6">
-      <div className="inline-flex max-w-full flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-[#E3BE5A]/45 bg-[#0D2222]/80 px-5 py-3 shadow-[0_10px_34px_rgba(0,0,0,0.35)]">
+      <div className="inline-flex max-w-full flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-[#E3BE5A]/45 bg-[#0D2222]/80 px-5 py-3 shadow-[0_10px_34px_rgba(0,0,0,0.35)]">
         <p className="flex items-baseline gap-x-3 leading-none">
           <span className="font-heading text-xl italic text-[#F8F6F1] md:text-2xl">
             {es ? '¡Feliz Año Nuevo!' : 'Happy New Year!'}
@@ -76,6 +100,7 @@ export function NewYearGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
             ))}
           </div>
         )}
+        {NEWYEAR_MUSIC && <MusicButton es={es} />}
       </div>
     </div>
   )
