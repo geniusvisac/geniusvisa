@@ -552,7 +552,7 @@ export function NewYearMobileDecor() {
       aria-hidden="true"
       width={680}
       height={388}
-      loading="lazy"
+      fetchPriority="high"
       decoding="async"
       className="pointer-events-none relative z-[2] mx-auto -mb-12 mt-5 h-auto w-64 lg:hidden"
     />
