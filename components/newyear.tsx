@@ -74,33 +74,36 @@ export function NewYearGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 
   return (
     <div className="mt-6">
-      <div className="inline-flex max-w-full flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-[#E3BE5A]/45 bg-[#0D2222]/80 px-5 py-3 shadow-[0_10px_34px_rgba(0,0,0,0.35)]">
+      <div className="inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-3 rounded-2xl border border-[#E3BE5A]/45 bg-[#0D2222]/80 px-5 py-3 shadow-[0_10px_34px_rgba(0,0,0,0.35)]">
         <p className="flex items-baseline gap-x-3 leading-none">
           <span className="font-heading text-xl italic text-[#F8F6F1] md:text-2xl">
             {es ? '¡Feliz Año Nuevo!' : 'Happy New Year!'}
           </span>
           <span className={`font-heading text-4xl font-bold ${GOLD_TEXT}`}>2027</span>
         </p>
-        {!arrived && (
-          <div
-            role="timer"
-            aria-label={es ? 'Cuenta regresiva hacia el Año Nuevo' : 'Countdown to the New Year'}
-            className="flex gap-1.5"
-          >
-            {parts.map((p) => (
-              <span
-                key={p.l}
-                className="flex w-11 flex-col items-center rounded-lg border border-[#E3BE5A]/30 bg-[#1F4A4A]/70 py-1.5"
-              >
-                <span className="text-base font-bold leading-none tabular-nums text-[#F3DC93]">
-                  {left === null ? '--' : p.v}
+        {/* Cuenta y campana van juntas: la campana nunca cae sola a otra línea */}
+        <div className="flex items-center gap-2.5">
+          {!arrived && (
+            <div
+              role="timer"
+              aria-label={es ? 'Cuenta regresiva hacia el Año Nuevo' : 'Countdown to the New Year'}
+              className="flex gap-1.5"
+            >
+              {parts.map((p) => (
+                <span
+                  key={p.l}
+                  className="flex w-11 flex-col lg:w-10 items-center rounded-lg border border-[#E3BE5A]/30 bg-[#1F4A4A]/70 py-1.5"
+                >
+                  <span className="text-base font-bold leading-none tabular-nums text-[#F3DC93]">
+                    {left === null ? '--' : p.v}
+                  </span>
+                  <span className="mt-1 text-[10px] leading-none text-[#F8F6F1]/75">{p.l}</span>
                 </span>
-                <span className="mt-1 text-[10px] leading-none text-[#F8F6F1]/75">{p.l}</span>
-              </span>
-            ))}
-          </div>
-        )}
-        {NEWYEAR_MUSIC && <MusicButton es={es} />}
+              ))}
+            </div>
+          )}
+          {NEWYEAR_MUSIC && <MusicButton es={es} />}
+        </div>
       </div>
     </div>
   )
