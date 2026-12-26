@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/json-ld'
 import { faqPageSchema } from '@/lib/schema'
 import { MobileNavEn } from '@/components/mobile-nav-en'
 import { Reveal } from '@/components/reveal'
+import { NewYearFlight, NewYearGreeting, NewYearSparkles } from '@/components/newyear'
 import { CHRISTMAS_THEME } from '@/lib/season'
 import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow } from '@/components/christmas'
 import { SleighFlight } from '@/components/christmas-flight'
@@ -101,8 +102,10 @@ export default function EnglishPage() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/4 size-[28rem] rounded-full bg-[#3DB89E]/10 blur-3xl" />
         <ChristmasGlow />
         <ChristmasSnow />
+        <NewYearSparkles />
         <ChristmasLights />
         <SleighFlight />
+        <NewYearFlight />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-28 md:px-8 md:pb-12 md:pt-32">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
 
@@ -124,6 +127,7 @@ export default function EnglishPage() {
                 </div>
               </Reveal>
               <ChristmasGreeting lang="en" />
+              <NewYearGreeting lang="en" />
               <Reveal delay={450}>
                 <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-white/10 pt-4 md:mt-6 md:grid-cols-4">
                   {[

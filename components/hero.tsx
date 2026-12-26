@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { ChristmasGlow, ChristmasGreeting, ChristmasLights, ChristmasSnow } from './christmas'
 import { SleighFlight } from './christmas-flight'
-import { CHRISTMAS_THEME } from '@/lib/season'
+import { NewYearFlight, NewYearGreeting, NewYearSparkles } from './newyear'
+import { CHRISTMAS_THEME, NEWYEAR_THEME } from '@/lib/season'
 
 const EVAL_URL = '/evaluacion'
 
@@ -33,7 +34,7 @@ export function Hero() {
     const trail = trailRef.current
     const plane = planeRef.current
     if (!path || !trail || !plane) return
-    if (CHRISTMAS_THEME) return // en Navidad el vuelo lo hace SleighFlight
+    if (CHRISTMAS_THEME || NEWYEAR_THEME) return // en temporada el vuelo lo hace SleighFlight / NewYearFlight
     // Respeta a quien pidió menos movimiento: no se anima nada
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -102,6 +103,7 @@ export function Hero() {
       />
       <ChristmasGlow />
       <ChristmasSnow />
+      <NewYearSparkles />
       <ChristmasLights />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-6 pt-28 md:px-8 md:pb-6 md:pt-32">
@@ -142,6 +144,7 @@ export function Hero() {
               </div>
             </div>
             <ChristmasGreeting />
+            <NewYearGreeting />
           </div>
 
           {/* RIGHT — image */}
@@ -184,9 +187,10 @@ export function Hero() {
 
       {/* Vuelo del avión (en Navidad lo reemplaza el trineo): capa decorativa, sin bloquear clics */}
       {CHRISTMAS_THEME ? <SleighFlight /> : null}
+      <NewYearFlight />
       <svg
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-10 h-full w-full ${CHRISTMAS_THEME ? 'hidden' : ''}`}
+        className={`pointer-events-none absolute inset-0 z-10 h-full w-full ${CHRISTMAS_THEME || NEWYEAR_THEME ? 'hidden' : ''}`}
         viewBox="0 0 1200 600"
         preserveAspectRatio="xMidYMid slice"
       >

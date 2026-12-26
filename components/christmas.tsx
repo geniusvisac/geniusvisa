@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { Bell, BellRing, Snowflake } from 'lucide-react'
-import { CHRISTMAS_THEME } from '@/lib/season'
+import { CHRISTMAS_THEME, NEWYEAR_THEME } from '@/lib/season'
+import { PartyHat } from './newyear'
 import { getServerState, getState, pause, play, subscribe } from '@/lib/xmas-audio'
 
 /** Mismo nombre que usa SleighFlight para repetir el vuelo. */
@@ -128,12 +129,14 @@ export function ChristmasGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
 
 /** Guirnalda de luces doradas bajo el menú. Titila suave; sin movimiento si se pidió reducirlo. */
 export function ChristmasLights() {
-  if (!CHRISTMAS_THEME) return null
+  if (!CHRISTMAS_THEME && !NEWYEAR_THEME) return null
   const W = 1200
   const SWAGS = 6
   const SAG = 26
   const sw = W / SWAGS
-  const colors = ['#E3CD8B', '#C9A84C', '#F8F6F1', '#C13A3A', '#E3CD8B', '#C9A84C']
+  const colors = NEWYEAR_THEME
+    ? ['#E3CD8B', '#C9A84C', '#F8F6F1', '#E3CD8B', '#C9A84C', '#F8F6F1']
+    : ['#E3CD8B', '#C9A84C', '#F8F6F1', '#C13A3A', '#E3CD8B', '#C9A84C']
   let wire = `M 0 4`
   const bulbs: { x: number; y: number; c: string; i: number }[] = []
   let n = 0
@@ -178,7 +181,7 @@ export function ChristmasLights() {
 
 /** Brillos dorados muy suaves y desenfocados (estáticos, sin peso). */
 export function ChristmasGlow() {
-  if (!CHRISTMAS_THEME) return null
+  if (!CHRISTMAS_THEME && !NEWYEAR_THEME) return null
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute left-[8%] top-[18%] size-40 rounded-full bg-gold/15 blur-3xl" />
@@ -310,6 +313,7 @@ export function ChristmasSnow() {
  * El borde curvo del gorro abraza la parte alta del círculo; el cascabel queda a la derecha.
  */
 export function SantaHat() {
+  if (NEWYEAR_THEME) return <PartyHat />
   if (!CHRISTMAS_THEME) return null
   return (
     // eslint-disable-next-line @next/next/no-img-element
