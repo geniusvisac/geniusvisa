@@ -276,57 +276,37 @@ export function NewYearFireworks() {
   return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] size-full" />
 }
 
-/* ── Avión con pancarta que ondea ──────────────────────────────────────── */
+/* ── Avión con la bandera de Honduras que ondea ──────────────────────────────────────── */
 const FLIGHT_MS = 11000
 const FLIGHT_EVERY_MS = 32000
 
-/** Tela dorada con el texto, dibujada una sola vez; luego se parte en tiras para que ondee. */
-function makeBanner(bw: number, bh: number, font: string) {
-  const S = 2
+/** Azul de la bandera: turquesa, según el Decreto 29 de 1949. Para el azul oscuro usar '#0A3E9B'. */
+const FLAG_BLUE = '#00BCE4'
+
+/** Bandera de Honduras (proporción 1:2), dibujada una sola vez; luego se parte en tiras para que ondee. */
+function makeFlag(bw: number, bh: number) {
+  const S = 3
   const c = document.createElement('canvas')
   c.width = bw * S
   c.height = bh * S
   const x = c.getContext('2d')
   if (!x) return null
   x.scale(S, S)
-  const g = x.createLinearGradient(0, 0, 0, bh)
-  g.addColorStop(0, '#F6E3A4')
-  g.addColorStop(0.5, '#E3BE5A')
-  g.addColorStop(1, '#C99A35')
-  const notch = bh * 0.36
-  x.beginPath()
-  x.moveTo(0, 0)
-  x.lineTo(bw, 0)
-  x.lineTo(bw, bh)
-  x.lineTo(0, bh)
-  x.lineTo(notch, bh / 2)
-  x.closePath()
-  x.fillStyle = g
-  x.fill()
-  x.save()
-  x.clip()
-  x.strokeStyle = '#1A3A3A'
-  x.lineWidth = Math.max(1, bh * 0.03)
-  for (const y of [bh * 0.1, bh * 0.9]) {
-    x.beginPath()
-    x.moveTo(0, y)
-    x.lineTo(bw, y)
-    x.stroke()
-  }
-  x.restore()
-  x.fillStyle = '#122A2A'
-  x.textAlign = 'center'
-  x.textBaseline = 'middle'
-  x.font = `700 ${Math.round(bh * 0.68)}px ${font}`
-  const cx = (bw + notch) / 2
-  x.fillText('2027', cx, bh * 0.52)
-  const half = x.measureText('2027').width / 2 + bh * 0.42
-  for (const sx of [cx - half, cx + half]) {
+  x.fillStyle = FLAG_BLUE
+  x.fillRect(0, 0, bw, bh)
+  x.fillStyle = '#FFFFFF'
+  x.fillRect(0, bh / 3, bw, bh / 3)
+  // cinco estrellas en forma de X, centradas en la franja blanca
+  x.fillStyle = FLAG_BLUE
+  const R = bh * 0.062
+  const dx = bh * 0.25
+  const dy = bh * 0.088
+  for (const [ox, oy] of [[0, 0], [-dx, -dy], [dx, -dy], [-dx, dy], [dx, dy]]) {
     x.beginPath()
     for (let i = 0; i < 10; i++) {
       const a = -Math.PI / 2 + (i * Math.PI) / 5
-      const r = bh * (i % 2 ? 0.075 : 0.18)
-      x.lineTo(sx + Math.cos(a) * r, bh / 2 + Math.sin(a) * r)
+      const r = i % 2 ? R * 0.382 : R
+      x.lineTo(bw / 2 + ox + Math.cos(a) * r, bh / 2 + oy + Math.sin(a) * r)
     }
     x.fill()
   }
@@ -362,11 +342,10 @@ export function NewYearFlight() {
       const wide = w >= 1024
       const pw = wide ? 330 : 190
       const ph = (pw * plane.naturalHeight) / plane.naturalWidth
-      const bh = wide ? 66 : 38
-      const bw = bh * 4.3
+      const bh = wide ? 104 : 60
+      const bw = bh * 2
       const rope = pw * 0.16
-      const font = getComputedStyle(document.querySelector('h1') ?? document.body).fontFamily
-      banner = makeBanner(bw, bh, font)
+      banner = makeFlag(bw, bh)
       // la tela se arma en un lienzo aparte, en columnas de píxeles exactos, para que no se noten uniones
       const cloth = document.createElement('canvas')
       const COL = 2
@@ -406,13 +385,13 @@ export function NewYearFlight() {
         ctx.setTransform(dpr, 0, 0, dpr, cx * dpr, cy * dpr)
         ctx.rotate(ang * 0.85)
 
-        // pancarta: tiras verticales con una onda que viaja hacia atrás y crece en la punta
+        // bandera: tiras verticales con una onda que viaja hacia atrás y crece en la punta
         const tail = -pw * 0.47
         const tailY = ph * 0.2
         const x1 = tail - rope
         const wave = (s: number) =>
-          (0.16 + 0.84 * s) * bh * (0.2 * Math.sin(s * 8.5 - time * 7.5) + 0.07 * Math.sin(s * 17 - time * 11)) +
-          s * s * bh * 0.12
+          (0.16 + 0.84 * s) * bh * (0.12 * Math.sin(s * 7.5 - time * 7) + 0.04 * Math.sin(s * 15 - time * 11)) +
+          s * s * bh * 0.08
         const y0 = tailY + wave(0)
 
         ctx.strokeStyle = 'rgba(248,246,241,.8)'
