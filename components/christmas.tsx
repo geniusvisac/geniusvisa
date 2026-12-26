@@ -160,20 +160,36 @@ export function ChristmasLights() {
     >
       <svg viewBox={`0 0 ${W} 60`} preserveAspectRatio="xMidYMin slice" className="size-full">
         <path d={wire} fill="none" stroke="#C9A84C" strokeOpacity="0.45" strokeWidth="1.2" />
-        {bulbs.map((b) => (
-          <g key={b.i} className="xmas-bulb" style={{ animationDelay: `${(b.i % 7) * 0.45}s` }}>
-            <circle cx={b.x} cy={b.y + 5} r="9" fill={b.c} opacity="0.16" />
-            <rect x={b.x - 1.6} y={b.y - 0.5} width="3.2" height="3.6" fill="#8a7230" />
-            <ellipse cx={b.x} cy={b.y + 6} rx="3.3" ry="4.6" fill={b.c} />
-          </g>
-        ))}
+        {bulbs.map((b) =>
+          NEWYEAR_THEME ? (
+            // foco apagado de fondo y, encima, el encendido que parpadea por grupos alternos
+            <g key={b.i}>
+              <rect x={b.x - 1.6} y={b.y - 0.5} width="3.2" height="3.6" fill="#8a7230" />
+              <ellipse cx={b.x} cy={b.y + 6} rx="3.3" ry="4.6" fill={b.c} opacity="0.28" />
+              <g className="ny-blink" style={{ animationDelay: `${-(b.i % 3) * 0.6}s` }}>
+                <circle cx={b.x} cy={b.y + 6} r="13" fill={b.c} opacity="0.14" />
+                <circle cx={b.x} cy={b.y + 6} r="8" fill={b.c} opacity="0.28" />
+                <ellipse cx={b.x} cy={b.y + 6} rx="3.5" ry="4.8" fill={b.c} />
+                <ellipse cx={b.x} cy={b.y + 6.4} rx="1.6" ry="2.4" fill="#FFFDF2" />
+              </g>
+            </g>
+          ) : (
+            <g key={b.i} className="xmas-bulb" style={{ animationDelay: `${(b.i % 7) * 0.45}s` }}>
+              <circle cx={b.x} cy={b.y + 5} r="9" fill={b.c} opacity="0.16" />
+              <rect x={b.x - 1.6} y={b.y - 0.5} width="3.2" height="3.6" fill="#8a7230" />
+              <ellipse cx={b.x} cy={b.y + 6} rx="3.3" ry="4.6" fill={b.c} />
+            </g>
+          ),
+        )}
       </svg>
       <style>{`
         @keyframes xmas-twinkle{0%,100%{opacity:.55}50%{opacity:1}}
         @keyframes xmas-rot{to{transform:rotate(360deg)}}
         .xmas-bulb{animation:xmas-twinkle 3.2s ease-in-out infinite}
         .xmas-spin{animation:xmas-rot 24s linear infinite}
-        @media (prefers-reduced-motion: reduce){.xmas-bulb,.xmas-spin{animation:none}}
+        @keyframes ny-blink{0%,42%{opacity:1}52%,90%{opacity:0}100%{opacity:1}}
+        .ny-blink{animation:ny-blink 1.8s linear infinite}
+        @media (prefers-reduced-motion: reduce){.xmas-bulb,.xmas-spin,.ny-blink{animation:none}}
       `}</style>
     </div>
   )

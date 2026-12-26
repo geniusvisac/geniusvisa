@@ -564,18 +564,22 @@ export function NewYearHanging() {
   )
 }
 
-/** Gorro de fiesta sobre el botón redondo de WhatsApp. */
+/**
+ * Gorro de fiesta sobre el botón redondo de WhatsApp (56 px). La base de la imagen es un arco con el mismo
+ * radio del botón (28 px) y el giro se hace desde el centro del círculo: por eso calza exacto.
+ */
 export function PartyHat() {
   if (!NEWYEAR_THEME) return null
   return (
-    <img
-      src={`${IMG}/gorro-fiesta.webp`}
-      alt=""
-      aria-hidden="true"
-      width={110}
-      height={161}
-      className="pointer-events-none absolute left-1/2 top-0 z-10 h-auto w-[40px] max-w-none drop-shadow"
-      style={{ transform: 'translate(-50%, -82%) rotate(14deg)', transformOrigin: '50% 100%' }}
-    />
+    <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 rotate-[14deg]">
+      <img
+        src={`${IMG}/gorro-whatsapp.webp`}
+        alt=""
+        width={132}
+        height={189}
+        className="absolute left-1/2 h-auto w-[44px] max-w-none -translate-x-1/2"
+        style={{ top: '-51.7px' }}
+      />
+    </span>
   )
 }
