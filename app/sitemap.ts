@@ -132,6 +132,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/guias/cita-visa-americana-honduras-pago-y-agenda`,
+      lastModified: new Date(guideUpdated('cita-visa-americana-honduras-pago-y-agenda')),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guias/estafas-visa-de-trabajo-honduras`,
+      lastModified: new Date(guideUpdated('estafas-visa-de-trabajo-honduras')),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guias/redes-sociales-visa-americana`,
+      lastModified: new Date(guideUpdated('redes-sociales-visa-americana')),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guias/221g-visa-americana-que-hacer`,
+      lastModified: new Date(guideUpdated('221g-visa-americana-que-hacer')),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/guias/visa-americana-para-ninos-honduras`,
+      lastModified: new Date(guideUpdated('visa-americana-para-ninos-honduras')),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/guias/me-negaron-la-visa-americana`,
       lastModified: new Date(guideUpdated('me-negaron-la-visa-americana')),
       changeFrequency: 'monthly',

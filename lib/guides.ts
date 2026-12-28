@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants'
 import { newGuides } from '@/lib/guides-nuevas'
+import { guides2027, guides2027List } from '@/lib/guides-2027'
 import type { DownloadInfo } from '@/components/lead-download'
 
 export type Step = { title: string; desc: string }
@@ -39,9 +40,14 @@ export type GuideMeta = { slug: string; cardTitle: string; summary: string }
 export const PUBLISHED = '2026-11-18'
 export const UPDATED = '2026-12-04'
 // Última vez que cambió el listado del blog (se agregaron guías nuevas).
-export const LIST_UPDATED = '2026-12-09'
+export const LIST_UPDATED = '2026-12-28'
 // Guías publicadas después de la fecha general (PUBLISHED).
 const PUBLISHED_BY_SLUG: Record<string, string> = {
+  'cita-visa-americana-honduras-pago-y-agenda': '2026-12-28',
+  'estafas-visa-de-trabajo-honduras': '2026-12-28',
+  'redes-sociales-visa-americana': '2026-12-28',
+  '221g-visa-americana-que-hacer': '2026-12-28',
+  'visa-americana-para-ninos-honduras': '2026-12-28',
   'que-es-arraigo-visa-americana-honduras': '2026-12-09',
   'estados-de-cuenta-visa-americana-cuanto-dinero': '2026-12-09',
   'renovar-visa-americana-sin-entrevista': '2026-12-09',
@@ -49,6 +55,11 @@ const PUBLISHED_BY_SLUG: Record<string, string> = {
 export const guidePublished = (slug: string) => PUBLISHED_BY_SLUG[slug] ?? PUBLISHED
 // Fecha de la última revisión de contenido por guía (si difiere de UPDATED).
 const UPDATED_BY_SLUG: Record<string, string> = {
+  'cita-visa-americana-honduras-pago-y-agenda': '2026-12-28',
+  'estafas-visa-de-trabajo-honduras': '2026-12-28',
+  'redes-sociales-visa-americana': '2026-12-28',
+  '221g-visa-americana-que-hacer': '2026-12-28',
+  'visa-americana-para-ninos-honduras': '2026-12-28',
   'me-negaron-la-visa-americana': '2026-12-10',
   'como-sacar-visa-americana-honduras': '2026-12-10T21:10:00Z',
   'preguntas-entrevista-visa-americana': '2026-12-10',
@@ -70,7 +81,7 @@ export const AUTHOR = {
   bio: 'Más de 15 años de experiencia orientando a solicitantes de visa americana en Honduras y Latinoamérica.',
 }
 
-// Listado de las 15 guías (la guía "me-negaron-la-visa-americana" tiene su propia página).
+// Listado de las 20 guías (la guía "me-negaron-la-visa-americana" tiene su propia página).
 export const guideList: GuideMeta[] = [
   { slug: 'como-sacar-visa-americana-honduras', cardTitle: '¿Cómo sacar la visa americana desde Honduras?', summary: 'El proceso completo: DS-160, pago, cita en la Embajada y entrevista, paso a paso.' },
   { slug: 'me-negaron-la-visa-americana', cardTitle: '¿Me negaron la visa americana? Qué hacer ahora', summary: 'Qué significan 214(b) y 221(g), si puedes volver a aplicar y qué errores evitar.' },
@@ -87,6 +98,7 @@ export const guideList: GuideMeta[] = [
   { slug: 'que-es-arraigo-visa-americana-honduras', cardTitle: '¿Qué es el arraigo y cómo lo pruebo para la visa?', summary: 'Los lazos con Honduras que mira el oficial, cómo comprobarlos y una lista descargable para ordenar tu carpeta.' },
   { slug: 'estados-de-cuenta-visa-americana-cuanto-dinero', cardTitle: 'Estados de cuenta para la visa: ¿cuánto dinero mostrar?', summary: 'Qué dice la norma, cuántos meses llevar, cómo explicar depósitos grandes y qué hacer si otra persona paga tu viaje.' },
   { slug: 'renovar-visa-americana-sin-entrevista', cardTitle: 'Renovar la visa sin entrevista: quién califica hoy', summary: 'El plazo de 12 meses, los requisitos vigentes desde octubre de 2025 y qué hacer si te piden entrevista.' },
+  ...guides2027List,
 ]
 
 const SRC_VISAS = { label: 'Departamento de Estado de EE. UU. — Visas', url: 'https://travel.state.gov/content/travel/en/us-visas.html' }
@@ -1097,7 +1109,7 @@ const baseGuides: Record<string, Guide> = {
 
 }
 
-export const guides: Record<string, Guide> = { ...baseGuides, ...newGuides }
+export const guides: Record<string, Guide> = { ...baseGuides, ...newGuides, ...guides2027 }
 
 export function guideUrl(slug: string) {
   return `${SITE_URL}/guias/${slug}`
