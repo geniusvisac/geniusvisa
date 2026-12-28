@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/constants'
-import { guideUpdated } from '@/lib/guides'
+import { guideUpdated, LIST_UPDATED } from '@/lib/guides'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -43,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/guias`,
-      lastModified: new Date('2026-12-09'),
+      lastModified: new Date(LIST_UPDATED),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
