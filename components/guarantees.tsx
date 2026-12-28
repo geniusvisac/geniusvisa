@@ -20,9 +20,9 @@ const faqs = [
     answer: 'Nadie puede garantizar la decisión de la embajada. Lo que sí garantizamos es prepararte con la estrategia más sólida posible para maximizar tus probabilidades.',
   },
   {
-    icon: '🤖',
+    icon: '🎯',
     question: '¿Qué tan precisa es la evaluación con IA?',
-    answer: 'Nuestra herramienta analiza tu perfil con criterios consulares actualizados a 2026. Es una guía diagnóstica altamente confiable, respaldada por 15+ años de experiencia real.',
+    answer: 'Nuestra herramienta analiza tu perfil con criterios consulares actualizados a 2027. Es una guía diagnóstica altamente confiable, respaldada por 15+ años de experiencia real.',
   },
   {
     icon: '💬',
