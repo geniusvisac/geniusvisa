@@ -71,7 +71,7 @@ const FAQS = [
   { icon: '🔒', q: 'Is my data safe?', a: 'Yes. We use bank-level encryption to protect all your consular and personal information. We never share your data with third parties.' },
   { icon: '📊', q: 'What if my profile score is low?', a: 'We connect you with a human advisor to build a personalized improvement strategy. We do not leave you alone — we work with you to strengthen your case.' },
   { icon: '✅', q: 'Do you guarantee visa approval?', a: 'No one can guarantee the embassy decision. What we guarantee is preparing you with the strongest possible strategy to maximize your chances.' },
-  { icon: '🤖', q: 'How accurate is the AI evaluation?', a: 'Our tool analyzes your profile with consular criteria updated to 2026. It is a highly reliable diagnostic guide, backed by 15+ years of real experience.' },
+  { icon: '🎯', q: 'How accurate is the AI evaluation?', a: 'Our tool analyzes your profile with consular criteria updated to 2027. It is a highly reliable diagnostic guide, backed by 15+ years of real experience.' },
   { icon: '💬', q: 'Can I speak with a human advisor?', a: 'Always. After your AI evaluation, you can schedule a personalized consultation with one of our experts via WhatsApp or video call.' },
   { icon: '🌍', q: 'Do you serve my country?', a: 'We serve clients in more than 25 countries including Honduras, Colombia, Mexico, Ecuador, Peru, Spain, Argentina, Chile, Guatemala and more.' },
 ]

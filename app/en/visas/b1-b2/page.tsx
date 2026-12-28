@@ -81,7 +81,7 @@ export default function VisaB1B2EN() {
             <span className="text-4xl">🛂</span>
           </div>
           <span className="inline-block text-sm font-semibold tracking-widest uppercase mb-4" style={{ color: ACCENT }}>Non-Immigrant Visa</span>
-          <h1 className="font-heading text-5xl md:text-6xl text-white font-bold leading-tight mb-6">B1/B2 Visa<br/>Tourism and Business</h1>
+          <h1 className="font-heading text-5xl md:text-6xl text-white font-bold leading-tight mb-6">B1/B2 Visa{' '}<br/>Tourism and Business</h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto leading-relaxed mb-10">The most requested visa to travel to the United States for tourism, visiting family, attending conferences, or receiving medical treatment.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={EVAL_URL} className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-sm text-[#1A3A3A] hover:opacity-90 transition-opacity" style={{ backgroundColor: ACCENT }}>Evaluate my profile for free →</a>
