@@ -239,7 +239,7 @@ const outline = (f: (u: number) => number) =>
 const CREST = outline(crest)
 const BACK = outline(back)
 
-/** Dunas al pie de la portada y los tres reyes, que las cruzan en sus camellos. */
+/** Dunas al pie de la portada y los tres reyes: llegan en sus camellos, se bajan y se postran ante el Niño. */
 export function KingsDesert({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const dunes = useRef<HTMLDivElement>(null)
   const ref = useRef<HTMLCanvasElement>(null)
@@ -251,15 +251,17 @@ export function KingsDesert({ lang = 'es' }: { lang?: 'es' | 'en' }) {
     const ctx = canvas?.getContext('2d')
     if (!canvas || !box || !ctx) return
 
-    // hojas de cuadros: 24 pasos del camello (6×4) y un jinete por rey
+    // camello: 24 pasos + 12 cuadros al echarse (6×6). Jinetes: montados y, debajo, la montura sola.
+    // Adoración: por rey, 6 pasos a pie y 10 cuadros de rodillas hasta postrarse (8×6).
     const FRAMES = 24
-    const COLS = 6
     const camel = new Image()
     const riders = new Image()
+    const kings = new Image()
+    const all = [camel, riders, kings]
     let sheets: HTMLCanvasElement[] = []
     let loaded = 0
     const onLoad = () => {
-      if (++loaded < 2) return
+      if (++loaded < all.length) return
       // un solo camello en tres tonos: blanco, canela y café
       sheets = ['#ffffff', '#ecb67c', '#b0764e'].map((tone) => {
         const c = document.createElement('canvas')
@@ -277,8 +279,7 @@ export function KingsDesert({ lang = 'es' }: { lang?: 'es' | 'en' }) {
         return c
       })
     }
-    camel.onload = onLoad
-    riders.onload = onLoad
+    for (const img of all) img.onload = onLoad
 
     let w = 0
     let h = 0
@@ -298,14 +299,64 @@ export function KingsDesert({ lang = 'es' }: { lang?: 'es' | 'en' }) {
     let dust: Dust[] = []
     let asked = false
     let clock = 0
-    let head = 0 // posición del primer camello
     let rest = 0
+    let left = -1 // lo que le falta al primer camello para llegar (px)
+    let child = 0 // dónde está el Niño, medido en la página
+    let base = 0 // suelo del pesebre
+    let check = 0
+    let since = [0, 0, 0] // segundos desde que se detuvo cada camello
+    let adoring = 0
+
+    const measure = () => {
+      const at = canvas.getBoundingClientRect()
+      child = w * 0.8
+      base = h
+      for (const el of document.querySelectorAll('[data-pesebre]')) {
+        const r = el.getBoundingClientRect()
+        if (!r.width) continue
+        child = r.left - at.left + r.width * 0.505
+        base = r.top - at.top + r.height * 0.97
+      }
+    }
+    const ease = (t: number) => {
+      const c = Math.min(1, Math.max(0, t))
+      return c * c * (3 - 2 * c)
+    }
+    /** Destello de cuatro puntas. */
+    const spark = (x: number, y: number, r: number, a: number) => {
+      const k = r * 0.13
+      ctx.fillStyle = `rgba(255,222,140,${Math.max(0, a)})`
+      ctx.beginPath()
+      ctx.moveTo(x, y - r)
+      ctx.quadraticCurveTo(x + k, y - k, x + r, y)
+      ctx.quadraticCurveTo(x + k, y + k, x, y + r)
+      ctx.quadraticCurveTo(x - k, y + k, x - r, y)
+      ctx.quadraticCurveTo(x - k, y - k, x, y - r)
+      ctx.fill()
+    }
+    const shadow = (r: number) => {
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r)
+      g.addColorStop(0, 'rgba(0,10,14,.5)')
+      g.addColorStop(1, 'rgba(0,10,14,0)')
+      ctx.save()
+      ctx.scale(1, 0.12)
+      ctx.fillStyle = g
+      ctx.fillRect(-r, -r, r * 2, r * 2)
+      ctx.restore()
+    }
+
+    const SIT = 1.7 // lo que tarda el camello en echarse
+    const DOWN = 0.7 // lo que tarda el rey en bajarse
+    const KNEEL = 2.4 // de pie a postrado
+    const HOLD = 22 // tiempo en adoración
+    const FADE = 1.6
 
     const loop = (dt: number) => {
       if (!asked) {
         asked = true
-        camel.src = `${IMG}/camello.webp`
-        riders.src = `${IMG}/reyes.webp`
+        camel.src = `${IMG}/camello-v2.webp`
+        riders.src = `${IMG}/jinetes.webp`
+        kings.src = `${IMG}/adoracion.webp`
       }
       if (!sheets.length) return
       if (rest > 0) {
@@ -313,91 +364,139 @@ export function KingsDesert({ lang = 'es' }: { lang?: 'es' | 'en' }) {
         return
       }
       clock += dt
+      if ((check -= dt) <= 0) {
+        check = 0.5
+        measure()
+      }
       const wide = w >= 1024
+      const narrow = w < 640
       const ch = wide ? 196 : 124
       const cw = (ch * 350) / 390
-      const gap = cw * 1.06
+      const unit = (111.4 * ch) / 390 // una unidad del modelo, en px
+      const stride = (143 * ch) / 390 // avance por ciclo de pasos: así las patas no patinan
       const cycle = 1.2
-      // avance por paso igual al de las patas sobre el suelo: así no patinan
-      const speed = (143 * (ch / 390)) / cycle
-      if (!head) head = cw * 0.55
-      head += speed * dt
+      const stopAt = child - unit * (narrow ? 3.7 : 5.3)
+      const gap = cw * (narrow ? 0.7 : 0.98)
+      if (left < 0) left = stopAt + cw * 0.35
+      left -= (stride / cycle) * dt
+      if (left < 0) left = 0
       const H = box.clientHeight
       const top = h - H
+      // en celular caminan a la altura del pesebre, para no tapar las cifras de abajo
+      const floor = (x: number) => (wide ? top + crest(x / w) * H : Math.min(top + crest(x / w) * H, base))
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.globalAlpha = 1
       ctx.clearRect(0, 0, w, h)
-      if (head - gap * 2 - cw > w) {
-        head = 0
+      const out = adoring > HOLD ? 1 - (adoring - HOLD) / FADE : 1
+      if (out <= 0) {
+        left = -1
+        since = [0, 0, 0]
+        adoring = 0
         dust = []
-        rest = 9
+        rest = 6
         return
       }
+      ctx.globalAlpha = out
 
-      // polvo de estrellas que dejan al pasar
-      if (Math.random() < dt * 16) {
-        const x = head - Math.random() * (gap * 2 + cw)
-        dust.push({ x, y: top + crest(x / w) * H - Math.random() * ch * 1.05, t: 0, r: 1.6 + Math.random() * 3, p: Math.random() * 6 })
+      // resplandor sobre el Niño mientras lo adoran
+      const glow = ease(adoring / 3)
+      if (glow > 0) {
+        const y = floor(child) - unit * 0.7
+        const r = unit * (3.1 + 0.18 * Math.sin(clock * 1.7))
+        const g = ctx.createRadialGradient(child, y, 0, child, y, r)
+        g.addColorStop(0, `rgba(255,226,140,${0.5 * glow})`)
+        g.addColorStop(0.4, `rgba(255,196,90,${0.2 * glow})`)
+        g.addColorStop(1, 'rgba(255,180,70,0)')
+        ctx.fillStyle = g
+        ctx.fillRect(child - r, y - r, r * 2, r * 2)
+      }
+
+      // polvo de estrellas: tras la caravana y, al final, alrededor del pesebre
+      if (Math.random() < dt * (left > 0 ? 16 : 9)) {
+        const x = left > 0 ? stopAt - left + cw / 2 - Math.random() * (gap * 2 + cw) : child + (Math.random() - 0.5) * unit * 5
+        dust.push({ x, y: floor(x) - Math.random() * ch * 1.05, t: 0, r: 1.6 + Math.random() * 3, p: Math.random() * 6 })
       }
       dust = dust.filter((d) => (d.t += dt) < 2)
-      for (const d of dust) {
-        const a = Math.sin((Math.PI * d.t) / 2) * (0.6 + 0.4 * Math.sin(clock * 9 + d.p))
-        const r = d.r * 1.8
-        const k = r * 0.13
-        const y = d.y - d.t * 7
-        ctx.fillStyle = `rgba(255,222,140,${a})`
-        ctx.beginPath()
-        ctx.moveTo(d.x, y - r)
-        ctx.quadraticCurveTo(d.x + k, y - k, d.x + r, y)
-        ctx.quadraticCurveTo(d.x + k, y + k, d.x, y + r)
-        ctx.quadraticCurveTo(d.x - k, y + k, d.x - r, y)
-        ctx.quadraticCurveTo(d.x - k, y - k, d.x, y - r)
-        ctx.fill()
+      for (const d of dust) spark(d.x, d.y - d.t * 7, d.r * 1.8, Math.sin((Math.PI * d.t) / 2) * (0.6 + 0.4 * Math.sin(clock * 9 + d.p)))
+
+      const fw = camel.naturalWidth / 6
+      const fh = camel.naturalHeight / 6
+      const rw = riders.naturalWidth / 3
+      const rh = riders.naturalHeight / 2
+      const dw = (ch * 380) / 390
+      for (let i = 2; i >= 0; i--) {
+        // los de atrás caminan un poco más: cada uno se detiene con su propio paso
+        const far = left > 0 ? left + i * stride * 0.37 : Math.max(0, i * stride * 0.37 - since[0] * (stride / cycle))
+        const cx = stopAt - i * gap - far
+        if (far <= 0) since[i] += dt
+        else if (i === 0) since[0] = 0
+        if (cx < -cw || cx > w + cw) continue
+        const slope = Math.atan2(floor(cx + 0.02 * w) - floor(cx - 0.02 * w), 0.04 * w)
+        const ph = (((0.3 - far / stride) % 1) + 1) % 1
+        const s = Math.min(1, since[i] / SIT)
+        const f = far > 0 ? Math.floor(ph * FRAMES + 0.01) % FRAMES : FRAMES + Math.round(s * 11)
+        ctx.save()
+        ctx.translate(cx, floor(cx) + 5)
+        ctx.rotate(slope * 0.8)
+        shadow(cw * 0.42)
+        ctx.drawImage(sheets[i], (f % 6) * fw, Math.floor(f / 6) * fh, fw, fh, -cw / 2, -ch * 0.985, dw, ch)
+        // la montura baja y se inclina junto con el lomo
+        const sway = far > 0 ? Math.sin(ph * Math.PI * 4) : 0
+        const px = (118 / 390) * ch - cw / 2
+        const py = -ch * 0.985 + ch * 0.965 - 1.5 * unit
+        ctx.translate(px, py + ease(s) * unit)
+        ctx.rotate(0.2 * Math.sin(Math.PI * s) + sway * 0.006)
+        const off = ease((since[i] - SIT - 0.2) / (DOWN * 0.6))
+        for (const row of [1, 0]) {
+          const a = row ? (off > 0 ? 1 : 0) : 1 - off
+          if (!a) continue
+          ctx.globalAlpha = a * out
+          ctx.drawImage(riders, i * rw, row * rh, rw, rh, -cw / 2 - px, -ch * 0.985 - py + sway * 0.35, dw, ch)
+        }
+        ctx.restore()
       }
 
-      const fw = camel.naturalWidth / COLS
-      const fh = camel.naturalHeight / (FRAMES / COLS)
-      const rw = riders.naturalWidth / 3
-      for (let i = 2; i >= 0; i--) {
-        const cx = head - cw / 2 - i * gap
-        if (cx < -cw || cx > w + cw) continue
-        const u = cx / w
-        const ground = top + crest(u) * H
-        const slope = Math.atan2((crest(u + 0.02) - crest(u - 0.02)) * H, 0.04 * w)
-        const ph = (((clock / cycle + i * 0.37) % 1) + 1) % 1
-        const f = Math.floor(ph * FRAMES) % FRAMES
+      // los reyes a pie: bajan, caminan hasta el Niño y se postran con su ofrenda
+      const size = unit * 2.24
+      const kw = kings.naturalWidth / 8
+      const kh = kings.naturalHeight / 6
+      let done = 0
+      for (let i = 0; i < 3; i++) {
+        const t = since[i] - SIT - 0.2
+        if (t <= 0) continue
+        const from = stopAt - i * gap + (118 / 390) * ch - cw / 2 + unit * 0.1
+        const to = child - unit * (1.75 + i * (narrow ? 1.5 : 1.75))
+        const go = Math.max(0, t - DOWN)
+        const pace = unit * 1.15
+        const x = Math.min(to, from + go * pace)
+        const kneel = go - (to - from) / pace
+        if (kneel > KNEEL) done++
+        const f = kneel <= 0 ? (go > 0 ? Math.floor(go * 6.5) % 6 : 0) : 6 + Math.min(9, Math.floor((kneel / KNEEL) * 10))
+        const jump = ease(t / DOWN)
+        const y = floor(x) + 5 + jump * (wide ? 4 + i * 3 : i * 2) - (1 - jump) * unit * 0.3
         ctx.save()
-        ctx.translate(cx, ground + 5)
-        ctx.rotate(slope * 0.8)
-        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, cw * 0.42)
-        g.addColorStop(0, 'rgba(0,10,14,.5)')
-        g.addColorStop(1, 'rgba(0,10,14,0)')
-        ctx.save()
-        ctx.scale(1, 0.12)
-        ctx.fillStyle = g
-        ctx.fillRect(-cw, -cw, cw * 2, cw * 2)
-        ctx.restore()
-        ctx.drawImage(sheets[i], (f % COLS) * fw, Math.floor(f / COLS) * fh, fw, fh, -cw / 2, -ch * 0.985, cw, ch)
-        // el jinete se mece apenas con el paso
-        const sway = Math.sin(ph * Math.PI * 4)
-        ctx.translate(0, -ch * 0.52)
-        ctx.rotate(sway * 0.006)
-        ctx.drawImage(riders, i * rw, 0, rw, riders.naturalHeight, -cw / 2, -ch * 0.465 + sway * 0.35, cw, ch)
+        ctx.globalAlpha = ease(t / (DOWN * 0.6)) * out
+        ctx.translate(x, y)
+        shadow(unit * 0.8)
+        // respiración muy leve al estar postrados
+        if (kneel > KNEEL) ctx.scale(1, 1 + 0.008 * Math.sin(clock * 1.6 + i))
+        ctx.drawImage(kings, (f % 8) * kw, (i * 2 + Math.floor(f / 8)) * kh, kw, kh, -size * 0.393, -size * 0.94, size, size)
         ctx.restore()
       }
+      if (done === 3 || adoring > 0) adoring += dt
     }
     const stop = runWhenVisible(canvas, loop, 1200)
     return () => {
       stop()
       ro.disconnect()
-      camel.onload = null
-      riders.onload = null
+      for (const img of all) img.onload = null
     }
   }, [])
 
   if (!KINGS_THEME) return null
   // altura de la duna: en español las estadísticas van encima; en inglés queda más baja
-  const size = lang === 'es' ? '[--dune:208px] md:[--dune:150px]' : '[--dune:196px] md:[--dune:128px] lg:[--dune:142px]'
+  const size = lang === 'es' ? '[--dune:208px] md:[--dune:150px]' : '[--dune:214px] md:[--dune:150px] lg:[--dune:166px]'
   return (
     <div aria-hidden="true" className={`pointer-events-none contents ${size}`}>
       <div ref={dunes} className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[var(--dune)]">
@@ -442,6 +541,7 @@ export function KingsPhotoDecor() {
       <img
         src={`${IMG}/pesebre-720.webp`}
         alt=""
+        data-pesebre=""
         width={720}
         height={379}
         loading="lazy"
@@ -461,6 +561,7 @@ export function KingsMobileDecor() {
       srcSet={`${IMG}/pesebre-480.webp 1x, ${IMG}/pesebre-720.webp 2x`}
       alt=""
       aria-hidden="true"
+      data-pesebre=""
       width={480}
       height={253}
       loading="lazy"
