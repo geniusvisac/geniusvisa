@@ -68,6 +68,7 @@ const T = {
     back: 'Atrás', next: 'Continuar', submit: 'Generar evaluación',
     privacy: 'Usaremos sus datos para generar esta evaluación con inteligencia artificial y para contactarle sobre su trámite de visa.', privacyLink: 'Política de privacidad', privacyHref: '/privacidad',
     err1: 'Por favor complete todos los campos obligatorios.', err3: 'Por favor ingrese un email y un teléfono válidos.',
+    miss: { name: 'Escriba su nombre.', age: 'Escriba su edad.', gender: 'Elija una opción.', country: 'Elija su país.', history: 'Elija una opción.', email: 'Escriba un email válido, por ejemplo correo@ejemplo.com.', phone: 'Escriba un teléfono válido, por ejemplo +504 9999-9999.' } as Record<string,string>,
     loadTitle: 'Analizando su perfil',
     loadSteps: ['Revisando historial migratorio', 'Evaluando arraigos y situación económica', 'Analizando su perfil con inteligencia artificial', 'Generando recomendaciones personalizadas'],
     levels: { high: 'Probable Aprobación', medium: 'Aprobación Posible', low: 'Perfil por fortalecer' } as Record<string,string>,
@@ -118,6 +119,7 @@ const T = {
     back: 'Back', next: 'Continue', submit: 'Generate assessment',
     privacy: 'We will use your information to generate this assessment with artificial intelligence and to contact you about your visa process.', privacyLink: 'Privacy policy', privacyHref: '/en/privacy',
     err1: 'Please complete all required fields.', err3: 'Please enter a valid email and phone number.',
+    miss: { name: 'Enter your name.', age: 'Enter your age.', gender: 'Choose an option.', country: 'Choose your country.', history: 'Choose an option.', email: 'Enter a valid email, for example email@example.com.', phone: 'Enter a valid phone number, for example +504 9999-9999.' } as Record<string,string>,
     loadTitle: 'Analyzing your profile',
     loadSteps: ['Reviewing immigration history', 'Assessing ties and financial situation', 'Analyzing your profile with artificial intelligence', 'Generating personalized recommendations'],
     levels: { high: 'Likely Approval', medium: 'Possible Approval', low: 'Profile to strengthen' } as Record<string,string>,
@@ -245,9 +247,10 @@ export function VisaEvaluator({ initialLang = 'es' }: { initialLang?: Lang }) {
   const [loadStage, setLoadStage] = useState(0)
   const [result, setResult] = useState<EvalResult|null>(null)
   const [error, setError] = useState<'' | 'err1' | 'err3'>('')
+  const [missing, setMissing] = useState<string[]>([])
   const t = T[lang]
 
-  const set = useCallback((key: keyof FormData, val: string) => { setForm(prev => ({...prev,[key]:val})); setError('') }, [])
+  const set = useCallback((key: keyof FormData, val: string) => { setForm(prev => ({...prev,[key]:val})); setError(''); setMissing(prev => prev.filter(k => k !== key)) }, [])
   const opt = (key: string) => OPTS[key].map(o => ({ v: o.v, l: o[lang] }))
   const options = (key: string) => [<option key="" value="">{t.select}</option>, ...opt(key).map(o => <option key={o.v} value={o.v}>{o.l}</option>)]
   const radios = (key: keyof FormData, optKey: string, cols: 'grid' | 'list') => (
@@ -263,13 +266,24 @@ export function VisaEvaluator({ initialLang = 'es' }: { initialLang?: Lang }) {
   }, [loading])
 
   const validate = (s: number) => {
-    if (s===1 && (!isValidName(form.name)||!form.age||!form.gender||!form.country||!form.history)) { setError('err1'); return false }
-    if (s===3 && (!isValidEmail(form.email)||!isValidPhone(form.phone))) { setError('err3'); return false }
-    setError(''); return true
+    const bad = s === 1
+      ? [!isValidName(form.name) && 'name', !form.age && 'age', !form.gender && 'gender', !form.country && 'country', !form.history && 'history']
+      : s === 3 ? [!isValidEmail(form.email) && 'email', !isValidPhone(form.phone) && 'phone'] : []
+    const list = bad.filter((k): k is string => Boolean(k))
+    setMissing(list)
+    if (!list.length) { setError(''); return true }
+    setError(s === 1 ? 'err1' : 'err3')
+    // lleva a la persona al primer campo que falta: en celular el aviso de arriba quedaba fuera de la pantalla
+    const el = document.getElementById(`campo-${list[0]}`)
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' })
+    el?.querySelector<HTMLElement>('input, select')?.focus({ preventScroll: true })
+    return false
   }
+  const miss = (k: string) => missing.includes(k) && <p role="alert" className="mt-2 text-sm text-red-300">{t.miss[k]}</p>
 
   const next = () => { if (validate(step)) { track('evaluacion_paso', { paso: step, idioma: lang }); setStep(s=>s+1); window.scrollTo(0,0) } }
-  const back = () => { setError(''); setStep(s=>s-1); window.scrollTo(0,0) }
+  const back = () => { setError(''); setMissing([]); setStep(s=>s-1); window.scrollTo(0,0) }
   const start = () => { track('evaluacion_inicio', { idioma: lang }); setStep(1); window.scrollTo(0,0) }
 
   const submit = async () => {
@@ -351,7 +365,7 @@ export function VisaEvaluator({ initialLang = 'es' }: { initialLang?: Lang }) {
     document.body.appendChild(a); a.click(); document.body.removeChild(a)
   }
 
-  const restart = () => { setForm(INITIAL); setStep(1); setResult(null); setError(''); window.scrollTo(0,0) }
+  const restart = () => { setForm(INITIAL); setStep(1); setResult(null); setError(''); setMissing([]); window.scrollTo(0,0) }
 
   const langToggle = (
     <div className="flex items-center gap-2">
@@ -482,6 +496,7 @@ export function VisaEvaluator({ initialLang = 'es' }: { initialLang?: Lang }) {
             </div>
           ))}
         </div>
+        <button onClick={start} className="mt-8 w-full flex items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-6 py-4 text-sm font-bold text-[#1A3A3A] transition-transform duration-300 hover:scale-[1.02]">{t.wCta} <ArrowRight className="size-4" /></button>
         <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
           <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[#C9A84C]">{t.wGetTitle}</p>
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -490,7 +505,6 @@ export function VisaEvaluator({ initialLang = 'es' }: { initialLang?: Lang }) {
             ))}
           </ul>
         </div>
-        <button onClick={start} className="mt-8 w-full flex items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-6 py-4 text-sm font-bold text-[#1A3A3A] transition-transform duration-300 hover:scale-[1.02]">{t.wCta} <ArrowRight className="size-4" /></button>
         <p className="mt-4 text-center text-xs text-white/40">{t.wNote}</p>
         {footer}
       </div>
@@ -531,11 +545,11 @@ export function VisaEvaluator({ initialLang = 'es' }: { initialLang?: Lang }) {
             <h1 className="font-heading text-2xl font-bold text-white mb-1">{t.s1Title}</h1>
             <p className="text-sm text-white/50 mb-6">{t.s1Sub}</p>
             <div className="space-y-5">
-              <div><label className={labelCls}>{t.name} <span className="text-[#C9A84C]">*</span></label><input type="text" value={form.name} onChange={e=>set('name',e.target.value)} placeholder={t.namePh} className={inputCls} /></div>
-              <div><label className={labelCls}>{t.age} <span className="text-[#C9A84C]">*</span></label><input type="number" value={form.age} onChange={e=>set('age',e.target.value)} placeholder={t.agePh} min="18" max="99" className={inputCls} /></div>
-              <div><label className={labelCls}>{t.gender} <span className="text-[#C9A84C]">*</span></label>{radios('gender','gender','grid')}</div>
-              <div><label className={labelCls}>{t.country} <span className="text-[#C9A84C]">*</span></label><select value={form.country} onChange={e=>set('country',e.target.value)} className={inputCls + ' [&>option]:bg-[#1A3A3A]'}><option value="">{t.select}</option>{COUNTRIES.map(c=><option key={c.v} value={c.v}>{lang==='en'?c.en:c.v}</option>)}</select></div>
-              <div><label className={labelCls}>{t.history} <span className="text-[#C9A84C]">*</span></label>{radios('history','history','list')}</div>
+              <div id="campo-name"><label className={labelCls}>{t.name} <span className="text-[#C9A84C]">*</span></label><input type="text" value={form.name} onChange={e=>set('name',e.target.value)} placeholder={t.namePh} className={inputCls} />{miss('name')}</div>
+              <div id="campo-age"><label className={labelCls}>{t.age} <span className="text-[#C9A84C]">*</span></label><input type="number" value={form.age} onChange={e=>set('age',e.target.value)} placeholder={t.agePh} min="18" max="99" className={inputCls} />{miss('age')}</div>
+              <div id="campo-gender"><label className={labelCls}>{t.gender} <span className="text-[#C9A84C]">*</span></label>{radios('gender','gender','grid')}{miss('gender')}</div>
+              <div id="campo-country"><label className={labelCls}>{t.country} <span className="text-[#C9A84C]">*</span></label><select value={form.country} onChange={e=>set('country',e.target.value)} className={inputCls + ' [&>option]:bg-[#1A3A3A]'}><option value="">{t.select}</option>{COUNTRIES.map(c=><option key={c.v} value={c.v}>{lang==='en'?c.en:c.v}</option>)}</select>{miss('country')}</div>
+              <div id="campo-history"><label className={labelCls}>{t.history} <span className="text-[#C9A84C]">*</span></label>{radios('history','history','list')}{miss('history')}</div>
               {form.history==='denied'&&<div className="rounded-xl border border-[#C9A84C]/20 bg-[#C9A84C]/5 p-4 space-y-4 animate-in fade-in duration-300"><p className="text-xs font-bold uppercase tracking-widest text-[#C9A84C] border-b border-[#C9A84C]/20 pb-2 mb-2">{t.deniedBox}</p><SL id="dcount" label={t.dcount} value={form.dcount} onChange={v=>set('dcount',v)}>{options('dcount')}</SL><SL id="dwhen" label={t.dwhen} value={form.dwhen} onChange={v=>set('dwhen',v)}>{options('dwhen')}</SL></div>}
               {(form.history==='deported'||form.history==='withdrew')&&<div className="rounded-xl border border-white/10 bg-white/4 p-4 space-y-4 animate-in fade-in duration-300"><p className="text-xs font-bold uppercase tracking-widest text-white/60 border-b border-white/10 pb-2 mb-2">{t.prevBox}</p>{form.history==='deported'&&<SL id="deportform" label={t.deportform} value={form.deportform} onChange={v=>set('deportform',v)}>{options('deportform')}</SL>}<SL id="timegone" label={t.timegone} value={form.timegone} onChange={v=>set('timegone',v)}>{options('timegone')}</SL><SL id="protection" label={t.protection} value={form.protection} onChange={v=>set('protection',v)}>{options('protection')}</SL><SL id="uslegal" label={t.uslegal} value={form.uslegal} onChange={v=>set('uslegal',v)}>{options('uslegal')}</SL></div>}
               {form.history==='hasvisa'&&<div className="rounded-xl border border-white/10 bg-white/4 p-4 space-y-4 animate-in fade-in duration-300"><p className="text-xs font-bold uppercase tracking-widest text-white/60 border-b border-white/10 pb-2 mb-2">{t.visaBox}</p><SL id="visacat" label={t.visacat} value={form.visacat} onChange={v=>set('visacat',v)}>{options('visacat')}</SL><SL id="visaexp" label={t.visaexp} value={form.visaexp} onChange={v=>set('visaexp',v)}>{options('visaexp')}</SL></div>}
@@ -568,8 +582,8 @@ export function VisaEvaluator({ initialLang = 'es' }: { initialLang?: Lang }) {
               <div><label className={labelCls}>{t.travel}</label>{radios('travel','yesno','grid')}</div>
               <div><label className={labelCls}>{t.relatives}</label>{radios('relatives','relatives','list')}</div>
               <div><label className={labelCls}>{t.property}</label>{radios('property','yesno','grid')}</div>
-              <div><label className={labelCls}>{t.email} <span className="text-[#C9A84C]">*</span></label><input type="email" value={form.email} onChange={e=>set('email',e.target.value)} placeholder={t.emailPh} className={inputCls} /></div>
-              <div><label className={labelCls}>{t.phone} <span className="text-[#C9A84C]">*</span></label><input type="tel" value={form.phone} onChange={e=>set('phone',e.target.value)} placeholder="+504 XXXX-XXXX" className={inputCls} /></div>
+              <div id="campo-email"><label className={labelCls}>{t.email} <span className="text-[#C9A84C]">*</span></label><input type="email" value={form.email} onChange={e=>set('email',e.target.value)} placeholder={t.emailPh} className={inputCls} />{miss('email')}</div>
+              <div id="campo-phone"><label className={labelCls}>{t.phone} <span className="text-[#C9A84C]">*</span></label><input type="tel" value={form.phone} onChange={e=>set('phone',e.target.value)} placeholder="+504 XXXX-XXXX" className={inputCls} />{miss('phone')}</div>
               <p className="flex items-start gap-2 text-xs leading-relaxed text-white/70"><Lock className="mt-0.5 size-3.5 shrink-0 text-[#C9A84C]" aria-hidden="true" /><span>{t.privacy} <a href={t.privacyHref} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white">{t.privacyLink}</a>.</span></p>
               <SL id="duration" label={t.duration} value={form.duration} onChange={v=>set('duration',v)}>{options('duration')}</SL>
               <div><label className={labelCls}>{t.criminal}</label>{radios('criminal','criminal','list')}</div>
@@ -579,7 +593,7 @@ export function VisaEvaluator({ initialLang = 'es' }: { initialLang?: Lang }) {
         </div>
 
         <div className="flex gap-3 mt-8">
-          <button onClick={step>1?back:()=>{setError('');setStep(0);window.scrollTo(0,0)}} className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-medium text-white/70 hover:text-white"><ArrowLeft className="size-4" /> {t.back}</button>
+          <button onClick={step>1?back:()=>{setError(''); setMissing([]);setStep(0);window.scrollTo(0,0)}} className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-medium text-white/70 hover:text-white"><ArrowLeft className="size-4" /> {t.back}</button>
           {step<3
             ?<button onClick={next} className="flex-1 flex items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-6 py-3.5 text-sm font-bold text-[#1A3A3A] hover:opacity-90">{t.next} <ArrowRight className="size-4" /></button>
             :<button onClick={submit} className="flex-1 flex items-center justify-center gap-2 rounded-full bg-[#C9A84C] px-6 py-3.5 text-sm font-bold text-[#1A3A3A] hover:opacity-90">{t.submit} <ArrowRight className="size-4" /></button>
