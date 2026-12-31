@@ -208,7 +208,7 @@ export default function CotizadorPage() {
             <a href='mailto:geniusvisac@gmail.com' className='text-xs text-white/40 hover:text-white/60'>geniusvisac@gmail.com</a>
             <a href='https://geniusvctravel.com' className='text-xs text-white/40 hover:text-white/60'>geniusvctravel.com</a>
           </div>
-          <p className='text-xs text-white/25'>© 2026 Genius VC Travel · Tegucigalpa, Honduras</p>
+          <p className='text-xs text-white/25'>© 2027 Genius VC Travel · Tegucigalpa, Honduras</p>
         </div>
       </div>
     </main>

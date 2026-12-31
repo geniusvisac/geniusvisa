@@ -164,7 +164,7 @@ export default function VisaB1B2EN() {
 
       <div className="bg-[#0D2222] py-6 px-6 text-center border-t border-white/5">
         <a href="/en" className="text-sm hover:opacity-80 transition-opacity" style={{ color: ACCENT }}>← Back to home</a>
-        <p className="text-white/30 text-xs mt-2">© 2026 Genius Visa Consultants · Tegucigalpa, Honduras</p>
+        <p className="text-white/30 text-xs mt-2">© 2027 Genius Visa Consultants · Tegucigalpa, Honduras</p>
       </div>
     </main>
   )
