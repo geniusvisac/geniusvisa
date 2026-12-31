@@ -2,13 +2,15 @@
  * Interruptor de temporada. Cambia SEASON y listo:
  *   'christmas' = detalles navideños (saludo, nieve, trineo, gorro en WhatsApp, música).
  *   'newyear'   = Año Nuevo 2027 (cuenta regresiva, fuegos artificiales, avión con la bandera de Honduras y pancarta 2027, regalos, globos, esferas, gorro de fiesta).
+ *   'reyes'     = Día de Reyes (dunas, estrella de Belén, reyes en camello, pesebre, ofrendas, corona).
  *   null        = el sitio vuelve a su aspecto normal.
  */
-export type Season = 'christmas' | 'newyear' | null
-export const SEASON = 'newyear' as Season
+export type Season = 'christmas' | 'newyear' | 'reyes' | null
+export const SEASON = 'reyes' as Season
 
 export const CHRISTMAS_THEME = SEASON === 'christmas'
 export const NEWYEAR_THEME = SEASON === 'newyear'
+export const KINGS_THEME = SEASON === 'reyes'
 
 /**
  * Música de Año Nuevo. Primero subir la canción (con licencia de uso comercial) a public/audio/ano-nuevo.mp3
