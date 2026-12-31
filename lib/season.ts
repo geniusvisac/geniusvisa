@@ -2,13 +2,15 @@
  * Interruptor de temporada. Cambia SEASON y listo:
  *   'christmas' = detalles navideños (saludo, nieve, trineo, gorro en WhatsApp, música).
  *   'newyear'   = Año Nuevo 2027 (cuenta regresiva, fuegos artificiales, avión con la bandera de Honduras y pancarta 2027, regalos, globos, esferas, gorro de fiesta).
- *   null        = el sitio vuelve a su aspecto normal.
+ *   null        = el sitio normal, con el avión de la bandera de Honduras cruzando la portada (sin pancarta).
  */
 export type Season = 'christmas' | 'newyear' | null
-export const SEASON = 'newyear' as Season
+export const SEASON = null as Season
 
 export const CHRISTMAS_THEME = SEASON === 'christmas'
 export const NEWYEAR_THEME = SEASON === 'newyear'
+/** Avión de Honduras: en Año Nuevo (con pancarta 2027) y con el sitio normal (sin pancarta). */
+export const HONDURAS_PLANE = NEWYEAR_THEME || SEASON === null
 
 /**
  * Música de Año Nuevo. Primero subir la canción (con licencia de uso comercial) a public/audio/ano-nuevo.mp3
