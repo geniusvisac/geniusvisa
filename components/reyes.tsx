@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { KINGS_THEME } from '@/lib/season'
+import { MusicButton } from '@/components/newyear'
+import { KINGS_MUSIC, KINGS_THEME } from '@/lib/season'
 
 const IMG = '/images/reyes'
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -58,23 +59,24 @@ export function KingsGreeting({ lang = 'es' }: { lang?: 'es' | 'en' }) {
   const words = es ? ['Tradición', 'Magia', 'Celebración'] : ['Tradition', 'Magic', 'Celebration']
   return (
     <div className="mt-6">
-      <div className="inline-flex max-w-full items-center gap-4 rounded-2xl border border-[#E3BE5A]/45 bg-[#0D2222]/80 px-5 py-3 shadow-[0_10px_34px_rgba(0,0,0,0.35)]">
-        <img src={`${IMG}/corona.webp`} alt="" width={126} height={118} className="h-auto w-11 shrink-0" />
+      <div className={`inline-flex max-w-full items-center rounded-2xl border border-[#E3BE5A]/45 bg-[#0D2222]/80 py-3 ${KINGS_MUSIC ? 'gap-2.5 px-3 md:gap-4 md:px-5' : 'gap-4 px-5'} shadow-[0_10px_34px_rgba(0,0,0,0.35)]`}>
+        <img src={`${IMG}/corona.webp`} alt="" width={126} height={118} className={`h-auto shrink-0 ${KINGS_MUSIC ? 'w-9 md:w-11' : 'w-11'}`} />
         <div>
-          <p className={`font-heading font-bold leading-none md:text-3xl ${es ? 'text-2xl' : 'text-xl'}`}>
+          <p className={`font-heading font-bold leading-none md:text-3xl ${es ? (KINGS_MUSIC ? 'text-[1.35rem]' : 'text-2xl') : KINGS_MUSIC ? 'text-lg' : 'text-xl'}`}>
             <span className="bg-[linear-gradient(180deg,#FFF1BF_0%,#E9C765_45%,#C99A35_100%)] bg-clip-text italic text-transparent">
               {es ? 'Feliz Día de Reyes' : 'Happy Three Kings Day'}
             </span>
           </p>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 text-xs leading-none tracking-wide text-[#F8F6F1]/85 md:text-sm">
+          <p className="mt-2 flex flex-wrap items-center gap-x-1.5 text-[11px] sm:gap-x-2 sm:text-xs leading-none tracking-wide text-[#F8F6F1]/85 md:text-sm">
             {words.map((w, i) => (
-              <span key={w} className="inline-flex items-center gap-2">
+              <span key={w} className="inline-flex items-center gap-1.5 sm:gap-2">
                 {i > 0 && <span aria-hidden="true" className="text-[#E3BE5A]">✦</span>}
                 {w}
               </span>
             ))}
           </p>
         </div>
+        {KINGS_MUSIC && <MusicButton es={es} />}
       </div>
     </div>
   )

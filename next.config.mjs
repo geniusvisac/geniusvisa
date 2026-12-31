@@ -1,5 +1,12 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  env: {
+    // Música de Día de Reyes: el botón aparece solo cuando existe public/audio/reyes.mp3
+    NEXT_PUBLIC_REYES_MUSIC: existsSync(join(process.cwd(), 'public/audio/reyes.mp3')) ? '1' : '',
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
