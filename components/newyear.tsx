@@ -31,7 +31,7 @@ function afterLoad(run: () => void, delay: number) {
 }
 
 /** Campana: enciende o apaga la música. Late cuando el navegador bloqueó el sonido automático. */
-function MusicButton({ es }: { es: boolean }) {
+export function MusicButton({ es }: { es: boolean }) {
   const { playing, blocked } = useSyncExternalStore(subscribe, getState, getServerState)
   useEffect(() => afterLoad(() => void tryAutoplay(), 600), [])
   const label = playing ? (es ? 'Silenciar la música' : 'Mute the music') : es ? 'Escuchar la música' : 'Play the music'
