@@ -34,7 +34,7 @@ export function GuideFooter() {
     <div className="bg-[#0D2222] py-6 px-6 text-center border-t border-white/5">
       <a href="/guias" className="text-sm hover:opacity-80 transition-opacity mr-6" style={{ color: ACCENT }}>Todas las guías</a>
       <a href="/" className="text-sm hover:opacity-80 transition-opacity" style={{ color: ACCENT }}>← Volver al inicio</a>
-      <p className="text-white/30 text-xs mt-2">© 2026 Genius Visa Consultants · Tegucigalpa, Honduras</p>
+      <p className="text-white/30 text-xs mt-2">© 2027 Genius Visa Consultants · Tegucigalpa, Honduras</p>
     </div>
   )
 }

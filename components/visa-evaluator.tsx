@@ -395,7 +395,7 @@ export function VisaEvaluator({ initialLang = 'es' }: { initialLang?: Lang }) {
         <a href="mailto:geniusvisac@gmail.com" className="text-xs text-white/40 hover:text-white/60">geniusvisac@gmail.com</a>
         <a href="https://instagram.com/geniusvisac" target="_blank" rel="noopener noreferrer" className="text-xs text-white/40 hover:text-white/60">@geniusvisac</a>
       </div>
-      <p className="text-xs text-white/25">© 2026 Genius Visa Consultants · Tegucigalpa, Honduras</p>
+      <p className="text-xs text-white/25">© 2027 Genius Visa Consultants · Tegucigalpa, Honduras</p>
     </div>
   )
 

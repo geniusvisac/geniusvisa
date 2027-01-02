@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Bell, BellRing } from 'lucide-react'
-import { NEWYEAR_MUSIC, NEWYEAR_THEME } from '@/lib/season'
+import { HONDURAS_PLANE, NEWYEAR_MUSIC, NEWYEAR_THEME } from '@/lib/season'
 import { getServerState, getState, pause, play, subscribe, tryAutoplay } from '@/lib/xmas-audio'
 
 /** Medianoche del 1 de enero de 2027 en Honduras (UTC-6, sin horario de verano). */
@@ -363,11 +363,12 @@ function makeBanner(bw: number, bh: number, font: string) {
   return c
 }
 
+/** Avión con la bandera de Honduras. En Año Nuevo remolca la pancarta 2027; con el sitio normal vuela solo. */
 export function NewYearFlight() {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    if (!NEWYEAR_THEME || calm()) return
+    if (!HONDURAS_PLANE || calm()) return
     const canvas = ref.current
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
@@ -396,7 +397,7 @@ export function NewYearFlight() {
       const bw = bh * 4.3
       const rope = pw * 0.16
       const font = getComputedStyle(document.querySelector('h1') ?? document.body).fontFamily
-      banner = makeBanner(bw, bh, font)
+      banner = NEWYEAR_THEME ? makeBanner(bw, bh, font) : null
       // la tela se arma en un lienzo aparte, en columnas de píxeles exactos, para que no se noten uniones
       const cloth = document.createElement('canvas')
       const COL = 2
@@ -405,9 +406,12 @@ export function NewYearFlight() {
       cloth.width = N * COL
       cloth.height = Math.round(bh * 2.2 * Q)
       const cc = cloth.getContext('2d')
-      if (!banner || !cc) return
+      if (!cc) return
 
-      const span = pw + rope + bw + 30
+      const full = pw + rope + bw + 30
+      const span = banner ? full : pw + 30
+      // sin pancarta el recorrido es más corto: se ajusta el tiempo para volar a la misma velocidad
+      const flight = (FLIGHT_MS * (w + span)) / (w + full)
       const xStart = 0
       const xEnd = w + span
       const yA = wide ? h * 0.6 : 330
@@ -420,12 +424,12 @@ export function NewYearFlight() {
       const t0 = performance.now()
 
       const frame = (now: number) => {
-        const p = (now - t0) / FLIGHT_MS
+        const p = (now - t0) / flight
         ctx.setTransform(1, 0, 0, 1, 0, 0)
         ctx.clearRect(0, 0, canvas.width, canvas.height)
         if (p >= 1) {
           raf = 0
-          timer = window.setTimeout(fly, FLIGHT_EVERY_MS - FLIGHT_MS)
+          timer = window.setTimeout(fly, FLIGHT_EVERY_MS - flight)
           return
         }
         const time = (now - t0) / 1000
@@ -436,49 +440,51 @@ export function NewYearFlight() {
         ctx.setTransform(dpr, 0, 0, dpr, cx * dpr, cy * dpr)
         ctx.rotate(ang * 0.85)
 
-        // pancarta: tiras verticales con una onda que viaja hacia atrás y crece en la punta
-        const tail = -pw * 0.455
-        const tailY = ph * 0.115
-        const x1 = tail - rope
-        const wave = (s: number) =>
-          (0.16 + 0.84 * s) * bh * (0.2 * Math.sin(s * 8.5 - time * 7.5) + 0.07 * Math.sin(s * 17 - time * 11)) +
-          s * s * bh * 0.12
-        const y0 = tailY + wave(0)
+        if (banner) {
+          // pancarta: tiras verticales con una onda que viaja hacia atrás y crece en la punta
+          const tail = -pw * 0.455
+          const tailY = ph * 0.115
+          const x1 = tail - rope
+          const wave = (s: number) =>
+            (0.16 + 0.84 * s) * bh * (0.2 * Math.sin(s * 8.5 - time * 7.5) + 0.07 * Math.sin(s * 17 - time * 11)) +
+            s * s * bh * 0.12
+          const y0 = tailY + wave(0)
 
-        ctx.strokeStyle = 'rgba(248,246,241,.8)'
-        ctx.lineWidth = 1
-        ctx.beginPath()
-        ctx.moveTo(tail, tailY)
-        ctx.lineTo(x1, y0 - bh / 2)
-        ctx.moveTo(tail, tailY)
-        ctx.lineTo(x1, y0 + bh / 2)
-        ctx.stroke()
+          ctx.strokeStyle = 'rgba(248,246,241,.8)'
+          ctx.lineWidth = 1
+          ctx.beginPath()
+          ctx.moveTo(tail, tailY)
+          ctx.lineTo(x1, y0 - bh / 2)
+          ctx.moveTo(tail, tailY)
+          ctx.lineTo(x1, y0 + bh / 2)
+          ctx.stroke()
 
-        const src = banner as HTMLCanvasElement
-        const ssw = src.width / N
-        const mid = cloth.height / 2
-        cc.globalCompositeOperation = 'source-over'
-        cc.clearRect(0, 0, cloth.width, cloth.height)
-        for (let i = 0; i < N; i++) {
-          const y = wave((i + 0.5) / N) * Q
-          cc.drawImage(src, src.width - (i + 1) * ssw, 0, ssw, src.height, cloth.width - (i + 1) * COL, mid + y - (bh * Q) / 2, COL, bh * Q)
+          const src = banner
+          const ssw = src.width / N
+          const mid = cloth.height / 2
+          cc.globalCompositeOperation = 'source-over'
+          cc.clearRect(0, 0, cloth.width, cloth.height)
+          for (let i = 0; i < N; i++) {
+            const y = wave((i + 0.5) / N) * Q
+            cc.drawImage(src, src.width - (i + 1) * ssw, 0, ssw, src.height, cloth.width - (i + 1) * COL, mid + y - (bh * Q) / 2, COL, bh * Q)
+          }
+          // luz y sombra de los pliegues, solo sobre la tela
+          cc.globalCompositeOperation = 'source-atop'
+          for (let i = 0; i < N; i++) {
+            const q = (i + 0.5) / N
+            const slope = (wave(q + 0.01) - wave(q - 0.01)) / (0.02 * bw)
+            const lit = Math.max(-0.42, Math.min(0.42, slope * 0.95))
+            cc.fillStyle = lit > 0 ? `rgba(18,30,20,${lit})` : `rgba(255,255,255,${-lit})`
+            cc.fillRect(cloth.width - (i + 1) * COL, 0, COL, cloth.height)
+          }
+          ctx.drawImage(cloth, x1 - bw, tailY - cloth.height / Q / 2, bw, cloth.height / Q)
+          ctx.strokeStyle = '#F8F6F1'
+          ctx.lineWidth = 2
+          ctx.beginPath()
+          ctx.moveTo(x1, y0 - bh / 2 - 2)
+          ctx.lineTo(x1, y0 + bh / 2 + 2)
+          ctx.stroke()
         }
-        // luz y sombra de los pliegues, solo sobre la tela
-        cc.globalCompositeOperation = 'source-atop'
-        for (let i = 0; i < N; i++) {
-          const q = (i + 0.5) / N
-          const slope = (wave(q + 0.01) - wave(q - 0.01)) / (0.02 * bw)
-          const lit = Math.max(-0.42, Math.min(0.42, slope * 0.95))
-          cc.fillStyle = lit > 0 ? `rgba(18,30,20,${lit})` : `rgba(255,255,255,${-lit})`
-          cc.fillRect(cloth.width - (i + 1) * COL, 0, COL, cloth.height)
-        }
-        ctx.drawImage(cloth, x1 - bw, tailY - cloth.height / Q / 2, bw, cloth.height / Q)
-        ctx.strokeStyle = '#F8F6F1'
-        ctx.lineWidth = 2
-        ctx.beginPath()
-        ctx.moveTo(x1, y0 - bh / 2 - 2)
-        ctx.lineTo(x1, y0 + bh / 2 + 2)
-        ctx.stroke()
 
         ctx.drawImage(plane, -pw / 2, -ph / 2, pw, ph)
         raf = requestAnimationFrame(frame)
@@ -504,7 +510,7 @@ export function NewYearFlight() {
     }
   }, [])
 
-  if (!NEWYEAR_THEME) return null
+  if (!HONDURAS_PLANE) return null
   return <canvas ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 size-full" />
 }
 
