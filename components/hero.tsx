@@ -11,7 +11,15 @@ import {
   NewYearMobileDecor,
   NewYearPhotoDecor,
 } from './newyear'
-import { CHRISTMAS_THEME, GOLD_BUTTON, NEWYEAR_THEME } from '@/lib/season'
+import {
+  KingsDesert,
+  KingsGreeting,
+  KingsMobileDecor,
+  KingsPhotoDecor,
+  KingsSky,
+  KingsStar,
+} from './reyes'
+import { CHRISTMAS_THEME, GOLD_BUTTON, KINGS_THEME, NEWYEAR_THEME } from '@/lib/season'
 
 const EVAL_URL = '/evaluacion'
 
@@ -41,7 +49,7 @@ export function Hero() {
     const trail = trailRef.current
     const plane = planeRef.current
     if (!path || !trail || !plane) return
-    if (CHRISTMAS_THEME || NEWYEAR_THEME) return // en temporada el vuelo lo hace SleighFlight / NewYearFlight
+    if (CHRISTMAS_THEME || NEWYEAR_THEME || KINGS_THEME) return // en temporada el vuelo lo hace SleighFlight / NewYearFlight
     // Respeta a quien pidió menos movimiento: no se anima nada
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -113,6 +121,8 @@ export function Hero() {
       <NewYearFireworks />
       <ChristmasLights />
       <NewYearHanging />
+      <KingsSky />
+      <KingsStar />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-6 pt-28 md:px-8 md:pb-6 md:pt-32">
 
@@ -138,7 +148,7 @@ export function Hero() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href={EVAL_URL}
-                  className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] ${CHRISTMAS_THEME ? "bg-[#C9A84C] text-[#A91F29] shadow-[0_6px_20px_rgba(201,168,76,0.35)]" : NEWYEAR_THEME ? GOLD_BUTTON : "bg-gold text-teal-deep"}`}
+                  className={`group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] ${CHRISTMAS_THEME ? "bg-[#C9A84C] text-[#A91F29] shadow-[0_6px_20px_rgba(201,168,76,0.35)]" : NEWYEAR_THEME || KINGS_THEME ? GOLD_BUTTON : "bg-gold text-teal-deep"}`}
                 >
                   Evaluar mi perfil gratis
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -154,6 +164,8 @@ export function Hero() {
             <ChristmasGreeting />
             <NewYearGreeting />
             <NewYearMobileDecor />
+            <KingsGreeting />
+            <KingsMobileDecor />
           </div>
 
           {/* RIGHT — image */}
@@ -176,6 +188,7 @@ export function Hero() {
                 height={710}
               />
               <NewYearPhotoDecor />
+              <KingsPhotoDecor />
             </div>
           </div>
 
@@ -198,9 +211,10 @@ export function Hero() {
       {/* Vuelo del avión (en Navidad lo reemplaza el trineo): capa decorativa, sin bloquear clics */}
       {CHRISTMAS_THEME ? <SleighFlight /> : null}
       <NewYearFlight />
+      <KingsDesert />
       <svg
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 z-10 h-full w-full ${CHRISTMAS_THEME || NEWYEAR_THEME ? 'hidden' : ''}`}
+        className={`pointer-events-none absolute inset-0 z-10 h-full w-full ${CHRISTMAS_THEME || NEWYEAR_THEME || KINGS_THEME ? 'hidden' : ''}`}
         viewBox="0 0 1200 600"
         preserveAspectRatio="xMidYMid slice"
       >

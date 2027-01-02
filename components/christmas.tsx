@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { Bell, BellRing, Snowflake } from 'lucide-react'
-import { CHRISTMAS_THEME, NEWYEAR_THEME } from '@/lib/season'
+import { CHRISTMAS_THEME, KINGS_THEME, NEWYEAR_THEME } from '@/lib/season'
+import { KingsCrown } from './reyes'
 import { PartyHat } from './newyear'
 import { getServerState, getState, pause, play, subscribe } from '@/lib/xmas-audio'
 
@@ -329,6 +330,7 @@ export function ChristmasSnow() {
  * El borde curvo del gorro abraza la parte alta del círculo; el cascabel queda a la derecha.
  */
 export function SantaHat() {
+  if (KINGS_THEME) return <KingsCrown />
   if (NEWYEAR_THEME) return <PartyHat />
   if (!CHRISTMAS_THEME) return null
   return (
